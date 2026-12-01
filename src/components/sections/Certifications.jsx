@@ -3,6 +3,7 @@ import depiImg from "../../assets/certificates/depi-achievement.png";
 import gdgImg from "../../assets/certificates/gdg-ai.png";
 import ntiImg from "../../assets/certificates/NTI Certification.jpg";
 import topPerformerImg from "../../assets/certificates/top-performer.png";
+import huaweiImg from "../../assets/certificates/huawei-big-data-associate.webp";
 
 const certifications = [
   {
@@ -24,6 +25,7 @@ const certifications = [
     ],
     badge: "🏆",
     featured: true,
+    image: huaweiImg,
     link: "https://github.com/Saadawy-AI/Certifications/blob/main/09_Huawei_Big_Data_Associate_Certificate.pdf",
   },
   {
