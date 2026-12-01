@@ -1,16 +1,80 @@
-# React + Vite
+# Muhammad Saadawy — Data Engineering Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The source code for my personal portfolio, highlighting my work in **Data Engineering, Big Data, Distributed Systems, Analytics Engineering, and Applied Machine Learning**.
 
-Currently, two official plugins are available:
+🌐 **Live Portfolio:** https://saadawy-portfolio.vercel.app/  
+💼 **LinkedIn:** https://www.linkedin.com/in/muhammad-saadawy  
+💻 **GitHub:** https://github.com/Saadawy-AI
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What you'll find
 
-## React Compiler
+- **About:** My focus, background, and current career direction.
+- **Technical Stack:** Data engineering, big data, programming, machine learning, and deployment tools.
+- **Experience & Training:** DEPI Data Engineering, Huawei Big Data Associate, and NTI Machine Learning training.
+- **Selected Projects:** Distributed Kubernetes/Spark data platform, IKEA analytics and forecasting, Smart City real-time pipeline, and Road Collision Severity Prediction.
+- **Certifications:** Selected credentials with direct links to the original certificates.
+- **Contact:** Direct links for professional opportunities and collaboration.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Featured work
 
-## Expanding the ESLint configuration
+| Project | Focus | Highlights |
+|---|---|---|
+| [FHVHV Distributed Data Cluster](https://github.com/Saadawy-AI/fhvhv-distributed-data-cluster) | Distributed Big Data | 4-device K3s cluster, 3 Spark workers, 32 CPU cores, MinIO data lake, Airflow |
+| [IKEA Shopping Data & ML Platform](https://github.com/Saadawy-AI/Ikea-Shopping-Data-ML-Platform) | Data Engineering & Analytics | OLTP-to-Star-Schema ETL, XGBoost forecasting, Streamlit dashboard |
+| [Smart City](https://github.com/Saadawy-AI/SmartCity) | Real-time Streaming | Kafka topics, Spark Structured Streaming, checkpointed Parquet outputs |
+| [Road Collisions ML](https://github.com/Saadawy-AI/Road-Collisions-ML) | Applied Machine Learning | CatBoost classification and deployed prediction app |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Tech stack
+
+**Frontend:** React 19, Vite, Tailwind CSS 4  
+**Animation & UI:** Framer Motion, Lucide React, React Icons  
+**Routing:** React Router  
+**Tooling:** ESLint, npm
+
+## Run locally
+
+Requirements: Node.js 20.19+ or 22.12+ and npm.
+
+```bash
+git clone https://github.com/Saadawy-AI/portfolio.git
+cd portfolio
+npm install
+npm run dev
+```
+
+## Production build
+
+```bash
+npm run build
+npm run preview
+```
+
+Run the linter with:
+
+```bash
+npm run lint
+```
+
+The production-ready static site is generated in the `dist/` directory.
+
+## Repository structure
+
+```text
+src/
+├── components/
+│   ├── chatbot/
+│   ├── common/
+│   ├── layout/
+│   └── sections/
+├── data/
+├── pages/
+├── hooks/
+├── assets/
+└── utils/
+public/
+└── static assets, resume, robots.txt, and sitemap.xml
+```
+
+---
+
+Designed and built by **Muhammad Mostafa Saadawy**.
