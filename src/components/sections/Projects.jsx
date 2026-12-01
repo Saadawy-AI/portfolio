@@ -67,7 +67,7 @@ const projects = [
     learned:
       "How to connect OLTP systems to analytics and ML workflows without changing the original application code.",
     stack: ["Java", "SQL Server", "Python", "ETL", "XGBoost", "Streamlit"],
-    github: "https://github.com/Saadawy-AI/Ikea_Shopping",
+    github: "https://github.com/Saadawy-AI/Ikea-Shopping-Data-ML-Platform",
     demo: "https://saadawy-ai-ikea-shopping-dashboardapp-kpdswe.streamlit.app/",
   },
   {

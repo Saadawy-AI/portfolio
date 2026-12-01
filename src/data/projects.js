@@ -93,7 +93,7 @@ const projects = [
       "14-day recursive forecasting workflow.",
     ],
     stack: ["Java", "SQL Server", "Python", "SQLite", "ETL", "XGBoost", "Streamlit"],
-    github: "https://github.com/Saadawy-AI/Ikea_Shopping",
+    github: "https://github.com/Saadawy-AI/Ikea-Shopping-Data-ML-Platform",
     demo: "https://saadawy-ai-ikea-shopping-dashboardapp-kpdswe.streamlit.app/",
   },
   {
