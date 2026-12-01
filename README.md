@@ -3,6 +3,7 @@
 Personal portfolio source code showcasing my primary focus in **Data Engineering**, supported by **Big Data and Distributed Systems**, with **Machine Learning** as a complementary skill set.
 
 🌐 **Live Portfolio:** https://saadawy-portfolio.vercel.app/
+📄 **Resume (PDF):** [View / Download](https://github.com/Saadawy-AI/portfolio/blob/main/public/cv.pdf)
 💼 **LinkedIn:** https://www.linkedin.com/in/muhammad-saadawy
 💻 **GitHub:** https://github.com/Saadawy-AI
 
