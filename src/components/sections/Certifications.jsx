@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import depiImg from "../../assets/certificates/depi-achievement.png";
+import huaweiImg from "../../assets/certificates/huawei-big-data-associate.png";
 import ntiImg from "../../assets/certificates/NTI Certification.jpg";
 import topPerformerImg from "../../assets/certificates/top-performer.png";
 
@@ -29,7 +30,7 @@ const certifications = [
     title: "Huawei Big Data Associate",
     issuer: "Huawei ICT Academy-Egypt",
     date: "August 2026",
-    subtitle: "Associate Training Certificate",
+    subtitle: "Certificate of Completion",
     status: "Completed",
     description:
       "Completed practical Big Data training covering distributed storage, batch and stream processing, querying, and core Hadoop ecosystem technologies, supported by hands-on exercises and a graduation project.",
@@ -45,7 +46,7 @@ const certifications = [
       "HBase",
     ],
     badge: "🏆",
-    brand: "HUAWEI",
+    image: huaweiImg,
     link: "https://github.com/Saadawy-AI/Certifications/blob/main/09_Huawei_Big_Data_Associate_Certificate.pdf",
   },
   {
