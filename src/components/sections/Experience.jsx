@@ -4,21 +4,50 @@ import { FaDatabase, FaGraduationCap, FaBrain, FaAward } from "react-icons/fa";
 
 const experiences = [
   {
+    title: "Data Engineer Trainee",
+    organization: "Digital Egypt Pioneers Initiative (DEPI) · MCIT",
+    period: "Jun 2025 – Dec 2025",
+    status: "Completed",
+    icon: <FaDatabase className="text-2xl text-cyan-300" />,
+    summary:
+      "Completed a six-month Data Engineering track focused on designing end-to-end batch and streaming pipelines, building analytics-ready data warehouses, processing data at scale, and implementing cloud analytics workflows.",
+    highlights: [
+      "Built and maintained 10+ end-to-end batch and streaming ETL pipelines using Python, SQL, Apache Spark, Apache Kafka, and Apache Airflow.",
+      "Designed 5+ Star Schema data warehouse models and improved analytical query performance by 30–40%.",
+      "Processed large datasets with Hadoop, Hive, and Spark.",
+      "Implemented workflows using Azure Data Factory, Azure Synapse Analytics, Dedicated SQL Pools, and Azure Stream Analytics.",
+      "Applied Git, GitHub Actions, and CI/CD practices to automate data engineering workflows.",
+    ],
+    stack: [
+      "Python",
+      "SQL",
+      "Apache Spark",
+      "Apache Kafka",
+      "Apache Airflow",
+      "Hadoop",
+      "Hive",
+      "Azure Data Factory",
+      "Azure Synapse",
+      "GitHub Actions",
+    ],
+    credential:
+      "https://github.com/Saadawy-AI/Certifications/blob/main/02_DEPI_Microsoft_Data_Engineer_Certificate_of_Achievement.pdf",
+    credentialLabel: "View DEPI Certificate",
+  },
+  {
     title: "Big Data Trainee",
     organization: "Huawei ICT Academy-Egypt",
     period: "Aug 4 – Aug 30, 2026",
-    status: "Completed · 95% · 80 hours",
+    status: "Completed",
     icon: <FaDatabase className="text-2xl text-red-300" />,
-    accent: "red",
     summary:
-      "Completed the 80-hour Huawei Big Data Associate training program through hands-on labs and a graduation project. The program strengthened my practical understanding of distributed storage, large-scale processing, data querying, and streaming technologies.",
+      "Completed practical Big Data training focused on distributed storage, large-scale processing, data querying, and the Hadoop ecosystem, with hands-on exercises and a graduation project.",
     highlights: [
-      "Worked with Hadoop fundamentals including HDFS, MapReduce, and YARN for distributed storage and batch processing.",
-      "Practiced distributed data processing with Apache Spark and Apache Flink.",
-      "Explored Hive and HBase for data querying, warehousing, and NoSQL storage.",
+      "Practiced distributed storage and batch-processing concepts with HDFS, MapReduce, and YARN.",
+      "Worked with Apache Spark and Apache Flink for distributed and stream-processing workflows.",
+      "Explored Hive and HBase for data warehousing, querying, and NoSQL storage.",
       "Applied Kafka and Flume concepts for data ingestion and streaming workflows.",
       "Used Python, SQL, Linux, and Jupyter Notebook throughout the practical exercises.",
-      "Completed a graduation project applying concepts and technologies from the training in a practical data-processing workflow.",
     ],
     stack: [
       "Hadoop",
@@ -34,59 +63,24 @@ const experiences = [
       "Python",
       "SQL",
       "Linux",
-      "Jupyter Notebook",
-    ],
-    metrics: [
-      { value: "95%", label: "Final score" },
-      { value: "80h", label: "Hands-on training" },
     ],
     credential:
       "https://github.com/Saadawy-AI/Certifications/blob/main/09_Huawei_Big_Data_Associate_Certificate.pdf",
-  },
-  {
-    title: "Junior Data Engineer Trainee",
-    organization: "Digital Egypt Pioneers Initiative (DEPI) · MCIT",
-    period: "Jun 2025 – Dec 2025",
-    status: "Completed",
-    icon: <FaDatabase className="text-2xl text-cyan-300" />,
-    summary:
-      "Completed a six-month Data Engineering track focused on building end-to-end data pipelines, designing analytics-ready warehouses, processing data at scale, and working with Microsoft Azure data services.",
-    highlights: [
-      "Built batch and streaming ETL workflows using Python, SQL, Apache Spark, Kafka, and Airflow.",
-      "Designed dimensional data models and Star Schema warehouses for analytical workloads.",
-      "Processed large datasets with Hadoop, Hive, and Spark.",
-      "Worked with Azure Data Factory, Azure Synapse Analytics, Dedicated SQL Pools, and Azure Stream Analytics.",
-      "Practiced version control and deployment workflows using Git, GitHub, and CI/CD fundamentals.",
-      "Recognized among the top-performing students in the program across my governorate.",
-    ],
-    stack: [
-      "Python",
-      "SQL",
-      "Apache Spark",
-      "Kafka",
-      "Airflow",
-      "Hadoop",
-      "Hive",
-      "Azure Data Factory",
-      "Azure Synapse",
-      "Git",
-      "GitHub Actions",
-    ],
+    credentialLabel: "View Huawei Certificate",
   },
   {
     title: "Machine Learning Trainee",
     organization: "National Telecommunication Institute (NTI)",
     period: "Aug 2025 – Sep 2025",
-    status: "Completed · 92%",
+    status: "Completed",
     icon: <FaBrain className="text-2xl text-pink-300" />,
     summary:
-      "Completed practical training in machine learning for data analysis, covering the end-to-end model development workflow from data preparation and feature engineering to evaluation and deployment.",
+      "Completed practical training in Machine Learning for Data Analysis, covering the model-development workflow from data preparation and feature engineering to model evaluation and deployment.",
     highlights: [
       "Developed and evaluated supervised and unsupervised machine learning models using Python.",
-      "Applied data preprocessing, exploratory analysis, feature engineering, and model selection.",
-      "Compared model performance and used evaluation metrics to guide improvements.",
+      "Applied data preprocessing, exploratory analysis, and feature engineering.",
+      "Compared model performance using appropriate evaluation metrics.",
       "Built practical prediction interfaces and deployed applications with Streamlit.",
-      "Completed 90 technical training hours and achieved a final score of 92%.",
     ],
     stack: [
       "Python",
@@ -97,20 +91,20 @@ const experiences = [
       "Model Evaluation",
       "Streamlit",
     ],
-    metrics: [
-      { value: "92%", label: "Final score" },
-      { value: "90h", label: "Technical training" },
-    ],
+    credential:
+      "https://github.com/Saadawy-AI/Certifications/blob/main/03_NTI_Machine_Learning_for_Data_Analysis_Certificate_of_Achievement.pdf",
+    credentialLabel: "View NTI Certificate",
   },
 ];
 
 const coursework = [
-  "Data Structures & Algorithms",
   "Database Systems",
-  "Object-Oriented Programming",
-  "Data Mining",
-  "Machine Learning",
+  "Data Structures & Algorithms",
+  "Data Warehousing",
   "Distributed Systems",
+  "Data Mining",
+  "Object-Oriented Programming",
+  "Machine Learning",
 ];
 
 export default function Experience() {
@@ -130,14 +124,14 @@ export default function Experience() {
           className="mb-16 text-center"
         >
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.35em] text-cyan-400">
-            Experience & Learning
+            Professional Training
           </p>
           <h2 className="text-4xl font-black text-white lg:text-5xl">
-            Building Skills Through Practice
+            Experience & Education
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-gray-400">
-            Technical training, practical assignments, and academic study that
-            shape my approach to data engineering and intelligent systems.
+            A Data Engineering-first learning path, supported by hands-on Big
+            Data training and complementary Machine Learning experience.
           </p>
         </motion.div>
 
@@ -168,24 +162,15 @@ export default function Experience() {
                       </p>
                     </div>
                   </div>
-                  <span className="w-fit shrink-0 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium text-gray-300">
+                  <span className="w-fit shrink-0 rounded-full border border-emerald-400/20 bg-emerald-400/[0.08] px-3 py-1.5 text-[11px] font-semibold text-emerald-200">
                     {item.status}
                   </span>
                 </div>
 
-                <div className="mt-5 flex flex-wrap items-center gap-2 text-xs text-gray-400">
-                  <span className="rounded-lg border border-white/10 px-3 py-1.5">
+                <div className="mt-5">
+                  <span className="rounded-lg border border-white/10 px-3 py-1.5 text-xs text-gray-400">
                     {item.period}
                   </span>
-                  {item.metrics?.map((metric) => (
-                    <span
-                      key={metric.label}
-                      className="rounded-lg border border-cyan-400/15 bg-cyan-400/[0.06] px-3 py-1.5 text-cyan-200"
-                    >
-                      <strong className="mr-1.5 text-white">{metric.value}</strong>
-                      {metric.label}
-                    </span>
-                  ))}
                 </div>
 
                 <p className="mt-5 text-sm leading-7 text-gray-400">
@@ -223,17 +208,15 @@ export default function Experience() {
                 )}
 
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-6">
-                  {item.credential ? (
-                    <a
-                      href={item.credential}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-400/[0.08] px-4 py-2 text-sm font-semibold text-cyan-200 transition hover:bg-cyan-400/15"
-                    >
-                      <FaAward />
-                      View Huawei Certificate
-                    </a>
-                  ) : <span />}
+                  <a
+                    href={item.credential}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-400/[0.08] px-4 py-2 text-sm font-semibold text-cyan-200 transition hover:bg-cyan-400/15"
+                  >
+                    <FaAward />
+                    {item.credentialLabel}
+                  </a>
                   <button
                     type="button"
                     onClick={() =>

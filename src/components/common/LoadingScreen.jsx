@@ -37,7 +37,7 @@ export default function LoadingScreen() {
 
         {/* Title */}
         <p className="mt-5 text-sm uppercase tracking-[5px] text-gray-400">
-          Data & Machine Learning Engineer
+          Data Engineering & Big Data
         </p>
 
         {/* Progress Bar */}

@@ -63,7 +63,7 @@ export default function Hero() {
               <TypeAnimation
                 sequence={[
                   "Data Engineer",
-                  1800,
+                  2200,
                   "Big Data Engineer",
                   1800,
                   "Analytics Engineer",
@@ -77,25 +77,25 @@ export default function Hero() {
  
             <p className="mt-7 max-w-2xl text-lg leading-8 text-gray-300">
 
-              I design and build end-to-end data systems — from ingestion and
-              transformation to distributed processing, orchestration, and
-              analytics. I combine Python, SQL, Spark, Kafka, Airflow, and
-              Azure with practical machine learning experience to turn raw
-              data into dependable, decision-ready products.
+              I build end-to-end Data Engineering solutions — from batch and
+              streaming ETL pipelines to orchestration, dimensional warehouses,
+              and cloud analytics. My core toolkit includes Python, SQL, Spark,
+              Kafka, Airflow, and Azure, complemented by Big Data and practical
+              Machine Learning experience.
 
             </p>
 
             <div className="mt-6 flex flex-wrap gap-3 text-sm text-gray-300">
               <span className="rounded-xl border border-cyan-400/20 bg-cyan-400/10 px-4 py-2">
-                4-Device K3s Cluster
+                End-to-End ETL
               </span>
 
               <span className="rounded-xl border border-cyan-400/20 bg-cyan-400/10 px-4 py-2">
-                32 Spark CPU Cores
+                Data Warehousing
               </span>
 
               <span className="rounded-xl border border-cyan-400/20 bg-cyan-400/10 px-4 py-2">
-                Huawei Big Data Associate · 95%
+                Batch & Streaming
               </span>
             </div>
             {/* BUTTONS */}
@@ -187,13 +187,13 @@ export default function Hero() {
 
                 <h2 className="text-3xl font-bold text-cyan-400">
 
-                  95%
+                  10+
 
                 </h2>
 
                 <p className="mt-2 text-sm text-gray-400">
 
-                  Huawei Big Data Score
+                  ETL Pipelines Built
 
                 </p>
 
@@ -203,13 +203,13 @@ export default function Hero() {
 
                 <h2 className="text-3xl font-bold text-cyan-400">
 
-                  80h
+                  5+
 
                 </h2>
 
                 <p className="mt-2 text-sm text-gray-400">
 
-                  Big Data Training
+                  Warehouse Schemas
 
                 </p>
 
@@ -318,7 +318,7 @@ export default function Hero() {
               backdrop-blur-lg"
             >
 
-               Machine Learning
+               Hadoop
 
             </motion.div>
                         <motion.div

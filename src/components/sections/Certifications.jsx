@@ -1,22 +1,43 @@
 import { motion } from "framer-motion";
 import depiImg from "../../assets/certificates/depi-achievement.png";
-import gdgImg from "../../assets/certificates/gdg-ai.png";
 import ntiImg from "../../assets/certificates/NTI Certification.jpg";
 import topPerformerImg from "../../assets/certificates/top-performer.png";
-import huaweiImg from "../../assets/certificates/huawei-big-data-associate.webp";
 
 const certifications = [
+  {
+    title: "Microsoft Data Engineer",
+    issuer: "Digital Egypt Pioneers Program (DEPI) · MCIT",
+    date: "Jun – Dec 2025",
+    subtitle: "Certificate of Achievement",
+    description:
+      "Completed a six-month Data Engineering track covering data integration, ETL pipelines, dimensional modeling, data warehousing, distributed processing, and Microsoft Azure analytics services through practical projects.",
+    tech: [
+      "Data Engineering",
+      "ETL Pipelines",
+      "Star Schema",
+      "Apache Spark",
+      "Kafka",
+      "Airflow",
+      "Azure",
+    ],
+    badge: "🚀",
+    featured: true,
+    image: depiImg,
+    link: "https://github.com/Saadawy-AI/Certifications/blob/main/02_DEPI_Microsoft_Data_Engineer_Certificate_of_Achievement.pdf",
+  },
   {
     title: "Huawei Big Data Associate",
     issuer: "Huawei ICT Academy-Egypt",
     date: "August 2026",
     subtitle: "Associate Training Certificate",
+    status: "Completed",
     description:
-      "Completed an 80-hour, hands-on Big Data program covering distributed storage, batch and stream processing, data querying, and core Hadoop ecosystem technologies. Achieved a 95% final score and completed a practical graduation project.",
+      "Completed practical Big Data training covering distributed storage, batch and stream processing, querying, and core Hadoop ecosystem technologies, supported by hands-on exercises and a graduation project.",
     tech: [
-      "95% Final Score",
-      "80 Training Hours",
       "Hadoop",
+      "HDFS",
+      "MapReduce",
+      "YARN",
       "Spark",
       "Flink",
       "Kafka",
@@ -24,30 +45,8 @@ const certifications = [
       "HBase",
     ],
     badge: "🏆",
-    featured: true,
-    image: huaweiImg,
+    brand: "HUAWEI",
     link: "https://github.com/Saadawy-AI/Certifications/blob/main/09_Huawei_Big_Data_Associate_Certificate.pdf",
-  },
-  {
-    title: "Microsoft Data Engineer",
-    issuer: "Digital Egypt Pioneers Program (DEPI) · MCIT",
-    date: "Jun – Dec 2025",
-    subtitle: "Certificate of Achievement",
-    description:
-      "Completed a six-month Data Engineering track covering data integration, ETL pipelines, data modeling, warehousing, big data processing, and Microsoft Azure analytics services through practical projects.",
-    tech: [
-      "Data Engineering",
-      "ETL",
-      "Data Modeling",
-      "Data Warehousing",
-      "Apache Spark",
-      "Kafka",
-      "Airflow",
-      "Azure",
-    ],
-    badge: "🚀",
-    image: depiImg,
-    link: "https://github.com/Saadawy-AI/Certifications/blob/main/02_DEPI_Microsoft_Data_Engineer_Certificate_of_Achievement.pdf",
   },
   {
     title: "Machine Learning for Data Analysis",
@@ -55,12 +54,12 @@ const certifications = [
     date: "Aug – Sep 2025",
     subtitle: "Certificate of Achievement",
     description:
-      "Completed 90 technical training hours in data analysis and applied machine learning, with practical work across data preparation, feature engineering, model development, and evaluation.",
+      "Completed practical training in data analysis and applied machine learning, with work across data preparation, feature engineering, model development, and evaluation.",
     tech: [
-      "92% Final Score",
-      "90 Technical Hours",
       "Machine Learning",
       "Data Analysis",
+      "Python",
+      "Scikit-learn",
       "Predictive Modeling",
     ],
     badge: "📊",
@@ -78,18 +77,6 @@ const certifications = [
     badge: "🏅",
     image: topPerformerImg,
     link: "https://github.com/Saadawy-AI/Certifications/blob/main/01_DEPI_Microsoft_Data_Engineer_Top_Performer_Recognition.pdf",
-  },
-  {
-    title: "Build with AI",
-    issuer: "Google Developer Groups OnCampus · Arab Open University",
-    date: "2026",
-    subtitle: "Certificate of Attendance & Completion",
-    description:
-      "Completed a practical workshop covering Generative AI, prompt engineering, and the use of modern AI tools to explore and build useful solutions.",
-    tech: ["Generative AI", "Prompt Engineering", "AI Tools"],
-    badge: "🤖",
-    image: gdgImg,
-    link: "https://github.com/Saadawy-AI/Certifications/blob/main/05_Build_with_AI_GDG_Certificate.pdf",
   },
 ];
 
@@ -114,11 +101,11 @@ export default function Certifications() {
             Certifications & Achievements
           </p>
           <h2 className="text-4xl font-black text-white lg:text-5xl">
-            Proof of Continuous Learning
+            Learning Backed by Credentials
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-gray-400">
-            Selected credentials and training milestones across Big Data,
-            Data Engineering, Machine Learning, and Artificial Intelligence.
+            Focused first on Data Engineering, strengthened by Big Data
+            foundations, and complemented by applied Machine Learning.
           </p>
         </motion.div>
 
@@ -131,7 +118,7 @@ export default function Certifications() {
               transition={{ duration: 0.55, delay: index * 0.08 }}
               viewport={{ once: true }}
               whileHover={{ y: -6 }}
-              className={`group overflow-hidden rounded-3xl border bg-[#08111f]/90 p-6 backdrop-blur-xl transition duration-300 hover:border-cyan-400/30 hover:shadow-[0_20px_70px_rgba(6,182,212,0.08)] sm:p-7 ${item.featured ? "border-red-400/25 ring-1 ring-red-400/10" : "border-white/10"}`}
+              className={`group overflow-hidden rounded-3xl border bg-[#08111f]/90 p-6 backdrop-blur-xl transition duration-300 hover:border-cyan-400/30 hover:shadow-[0_20px_70px_rgba(6,182,212,0.08)] sm:p-7 ${item.featured ? "border-cyan-400/25 ring-1 ring-cyan-400/10" : "border-white/10"}`}
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-center gap-4">
@@ -144,8 +131,13 @@ export default function Certifications() {
                   </div>
                 </div>
                 {item.featured && (
-                  <span className="shrink-0 rounded-full border border-red-400/25 bg-red-400/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-red-200">
-                    Featured
+                  <span className="shrink-0 rounded-full border border-cyan-400/25 bg-cyan-400/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-cyan-200">
+                    Core Focus
+                  </span>
+                )}
+                {item.status && (
+                  <span className="shrink-0 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-200">
+                    {item.status}
                   </span>
                 )}
               </div>
@@ -166,7 +158,7 @@ export default function Certifications() {
                     <div className="absolute -right-5 -top-9 h-40 w-40 rounded-full border border-red-300/15" />
                     <div className="relative flex items-center gap-2 text-sm font-black tracking-[0.28em] text-white">
                       <span className="h-2 w-2 rounded-full bg-red-400" />
-                      HUAWEI
+                      {item.brand}
                     </div>
                     <div className="relative">
                       <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-red-200">
@@ -176,18 +168,13 @@ export default function Certifications() {
                         BIG DATA
                         <span className="block text-red-300">ASSOCIATE</span>
                       </p>
-                      <div className="mt-5 flex items-end justify-between border-t border-white/15 pt-4">
-                        <div>
-                          <p className="text-3xl font-black text-white">95%</p>
-                          <p className="text-[10px] uppercase tracking-[0.16em] text-gray-400">
-                            Final Score
-                          </p>
-                        </div>
-                        <p className="text-right text-xs font-medium text-gray-300">
-                          80 HOURS
-                          <br />
+                      <div className="mt-5 flex items-center justify-between border-t border-white/15 pt-4">
+                        <span className="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-300">
+                          Completed
+                        </span>
+                        <span className="text-xs font-medium text-gray-300">
                           AUGUST 2026
-                        </p>
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -230,7 +217,7 @@ export default function Certifications() {
 
         <div className="mt-10 flex flex-col items-center justify-center gap-3 text-center">
           <p className="text-sm text-gray-400">
-            Nine certificates and recognitions across technical and professional development.
+            Explore the complete collection of professional and technical credentials.
           </p>
           <a
             href="https://github.com/Saadawy-AI/Certifications"
@@ -238,7 +225,7 @@ export default function Certifications() {
             rel="noreferrer"
             className="inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 transition hover:text-white"
           >
-            Explore the complete certificates collection <span aria-hidden="true">→</span>
+            Explore all certificates <span aria-hidden="true">→</span>
           </a>
         </div>
       </div>

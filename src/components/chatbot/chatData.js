@@ -20,7 +20,7 @@ Full Name:
 Mohamed Mostafa Saadawy
 
 Current Position:
-Final-Year Computer Science Student and Data Engineering / Big Data / Machine Learning Trainee
+Final-year Computer Science and AI student focused primarily on Data Engineering, with additional Big Data and applied Machine Learning training
 
 University:
 Minya National University
@@ -28,18 +28,15 @@ Minya National University
 Faculty:
 Faculty of Computers and Artificial Intelligence
 
-Specialization Interests:
+Specialization Interests (priority order):
 - Data Engineering
-- Big Data Engineering
-- Machine Learning Engineering
-- AI Engineering
-- Cloud Analytics
-- Data Warehousing
-- ETL Pipelines
-- Distributed Data Systems
+- ETL Pipelines and Data Warehousing
+- Cloud Analytics and Orchestration
+- Big Data and Distributed Data Systems
+- Machine Learning (complementary skill set)
 
 Current Goal:
-Actively looking for internships and junior opportunities in Data Engineering, Big Data, Machine Learning, and AI Engineering.
+Actively looking for Data Engineering internships and junior roles. Big Data is a secondary interest, with Machine Learning as a complementary skill set.
 
 Education:
 - Bachelor of Computers and Artificial Intelligence
@@ -59,7 +56,7 @@ Status: Completed
 - Applied CI/CD with Git and GitHub Actions, reducing manual intervention by 40%.
 
 Big Data Trainee - Huawei ICT Academy-Egypt · Internship
-Period: Jul 2026 - Sep 2026
+Period: Aug 4, 2026 - Aug 30, 2026
 Status: Completed
 - Built hands-on Big Data processing workflows using Hadoop, HDFS, MapReduce, YARN, Hive, and Apache Spark for large-scale data processing and analytics.
 - Developed data processing solutions with Python, SQL, Jupyter Notebook, and PySpark, applying distributed computing concepts to handle large datasets efficiently.
@@ -141,6 +138,68 @@ Tools:
 
 =============================================PROJECTS
 =============================================
+PROJECT 2
+
+Name:
+IKEA Shopping Analytics Platform
+
+Description:
+A two-layer project combining a Java Swing desktop e-commerce admin panel connected to SQL Server, extended with a Data Engineering and Machine Learning layer.
+
+Architecture:
+Java Swing App → SQL Server → ETL Pipeline → Data Warehouse → XGBoost Forecasting → Streamlit Dashboard
+
+Technologies:
+- Java Swing
+- SQL Server
+- Python
+- SQLite
+- ETL Pipelines
+- XGBoost
+- Streamlit
+
+Achievements:
+- Built complete OLTP system
+- Designed ETL Pipeline
+- Built Star Schema warehouse
+- Built forecasting model
+- Built deployed analytics dashboard
+
+GitHub:
+https://github.com/Saadawy-AI/Ikea-Shopping-Data-ML-Platform
+
+----------------------------------------------------
+
+PROJECT 3
+
+Name:
+Smart City Real-Time Data Engineering Platform
+
+Description:
+Enterprise-grade streaming architecture simulating smart city IoT sensor systems.
+
+Architecture:
+Python Simulation → Kafka Topics → Spark Structured Streaming → Docker → Parquet Storage
+
+Technologies:
+- Python
+- Apache Kafka
+- Apache Spark
+- Docker
+- Docker Compose
+- Apache Parquet
+
+Achievements:
+- Built distributed streaming architecture
+- Processed 5 Kafka topics simultaneously
+- Implemented checkpointing and watermarking
+- Simulated real-time IoT city infrastructure
+
+GitHub:
+https://github.com/Saadawy-AI/SmartCity
+
+----------------------------------------------------
+
 PROJECT 1
 
 Name:
@@ -173,68 +232,6 @@ Achievements:
 
 GitHub:
 https://github.com/Saadawy-AI/fhvhv-distributed-data-cluster
-
-----------------------------------------------------
-
-PROJECT 2
-
-Name:
-IKEA Shopping Analytics Platform
-
-Description:
-A two-layer project combining a Java Swing desktop e-commerce admin panel connected to SQL Server, extended with a Data Engineering and Machine Learning layer.
-
-Architecture:
-Java Swing App → SQL Server → ETL Pipeline → Data Warehouse → XGBoost Forecasting → Streamlit Dashboard
-
-Technologies:
-- Java Swing
-- SQL Server
-- Python
-- SQLite
-- ETL Pipelines
-- XGBoost
-- Streamlit
-
-Achievements:
-- Built complete OLTP system
-- Designed ETL Pipeline
-- Built Star Schema warehouse
-- Built forecasting model
-- Built deployed analytics dashboard
-
-GitHub:
-https://github.com/Saadawy-AI/Ikea_Shopping
-
-----------------------------------------------------
-
-PROJECT 3
-
-Name:
-Smart City Real-Time Data Engineering Platform
-
-Description:
-Enterprise-grade streaming architecture simulating smart city IoT sensor systems.
-
-Architecture:
-Python Simulation → Kafka Topics → Spark Structured Streaming → Docker → Parquet Storage
-
-Technologies:
-- Python
-- Apache Kafka
-- Apache Spark
-- Docker
-- Docker Compose
-- Apache Parquet
-
-Achievements:
-- Built distributed streaming architecture
-- Processed 5 Kafka topics simultaneously
-- Implemented checkpointing and watermarking
-- Simulated real-time IoT city infrastructure
-
-GitHub:
-https://github.com/Saadawy-AI/SmartCity
 
 ----------------------------------------------------
 
@@ -284,7 +281,28 @@ Experience:
 
 ----------------------------------------------------
 
-2) NTI Machine Learning for Data Analysis
+2) Huawei Big Data Associate
+
+Issuer:
+Huawei ICT Academy-Egypt
+
+Period:
+Aug 4, 2026 - Aug 30, 2026
+
+Status:
+Completed
+
+Experience:
+
+- Practiced distributed storage and batch processing with HDFS, MapReduce, and YARN.
+- Worked with Apache Spark and Apache Flink for distributed and stream processing.
+- Explored Hive and HBase for data warehousing, querying, and NoSQL storage.
+- Applied Kafka and Flume concepts for ingestion and streaming workflows.
+- Used Python, SQL, Linux, and Jupyter Notebook in practical exercises.
+
+----------------------------------------------------
+
+3) NTI Machine Learning for Data Analysis
 
 Experience:
 
@@ -293,20 +311,6 @@ Experience:
 - Worked on predictive modeling and analytical insights
 - Developed practical solutions for real-world data-driven problems
 - Used ML pipelines and evaluation techniques for informed decision-making
-
-----------------------------------------------------
-
-3) Build with AI Workshop
-
-Program:
-Google Developer Groups On Campus (2026)
-
-Topics Covered:
-
-- Generative AI
-- Prompt Engineering
-- Google AI Technologies
-- Practical AI Applications
 
 ----------------------------------------------------
 

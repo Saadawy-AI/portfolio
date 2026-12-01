@@ -79,9 +79,10 @@ export default function Contact() {
           </h2>
 
           <p className="mx-auto mt-4 max-w-2xl text-gray-400">
-            I'm actively seeking junior Data Engineering, Machine Learning,
-            and analytics opportunities where I can build reliable pipelines
-            and practical ML systems.
+            I'm actively seeking Data Engineering internships and junior roles,
+            especially opportunities involving ETL pipelines, data warehousing,
+            orchestration, and analytics platforms. Big Data is a secondary
+            focus, with Machine Learning as a complementary skill set.
           </p>
         </motion.div>
 

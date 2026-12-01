@@ -1,45 +1,30 @@
 const skills = [
-
-"Data Engineering",
-
-"Machine Learning",
-
-"Data Warehousing",
-
-"Natural Language Processing",
-
-"Docker",
-
-"Apache Kafka",
-
-"Apache Spark",
-
-"Apache Airflow",
-
-"Hadoop",
-
-"Python",
-
-"SQL",
-
-"Java",
-
-"C++",
-
-"C#",
-
-"Git",
-
-"GitHub",
-
-"Pandas",
-
-"NumPy",
-
-"Scikit-Learn",
-
-"XGBoost"
-
+  "Data Engineering",
+  "ETL Pipelines",
+  "Data Warehousing",
+  "Apache Airflow",
+  "Apache Kafka",
+  "SQL",
+  "Big Data & Distributed Systems",
+  "Apache Spark",
+  "PySpark",
+  "Hadoop",
+  "HDFS",
+  "Hive",
+  "Apache Flink",
+  "Python",
+  "Java",
+  "Docker",
+  "Kubernetes",
+  "Azure",
+  "Git",
+  "GitHub",
+  "Machine Learning",
+  "Scikit-Learn",
+  "Pandas",
+  "NumPy",
+  "XGBoost",
+  "Natural Language Processing"
 ];
- 
+
 export default skills;

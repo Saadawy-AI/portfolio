@@ -9,45 +9,8 @@ import road from "../../assets/road.webp";
 
 const projects = [
   {
-    title: "Big Data Project — Distributed Kubernetes Cluster for NYC FHVHV Trip Duration Prediction",
-    category: "Big Data + Machine Learning",
-    image:
-      "https://raw.githubusercontent.com/Saadawy-AI/fhvhv-distributed-data-cluster/main/Project%20Architecture.jpg",
-    problem:
-      "A distributed Big Data platform was needed to handle the full lifecycle of NYC FHVHV trip data across multiple physical machines instead of a single local environment.",
-    solution:
-      "Built a 4-device Kubernetes (K3s) cluster connected through a private Tailscale mesh network, then deployed Spark, MinIO, Airflow, Kafka, PostgreSQL, JupyterLab, and Streamlit as one integrated platform.",
-    impact:
-      "Created a working end-to-end data platform that distributed processing across 3 Spark worker nodes and enabled ML-driven trip duration prediction with analytics dashboards.",
-    architecture:
-      "NYC TLC Data -> MinIO Bronze -> Spark transformation -> MinIO Silver -> ML / analytics -> MinIO Gold -> Streamlit dashboard, orchestrated by Airflow.",
-    dataset:
-      "NYC TLC FHVHV trip dataset processed in distributed stages with MinIO as the data lake and Spark as the compute engine.",
-    challenges: [
-      "Connecting four separate physical machines into one private Kubernetes cluster.",
-      "Distributing Spark workloads across 3 worker nodes with 32 CPU cores and ~20 GiB RAM in total.",
-      "Coordinating ingestion, orchestration, storage, and analytics across multiple services.",
-    ],
-    learned:
-      "How to design and operate a real distributed Big Data platform where infrastructure, orchestration, and machine learning all work together as a single system.",
-    stack: [
-      "Kubernetes",
-      "K3s",
-      "Spark",
-      "MinIO",
-      "Airflow",
-      "Kafka",
-      "PySpark",
-      "PostgreSQL",
-      "JupyterLab",
-      "Streamlit",
-    ],
-    github: "https://github.com/Saadawy-AI/fhvhv-distributed-data-cluster",
-    demo: "https://fhvhv-distributed-data-cluster.streamlit.app/",
-  },
-  {
     title: "IKEA Shopping Analytics Platform",
-    category: "Data Engineering + ML + Analytics",
+    category: "Data Engineering & Analytics",
     image: ikea,
     problem:
       "An e-commerce admin workflow needed a cleaner way to move transactional sales data into analytics and forecasting.",
@@ -95,6 +58,43 @@ const projects = [
     github: "https://github.com/Saadawy-AI/SmartCity",
   },
   {
+    title: "Big Data Project — Distributed Kubernetes Cluster for NYC FHVHV Trip Duration Prediction",
+    category: "Big Data & Distributed Data Engineering",
+    image:
+      "https://raw.githubusercontent.com/Saadawy-AI/fhvhv-distributed-data-cluster/main/Project%20Architecture.jpg",
+    problem:
+      "A distributed Big Data platform was needed to handle the full lifecycle of NYC FHVHV trip data across multiple physical machines instead of a single local environment.",
+    solution:
+      "Built a 4-device Kubernetes (K3s) cluster connected through a private Tailscale mesh network, then deployed Spark, MinIO, Airflow, Kafka, PostgreSQL, JupyterLab, and Streamlit as one integrated platform.",
+    impact:
+      "Created a working end-to-end data platform that distributed processing across 3 Spark worker nodes and enabled ML-driven trip duration prediction with analytics dashboards.",
+    architecture:
+      "NYC TLC Data -> MinIO Bronze -> Spark transformation -> MinIO Silver -> ML / analytics -> MinIO Gold -> Streamlit dashboard, orchestrated by Airflow.",
+    dataset:
+      "NYC TLC FHVHV trip dataset processed in distributed stages with MinIO as the data lake and Spark as the compute engine.",
+    challenges: [
+      "Connecting four separate physical machines into one private Kubernetes cluster.",
+      "Distributing Spark workloads across 3 worker nodes with 32 CPU cores and ~20 GiB RAM in total.",
+      "Coordinating ingestion, orchestration, storage, and analytics across multiple services.",
+    ],
+    learned:
+      "How to design and operate a real distributed Big Data platform where infrastructure, orchestration, and machine learning all work together as a single system.",
+    stack: [
+      "Kubernetes",
+      "K3s",
+      "Spark",
+      "MinIO",
+      "Airflow",
+      "Kafka",
+      "PySpark",
+      "PostgreSQL",
+      "JupyterLab",
+      "Streamlit",
+    ],
+    github: "https://github.com/Saadawy-AI/fhvhv-distributed-data-cluster",
+    demo: "https://fhvhv-distributed-data-cluster.streamlit.app/",
+  },
+  {
     title: "Road Collisions Prediction",
     category: "Machine Learning",
     image: road,
@@ -118,7 +118,7 @@ const projects = [
     stack: ["Python", "CatBoost", "Scikit-learn", "EDA", "Streamlit"],
     github: "https://github.com/Saadawy-AI/Road-Collisions-ML",
     demo: "https://road-collision-severity-app.streamlit.app/",
-  },
+  }
 ];
 
 export default function Projects() {
@@ -145,8 +145,9 @@ export default function Projects() {
           </h2>
 
           <p className="mx-auto mt-4 max-w-2xl text-gray-400">
-            Projects that show how I approach data pipelines, streaming
-            architecture, analytics dashboards, and machine learning systems.
+            End-to-end Data Engineering, warehouse design, orchestration, and
+            streaming platforms — supported by distributed Big Data and
+            complementary Machine Learning projects.
           </p>
         </motion.div>
 

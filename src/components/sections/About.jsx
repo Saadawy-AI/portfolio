@@ -2,9 +2,9 @@ import { motion } from "framer-motion";
 import myPhoto from "../../assets/about.webp";
 
 const stats = [
+  { number: "10+", label: "ETL Pipelines Built" },
+  { number: "5+", label: "Warehouse Schemas Designed" },
   { number: "4", label: "Devices in Distributed Cluster" },
-  { number: "32", label: "Spark Cluster CPU Cores" },
-  { number: "95%", label: "Huawei Big Data Score" },
   { number: "2027", label: "Expected Graduation" },
 ];
 
@@ -23,8 +23,8 @@ export default function About() {
         </p>
         <h2 className="text-4xl font-black text-white lg:text-5xl">About Me</h2>
         <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-gray-400">
-          A practical, project-driven approach to building data platforms,
-          reliable pipelines, and intelligent applications.
+          Focused on building reliable data pipelines, analytics-ready
+          warehouses, and scalable data platforms.
         </p>
       </motion.div>
 
@@ -47,7 +47,7 @@ export default function About() {
               />
             </div>
             <div className="absolute -bottom-5 -right-5 rounded-2xl border border-cyan-400/20 bg-[#08111f] px-5 py-3 shadow-xl">
-              <p className="text-xs text-gray-400">Focused on</p>
+              <p className="text-xs text-gray-400">Core specialization</p>
               <p className="mt-1 font-bold text-cyan-300">Data Engineering</p>
             </div>
           </div>
@@ -69,32 +69,32 @@ export default function About() {
           <p className="mt-6 text-base leading-8 text-gray-300">
             I'm a final-year B.Sc. Computer Science and Artificial Intelligence
             student at Minya National University (Class of 2027), specializing
-            in Data Engineering and Big Data. I enjoy designing complete data
-            workflows — from ingestion and transformation to distributed
-            processing, orchestration, storage, and analytics.
+            in Data Engineering. I design end-to-end workflows for data
+            ingestion, transformation, orchestration, warehousing, and
+            analytics — with a strong focus on reliability and maintainability.
           </p>
 
           <p className="mt-4 text-base leading-8 text-gray-400">
-            My learning journey combines the DEPI Microsoft Data Engineer track,
-            Huawei Big Data Associate training, and NTI Machine Learning for
-            Data Analysis. Across hands-on work, I've used Python, SQL, Spark,
-            Kafka, Airflow, Hadoop, Azure analytics services, and modern
-            machine learning tools.
+            My core experience comes from building batch and streaming ETL
+            pipelines, dimensional data models, and cloud analytics workflows
+            through the DEPI Data Engineering track. I also build distributed
+            data platforms and have hands-on experience with Hadoop, Spark,
+            Kafka, Flink, and the wider Big Data ecosystem.
           </p>
 
           <p className="mt-4 text-base leading-8 text-gray-400">
-            I care about more than getting a pipeline to run. I focus on clear
-            data models, dependable processing, maintainable code, and systems
-            that make downstream analytics and decision-making easier.
+            Machine Learning is a complementary skill set: it helps me prepare
+            analytics-ready data and connect robust data pipelines to practical
+            predictive applications.
           </p>
 
           <div className="mt-7 flex flex-wrap gap-2.5">
             {[
-              "Huawei Big Data Associate",
               "DEPI Data Engineering",
-              "NTI Machine Learning",
+              "ETL & Data Warehousing",
+              "Huawei Big Data Associate",
               "Distributed Data Systems",
-              "Azure Analytics",
+              "NTI Machine Learning",
             ].map((item) => (
               <span
                 key={item}
