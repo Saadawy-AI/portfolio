@@ -1,65 +1,104 @@
-# Muhammad Saadawy — Data Engineering Portfolio
+<div align="center">
 
-Personal portfolio source code showcasing my primary focus in **Data Engineering**, supported by **Big Data and Distributed Systems**, with **Machine Learning** as a complementary skill set.
+# Muhammad Saadawy | Data Engineering Portfolio
 
-🌐 **Live Portfolio:** https://saadawy-portfolio.vercel.app/
-📄 **Resume (PDF):** [View / Download](https://github.com/Saadawy-AI/portfolio/blob/main/public/cv.pdf)
-💼 **LinkedIn:** https://www.linkedin.com/in/muhammad-saadawy
-💻 **GitHub:** https://github.com/Saadawy-AI
+### Data Engineering · Big Data · Applied Machine Learning
 
-## What you'll find
+<p>
+  <a href="https://saadawy-portfolio.vercel.app"><img src="https://img.shields.io/badge/Live%20Portfolio-Visit-0A66C2?style=for-the-badge" alt="Live portfolio"></a>
+  <a href="public/cv.pdf"><img src="https://img.shields.io/badge/Resume-PDF-BD5D38?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Resume PDF"></a>
+  <a href="https://www.linkedin.com/in/muhammad-saadawy"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+  <a href="https://github.com/Saadawy-AI"><img src="https://img.shields.io/badge/GitHub-Projects-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"></a>
+</p>
 
-- **Data Engineering:** ETL pipelines, orchestration, dimensional modeling, data warehousing, and cloud analytics.
-- **Big Data:** Distributed Spark/Hadoop processing, streaming, and data-lake architecture.
-- **Machine Learning:** Supporting predictive modeling and applied ML work.
-- **Experience & Training:** DEPI Data Engineering, Huawei Big Data Associate, and NTI Machine Learning training.
-- **Certifications:** Selected credentials with direct links to the original certificates.
+**Source code for my personal portfolio website, highlighting data platforms, distributed processing, and applied ML projects.**
 
-## Featured work
+</div>
 
-| Project | Focus | Highlights |
+---
+
+## 🧭 About the portfolio
+
+The site presents my technical work with **Data Engineering as the primary focus**, **Big Data and distributed systems as a supporting area**, and **Machine Learning as a complementary skill set**.
+
+It brings together selected projects, technical skills, training, certifications, and a downloadable CV.
+
+## 🧱 What visitors can explore
+
+| Area | Focus |
+|---|---|
+| Data Engineering | ETL pipelines, orchestration, data warehousing, dimensional modelling, analytics |
+| Big Data | Apache Spark, distributed processing, Kafka streaming, data-lake architecture |
+| Applied ML | Predictive modelling and deployed machine-learning applications |
+| Training and credentials | DEPI Data Engineering, Huawei Big Data Associate, NTI Machine Learning, and certificates |
+| Projects | Project summaries, tools, repositories, and available live demos |
+
+## ⭐ Featured projects
+
+| Project | Main focus | Technologies |
 |---|---|---|
-| [IKEA Shopping Analytics Platform](https://github.com/Saadawy-AI/Ikea-Shopping-Data-ML-Platform) | Data Engineering & Analytics | OLTP-to-Star-Schema ETL, XGBoost forecasting, Streamlit dashboard |
-| [Smart City](https://github.com/Saadawy-AI/SmartCity) | Streaming Data Engineering | Kafka topics, Spark Structured Streaming, checkpointed Parquet outputs |
-| [FHVHV Distributed Data Cluster](https://github.com/Saadawy-AI/fhvhv-distributed-data-cluster) | Big Data & Distributed Systems | 4-device K3s cluster, 3 Spark workers, 32 CPU cores, MinIO data lake, Airflow |
-| [Road Collisions ML](https://github.com/Saadawy-AI/Road-Collisions-ML) | Applied Machine Learning | CatBoost classification and deployed prediction app |
+| [IKEA Shopping Analytics Platform](https://github.com/Saadawy-AI/Ikea-Shopping-Data-ML-Platform) | OLTP-to-warehouse analytics and sales forecasting | SQL Server, Python, Star Schema, XGBoost, Streamlit |
+| [Smart City](https://github.com/Saadawy-AI/SmartCity) | Real-time IoT data processing | Kafka, Spark Structured Streaming, Docker |
+| [FHVHV Distributed Data Cluster](https://github.com/Saadawy-AI/fhvhv-distributed-data-cluster) | Distributed data lake and ML platform | K3s, Spark, MinIO, Airflow, Kafka |
+| [Road Collisions ML](https://github.com/Saadawy-AI/Road-Collisions-ML) | Collision severity classification | CatBoost, scikit-learn, Pandas |
+| [ForestIQ — Pattern Recognition Lab](https://github.com/Saadawy-AI/Pattern_Recognition_ML_Lab) | Classification, regression, and clustering experiments | Python, scikit-learn, Jupyter, Streamlit |
 
-## Tech stack
+## 🧰 Portfolio technology
 
-**Frontend:** React, Vite, Tailwind CSS 4
-**Animation & UI:** Framer Motion, Lucide React, React Icons
-**Routing:** React Router
-**Tooling:** ESLint, npm
+| Layer | Tools |
+|---|---|
+| Frontend | React, Vite |
+| Styling | Tailwind CSS |
+| Animation | Framer Motion |
+| Icons | Lucide React, React Icons |
+| Routing | React Router |
+| Code quality | ESLint |
+| Package manager | npm |
 
-## Run locally
+## 🗺️ Application structure
 
-Requirements: Node.js 20.19+ or 22.12+ and npm.
+```mermaid
+flowchart TD
+    A[Portfolio website] --> B[Home and introduction]
+    A --> C[Projects]
+    A --> D[Skills and experience]
+    A --> E[Certifications]
+    A --> F[Resume]
+    C --> G[Project repositories]
+    C --> H[Live demonstrations]
+```
 
-~~~bash
+## 🚀 Run locally
+
+### Prerequisites
+
+- Node.js **20.19+** or **22.12+**
+- npm
+
+### Install and start
+
+```bash
 git clone https://github.com/Saadawy-AI/portfolio.git
 cd portfolio
 npm install
 npm run dev
-~~~
+```
 
-## Production build
+Vite prints the local development URL after startup.
 
-~~~bash
+## 🏗️ Production build
+
+```bash
 npm run build
 npm run preview
-~~~
-
-Run the linter with:
-
-~~~bash
 npm run lint
-~~~
+```
 
-The production-ready static site is generated in the dist/ directory.
+The production-ready static site is generated in `dist/`.
 
-## Repository structure
+## 📁 Source layout
 
-~~~text
+```text
 src/
 ├── components/
 │   ├── chatbot/
@@ -73,8 +112,15 @@ src/
 └── utils/
 public/
 └── static assets, resume, robots.txt, and sitemap.xml
-~~~
+```
+
+## 🔗 Links
+
+- **Live website:** [saadawy-portfolio.vercel.app](https://saadawy-portfolio.vercel.app/)
+- **Resume:** [public/cv.pdf](public/cv.pdf)
+- **LinkedIn:** [Muhammad Saadawy](https://www.linkedin.com/in/muhammad-saadawy)
+- **GitHub:** [Saadawy-AI](https://github.com/Saadawy-AI)
 
 ---
 
-Designed and built by **Muhammad Mostafa Saadawy**.
+<div align="center"><sub>Designed and developed by Muhammad Mostafa Saadawy.</sub></div>
