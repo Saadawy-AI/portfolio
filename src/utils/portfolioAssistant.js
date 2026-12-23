@@ -35,6 +35,7 @@ function projectAnswer(project) {
     project.solution,
     "",
     "Architecture: " + project.architecture,
+    project.flow?.length ? "Pipeline flow: " + project.flow.join(" -> ") : "",
     "",
     "Key outcomes: " + (project.highlights || []).join(" "),
     "",

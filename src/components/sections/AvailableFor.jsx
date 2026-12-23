@@ -5,7 +5,7 @@ const items = [
   "Data Engineering Internships",
   "Junior Data Engineer Roles",
   "Big Data & Analytics Opportunities",
-  "Cairo · Hybrid · Remote",
+  "Egypt · Hybrid · Remote",
 ];
 
 export default function AvailableFor() {

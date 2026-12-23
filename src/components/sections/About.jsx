@@ -67,7 +67,7 @@ export default function About() {
           </h3>
 
           <p className="mt-4 text-sm leading-7 text-gray-300">
-            I'm a final-year B.Sc. Computer Science and Artificial Intelligence
+            I'm a B.Sc. Computer Science and Artificial Intelligence
             student at Minya National University (Class of 2027), specializing
             in Data Engineering. I design end-to-end workflows for data
             ingestion, transformation, orchestration, warehousing, and
@@ -82,7 +82,7 @@ export default function About() {
             Kafka, Flink, and the wider Big Data ecosystem.
           </p>
 
-          <p className="mt-4 text-base leading-8 text-gray-400">
+          <p className="mt-3 text-sm leading-7 text-gray-400">
             Machine Learning is a complementary skill set: it helps me prepare
             analytics-ready data and connect robust data pipelines to practical
             predictive applications.

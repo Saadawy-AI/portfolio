@@ -44,6 +44,7 @@ const skillGroups = [
       { name: "Delta Lake", icon: <FaDatabase className="text-emerald-400" /> },
       { name: "MinIO Data Lake", icon: <FaCloud className="text-cyan-400" /> },
       { name: "SQL", icon: <FaDatabase className="text-orange-400" /> },
+      { name: "SQL Server", icon: <FaDatabase className="text-blue-400" /> },
       { name: "Batch & Streaming", icon: <FaProjectDiagram className="text-emerald-400" /> },
     ],
   },
@@ -105,6 +106,8 @@ const skillGroups = [
     icon: <FaBrain className="text-2xl text-pink-400" />,
     skills: [
       { name: "Scikit-Learn", icon: <SiScikitlearn className="text-orange-400" /> },
+      { name: "CatBoost", icon: <FaBrain className="text-amber-400" /> },
+      { name: "XGBoost", icon: <FaBrain className="text-green-400" /> },
       { name: "Feature Engineering", icon: <FaCodeBranch className="text-purple-400" /> },
       { name: "Model Evaluation", icon: <FaProjectDiagram className="text-emerald-400" /> },
       { name: "Model Tuning", icon: <FaTools className="text-amber-400" /> },
