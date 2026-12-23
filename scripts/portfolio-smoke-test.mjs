@@ -13,6 +13,7 @@ const nav = read("src/components/layout/Navbar.jsx");
 const html = read("index.html");
 const available = read("src/components/sections/AvailableFor.jsx");
 const skills = read("src/components/sections/Skills.jsx");
+const packageJson = JSON.parse(read("package.json"));
 
 const expectedTitles = [
   "Egypt Air Quality Intelligence Platform",
@@ -42,6 +43,8 @@ assert.ok(projectUi.includes('event.key === "Escape"'), "Project modal must clos
 assert.ok(assistant.includes('import projects from "../data/projects"'), "Portfolio assistant must use canonical project data.");
 assert.ok(!assistant.includes("VITE_GEMINI_API_KEY"), "Private AI keys must never be placed in client-side code.");
 assert.ok(!assistant.includes("generativelanguage.googleapis.com"), "No direct browser Gemini request is allowed.");
+assert.ok(!("react-router-dom" in packageJson.dependencies), "Unused routing dependencies should not ship with the portfolio.");
+assert.ok(!("@icons-pack/react-simple-icons" in packageJson.dependencies), "Unused icon packs should not ship with the portfolio.");
 
 const orderedSections = ["<Hero />", "<About />", "<Skills />", "<Projects />", "<Experience />", "<Certifications />", "<Contact />"];
 const sectionPositions = orderedSections.map((section) => app.indexOf(section));

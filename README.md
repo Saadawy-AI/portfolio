@@ -53,7 +53,7 @@ It brings together selected projects, technical skills, training, certifications
 | Styling | Tailwind CSS |
 | Animation | Framer Motion |
 | Icons | Lucide React, React Icons |
-| Routing | React Router |
+| Navigation | Responsive anchor navigation with active-section tracking |
 | Code quality | ESLint |
 | Package manager | npm |
 
