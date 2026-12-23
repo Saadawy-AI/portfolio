@@ -35,7 +35,7 @@ assert.ok(projectUi.includes('import projects from "../../data/projects"'), "Pro
 assert.ok(!projectUi.includes("const projects = ["), "Project descriptions must not be duplicated in the UI component.");
 assert.ok(projectUi.includes("selectedProject.flow?.length"), "Project details must render pipeline flow.");
 assert.ok(projectUi.includes("selectedProject.highlights?.length"), "Project details must render key highlights.");
-assert.ok(projectUi.includes("aria-modal=\\"true\\""), "Project details must expose an accessible dialog.");
+assert.ok(projectUi.includes('aria-modal="true"'), "Project details must expose an accessible dialog.");
 assert.ok(projectUi.includes("getFocusableElements"), "Project modal must trap keyboard focus.");
 assert.ok(projectUi.includes('event.key === "Escape"'), "Project modal must close with Escape.");
 
