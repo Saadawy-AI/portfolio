@@ -33,8 +33,8 @@ export default function Navbar() {
     { name: "Home", id: "top" },
     { name: "About", id: "about" },
     { name: "Skills", id: "skills" },
-    { name: "Experience", id: "experience" },
     { name: "Projects", id: "projects" },
+    { name: "Experience", id: "experience" },
     { name: "Certifications", id: "certifications" },
     { name: "Contact", id: "contact" },
   ];

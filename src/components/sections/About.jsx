@@ -10,25 +10,25 @@ const stats = [
 
 export default function About() {
   return (
-    <section id="about" className="relative mx-auto max-w-7xl px-6 py-28">
+    <section id="about" className="relative mx-auto max-w-6xl px-5 py-20 sm:px-6 sm:py-24">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
-        className="mb-16 text-center"
+        className="mb-10 text-center"
       >
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.35em] text-cyan-400">
+        <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.28em] text-cyan-400">
           The Engineer Behind the Work
         </p>
-        <h2 className="text-4xl font-black text-white lg:text-5xl">About Me</h2>
-        <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-gray-400">
+        <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">About Me</h2>
+        <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-gray-400">
           Focused on building reliable data pipelines, analytics-ready
           warehouses, and scalable data platforms.
         </p>
       </motion.div>
 
-      <div className="grid items-center gap-14 lg:grid-cols-[0.85fr_1.15fr]">
+      <div className="grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr]">
         <motion.div
           initial={{ opacity: 0, x: -35 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -43,12 +43,12 @@ export default function About() {
                 src={myPhoto}
                 alt="Muhammad Mostafa Saadawy"
                 loading="lazy"
-                className="w-full max-w-[360px] rounded-[1.5rem] object-cover"
+                className="w-full max-w-[300px] rounded-[1.5rem] object-cover"
               />
             </div>
-            <div className="absolute -bottom-5 -right-5 rounded-2xl border border-cyan-400/20 bg-[#08111f] px-5 py-3 shadow-xl">
-              <p className="text-xs text-gray-400">Core specialization</p>
-              <p className="mt-1 font-bold text-cyan-300">Data Engineering</p>
+            <div className="absolute -bottom-4 -right-4 rounded-xl border border-cyan-400/20 bg-[#08111f] px-4 py-2.5 shadow-xl">
+              <p className="text-[11px] text-gray-400">Core specialization</p>
+              <p className="mt-0.5 text-sm font-bold text-cyan-300">Data Engineering</p>
             </div>
           </div>
         </motion.div>
@@ -59,14 +59,14 @@ export default function About() {
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
         >
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.22em] text-cyan-400">
+          <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-cyan-400">
             From raw data to reliable insight
           </p>
-          <h3 className="text-3xl font-black leading-tight text-white sm:text-4xl">
+          <h3 className="text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl">
             I build the systems that make data useful.
           </h3>
 
-          <p className="mt-6 text-base leading-8 text-gray-300">
+          <p className="mt-4 text-sm leading-7 text-gray-300">
             I'm a final-year B.Sc. Computer Science and Artificial Intelligence
             student at Minya National University (Class of 2027), specializing
             in Data Engineering. I design end-to-end workflows for data
@@ -74,7 +74,7 @@ export default function About() {
             analytics — with a strong focus on reliability and maintainability.
           </p>
 
-          <p className="mt-4 text-base leading-8 text-gray-400">
+          <p className="mt-3 text-sm leading-7 text-gray-400">
             My core experience comes from building batch and streaming ETL
             pipelines, dimensional data models, and cloud analytics workflows
             through the DEPI Data Engineering track. I also build distributed
@@ -88,7 +88,7 @@ export default function About() {
             predictive applications.
           </p>
 
-          <div className="mt-7 flex flex-wrap gap-2.5">
+          <div className="mt-5 flex flex-wrap gap-2">
             {[
               "DEPI Data Engineering",
               "ETL & Data Warehousing",
@@ -98,7 +98,7 @@ export default function About() {
             ].map((item) => (
               <span
                 key={item}
-                className="rounded-full border border-cyan-400/20 bg-cyan-400/[0.06] px-4 py-2 text-xs font-medium text-cyan-200"
+                className="rounded-full border border-cyan-400/20 bg-cyan-400/[0.06] px-3 py-1.5 text-[11px] font-medium text-cyan-200"
               >
                 {item}
               </span>
@@ -107,7 +107,7 @@ export default function About() {
         </motion.div>
       </div>
 
-      <div className="mt-20 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((item, index) => (
           <motion.div
             key={item.label}
@@ -115,10 +115,10 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: index * 0.08, duration: 0.5 }}
-            className="rounded-2xl border border-white/10 bg-[#08111f]/90 p-6 text-center transition hover:-translate-y-1 hover:border-cyan-400/30"
+            className="rounded-xl border border-white/10 bg-[#08111f]/90 p-5 text-center transition hover:-translate-y-1 hover:border-cyan-400/30"
           >
-            <p className="text-3xl font-black text-cyan-300">{item.number}</p>
-            <p className="mt-2 text-sm leading-6 text-gray-400">{item.label}</p>
+            <p className="text-2xl font-bold text-cyan-300">{item.number}</p>
+            <p className="mt-1.5 text-xs leading-5 text-gray-400">{item.label}</p>
           </motion.div>
         ))}
       </div>

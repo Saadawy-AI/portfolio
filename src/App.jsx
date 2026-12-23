@@ -33,11 +33,11 @@ export default function App() {
         </SectionWrapper>
 
         <SectionWrapper>
-          <Experience />
+          <Projects />
         </SectionWrapper>
 
         <SectionWrapper>
-          <Projects />
+          <Experience />
         </SectionWrapper>
 
         <SectionWrapper>

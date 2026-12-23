@@ -58,7 +58,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden px-6 py-32"
+      className="relative overflow-hidden px-5 py-24 sm:px-6 sm:py-28"
     >
       <div className="pointer-events-none absolute left-0 bottom-0 h-[450px] w-[450px] rounded-full bg-cyan-500/10 blur-[150px]" />
 
@@ -68,17 +68,17 @@ export default function Contact() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="mb-20 text-center"
+          className="mb-12 text-center"
         >
-          <p className="mb-3 uppercase tracking-[4px] text-cyan-400">
+          <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.28em] text-cyan-400">
             Contact
           </p>
 
-          <h2 className="text-4xl font-black lg:text-5xl">
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
             Open To Data Roles
           </h2>
 
-          <p className="mx-auto mt-4 max-w-2xl text-gray-400">
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-gray-400">
             I'm actively seeking Data Engineering internships and junior roles,
             especially opportunities involving ETL pipelines, data warehousing,
             orchestration, and analytics platforms. Big Data is a secondary
@@ -86,7 +86,7 @@ export default function Contact() {
           </p>
         </motion.div>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {contacts.map((item, index) => (
             <motion.a
               key={index}
@@ -107,16 +107,16 @@ export default function Contact() {
                 scale: 1.03,
               }}
  
-              className="rounded-2xl border border-cyan-400/10 bg-[#08111f] p-7 text-center transition hover:border-cyan-400/30"
+              className="rounded-xl border border-cyan-400/10 bg-[#08111f] p-5 text-center transition hover:border-cyan-400/30"
             >
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-400/10 text-2xl text-cyan-300">
+              <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-lg bg-cyan-400/10 text-xl text-cyan-300">
                 {item.icon}
               </div>
-              <h3 className="mt-4 text-xl font-bold">
+              <h3 className="mt-3 text-lg font-bold">
                 {item.title}
               </h3>
 
-              <p className="mt-3 break-all text-sm text-gray-400">
+              <p className="mt-2 break-all text-xs text-gray-400">
                 {item.value}
               </p>
             </motion.a>
@@ -130,7 +130,7 @@ export default function Contact() {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
           onSubmit={handleSubmit}
-          className="mx-auto mt-12 grid max-w-3xl gap-4 rounded-2xl border border-cyan-400/10 bg-[#08111f] p-5 sm:p-7"
+          className="mx-auto mt-10 grid max-w-3xl gap-3 rounded-2xl border border-cyan-400/10 bg-[#08111f] p-4 sm:p-6"
         >
           <div className="grid gap-4 sm:grid-cols-2">
             <input
@@ -176,14 +176,14 @@ export default function Contact() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.8 }}
-          className="mt-14 flex flex-wrap justify-center gap-5"
+          className="mt-10 flex flex-wrap justify-center gap-3"
         >
  
           <a
             href={resumeUrl}
             download
             onClick={() => trackEvent("resume_download", { source: "contact" })}
-            className="inline-flex items-center gap-2 rounded-xl bg-cyan-500 px-7 py-4 font-semibold text-black transition hover:bg-cyan-300"
+            className="inline-flex items-center gap-2 rounded-xl bg-cyan-500 px-5 py-3 text-sm font-semibold text-black transition hover:bg-cyan-300"
           >
             <FiDownload />
             Download Resume
@@ -192,7 +192,7 @@ export default function Contact() {
           <a
             href="mailto:elsameenm@gmail.com"
             onClick={() => trackEvent("contact_click", { source: "contact_cta" })}
-            className="inline-flex items-center gap-2 rounded-xl border border-cyan-400 px-7 py-4 font-semibold text-cyan-300 transition hover:bg-cyan-400 hover:text-black"
+            className="inline-flex items-center gap-2 rounded-xl border border-cyan-400 px-5 py-3 text-sm font-semibold text-cyan-300 transition hover:bg-cyan-400 hover:text-black"
           >
             <FiSend />
             Send Email
