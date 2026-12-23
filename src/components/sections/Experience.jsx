@@ -8,7 +8,7 @@ const experiences = [
     organization: "Digital Egypt Pioneers Initiative (DEPI) · MCIT",
     period: "Jun 2025 – Dec 2025",
     status: "Completed",
-    icon: <FaDatabase className="text-2xl text-cyan-300" />,
+    icon: <FaDatabase className="text-xl text-cyan-300" />,
     summary:
       "Completed a six-month Data Engineering track focused on designing end-to-end batch and streaming pipelines, building analytics-ready data warehouses, processing data at scale, and implementing cloud analytics workflows.",
     highlights: [
@@ -39,7 +39,7 @@ const experiences = [
     organization: "Huawei ICT Academy-Egypt",
     period: "Aug 4 – Aug 30, 2026",
     status: "Completed",
-    icon: <FaDatabase className="text-2xl text-red-300" />,
+    icon: <FaDatabase className="text-xl text-red-300" />,
     summary:
       "Completed practical Big Data training focused on distributed storage, large-scale processing, data querying, and the Hadoop ecosystem, with hands-on exercises and a graduation project.",
     highlights: [
@@ -73,7 +73,7 @@ const experiences = [
     organization: "National Telecommunication Institute (NTI)",
     period: "Aug 2025 – Sep 2025",
     status: "Completed",
-    icon: <FaBrain className="text-2xl text-pink-300" />,
+    icon: <FaBrain className="text-xl text-pink-300" />,
     summary:
       "Completed practical training in Machine Learning for Data Analysis, covering the model-development workflow from data preparation and feature engineering to model evaluation and deployment.",
     highlights: [
@@ -111,31 +111,31 @@ export default function Experience() {
   const [expandedExperience, setExpandedExperience] = useState(experiences[0].title);
 
   return (
-    <section id="experience" className="relative overflow-hidden px-6 py-28">
-      <div className="pointer-events-none absolute left-0 top-24 h-[360px] w-[360px] rounded-full bg-cyan-500/10 blur-[130px]" />
-      <div className="pointer-events-none absolute bottom-0 right-0 h-[320px] w-[320px] rounded-full bg-blue-500/10 blur-[130px]" />
+    <section id="experience" className="relative overflow-hidden px-4 py-20 sm:px-6 sm:py-24">
+      <div className="pointer-events-none absolute left-0 top-24 h-[280px] w-[280px] rounded-full bg-cyan-500/[0.08] blur-[115px]" />
+      <div className="pointer-events-none absolute bottom-0 right-0 h-[260px] w-[260px] rounded-full bg-blue-500/[0.08] blur-[110px]" />
 
-      <div className="relative mx-auto max-w-7xl">
+      <div className="relative mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="mb-16 text-center"
+          className="mb-10 text-center"
         >
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.35em] text-cyan-400">
+          <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.28em] text-cyan-400">
             Professional Training
           </p>
-          <h2 className="text-4xl font-black text-white lg:text-5xl">
+          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Experience & Education
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-gray-400">
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-gray-400">
             A Data Engineering-first learning path, supported by hands-on Big
             Data training and complementary Machine Learning experience.
           </p>
         </motion.div>
 
-        <div className="grid items-stretch gap-6 lg:grid-cols-2">
+        <div className="grid items-stretch gap-4 lg:grid-cols-2">
           {experiences.map((item, index) => {
             const isExpanded = expandedExperience === item.title;
 
@@ -146,59 +146,59 @@ export default function Experience() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className={`group flex h-full flex-col rounded-3xl border bg-[#08111f]/90 p-6 backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-cyan-400/30 hover:shadow-[0_20px_70px_rgba(6,182,212,0.08)] sm:p-7 ${isExpanded ? "border-cyan-400/25" : "border-white/10"}`}
+                className={`group flex h-full flex-col rounded-2xl border bg-[#08111f]/90 p-5 backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-cyan-400/30 hover:shadow-[0_16px_48px_rgba(6,182,212,0.07)] sm:p-6 ${isExpanded ? "border-cyan-400/25" : "border-white/10"}`}
               >
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                  <div className="flex min-w-0 gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-cyan-400/15 bg-cyan-400/[0.08]">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                  <div className="flex min-w-0 gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-400/15 bg-cyan-400/[0.08]">
                       {item.icon}
                     </div>
                     <div className="min-w-0">
-                      <h3 className="text-xl font-bold leading-snug text-white">
+                      <h3 className="text-lg font-bold leading-snug text-white">
                         {item.title}
                       </h3>
-                      <p className="mt-1 text-sm font-medium text-cyan-300">
+                      <p className="mt-1 text-xs font-medium leading-5 text-cyan-300">
                         {item.organization}
                       </p>
                     </div>
                   </div>
-                  <span className="w-fit shrink-0 rounded-full border border-emerald-400/20 bg-emerald-400/[0.08] px-3 py-1.5 text-[11px] font-semibold text-emerald-200">
+                  <span className="w-fit shrink-0 rounded-full border border-emerald-400/20 bg-emerald-400/[0.08] px-2.5 py-1 text-[10px] font-semibold text-emerald-200">
                     {item.status}
                   </span>
                 </div>
 
-                <div className="mt-5">
-                  <span className="rounded-lg border border-white/10 px-3 py-1.5 text-xs text-gray-400">
+                <div className="mt-4">
+                  <span className="rounded-md border border-white/10 px-2.5 py-1 text-[11px] text-gray-400">
                     {item.period}
                   </span>
                 </div>
 
-                <p className="mt-5 text-sm leading-7 text-gray-400">
+                <p className="mt-4 text-xs leading-6 text-gray-400">
                   {item.summary}
                 </p>
 
                 {isExpanded && (
                   <>
-                    <div className="mt-6 h-px bg-gradient-to-r from-cyan-400/30 via-white/10 to-transparent" />
-                    <h4 className="mt-5 text-xs font-bold uppercase tracking-[0.22em] text-gray-300">
+                    <div className="mt-5 h-px bg-gradient-to-r from-cyan-400/30 via-white/10 to-transparent" />
+                    <h4 className="mt-4 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-300">
                       Key Learning & Contributions
                     </h4>
-                    <ul className="mt-4 space-y-3">
+                    <ul className="mt-3 space-y-2.5">
                       {item.highlights.map((highlight) => (
                         <li
                           key={highlight}
-                          className="flex gap-3 text-sm leading-6 text-gray-300"
+                          className="flex gap-2.5 text-xs leading-5 text-gray-300"
                         >
-                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
+                          <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-cyan-400" />
                           <span>{highlight}</span>
                         </li>
                       ))}
                     </ul>
-                    <div className="mt-5 flex flex-wrap gap-2">
+                    <div className="mt-4 flex flex-wrap gap-1.5">
                       {item.stack.map((tech) => (
                         <span
                           key={tech}
-                          className="rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[11px] text-gray-300"
+                          className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-0.5 text-[10px] text-gray-400"
                         >
                           {tech}
                         </span>
@@ -207,14 +207,14 @@ export default function Experience() {
                   </>
                 )}
 
-                <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-6">
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-5">
                   <a
                     href={item.credential}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-400/[0.08] px-4 py-2 text-sm font-semibold text-cyan-200 transition hover:bg-cyan-400/15"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/25 bg-cyan-400/[0.08] px-3 py-1.5 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-400/15"
                   >
-                    <FaAward />
+                    <FaAward className="h-3.5 w-3.5" />
                     {item.credentialLabel}
                   </a>
                   <button
@@ -223,7 +223,7 @@ export default function Experience() {
                       setExpandedExperience(isExpanded ? null : item.title)
                     }
                     aria-expanded={isExpanded}
-                    className="rounded-full border border-white/10 px-4 py-2 text-sm font-medium text-gray-300 transition hover:border-cyan-400/30 hover:text-cyan-200"
+                    className="rounded-full border border-white/10 px-3 py-1.5 text-xs font-medium text-gray-300 transition hover:border-cyan-400/30 hover:text-cyan-200"
                   >
                     {isExpanded ? "Show less" : "Explore details"}
                   </button>
@@ -237,43 +237,43 @@ export default function Experience() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.3 }}
             viewport={{ once: true }}
-            className="rounded-3xl border border-white/10 bg-[#08111f]/90 p-7 backdrop-blur-xl sm:p-8"
+            className="rounded-2xl border border-white/10 bg-[#08111f]/90 p-5 backdrop-blur-xl sm:p-6"
           >
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-400/15 bg-cyan-400/[0.08]">
-                <FaGraduationCap className="text-2xl text-cyan-300" />
+                <FaGraduationCap className="text-xl text-cyan-300" />
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-cyan-400">
                   Education
                 </p>
-                <h3 className="mt-1 text-xl font-bold text-white">
+                <h3 className="mt-1 text-lg font-bold leading-snug text-white">
                   B.Sc. Computer Science & Artificial Intelligence
                 </h3>
               </div>
             </div>
 
-            <p className="mt-5 text-sm font-medium text-gray-300">
+            <p className="mt-4 text-xs font-medium text-gray-300">
               Minya National University · Egypt
             </p>
-            <div className="mt-5 flex items-end justify-between rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+            <div className="mt-4 flex items-end justify-between rounded-xl border border-white/10 bg-white/[0.03] p-4">
               <div>
-                <p className="text-xs uppercase tracking-[0.18em] text-gray-500">
+                <p className="text-[10px] uppercase tracking-[0.16em] text-gray-500">
                   Expected graduation
                 </p>
-                <p className="mt-1 text-3xl font-black text-cyan-300">2027</p>
+                <p className="mt-1 text-2xl font-bold text-cyan-300">2027</p>
               </div>
-              <FaGraduationCap className="mb-1 text-3xl text-cyan-400/50" />
+              <FaGraduationCap className="mb-1 text-2xl text-cyan-400/50" />
             </div>
 
-            <h4 className="mt-7 text-xs font-bold uppercase tracking-[0.22em] text-gray-300">
+            <h4 className="mt-5 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-300">
               Relevant Coursework
             </h4>
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-3 flex flex-wrap gap-1.5">
               {coursework.map((item) => (
                 <span
                   key={item}
-                  className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-xs text-gray-300"
+                  className="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-[11px] text-gray-400"
                 >
                   {item}
                 </span>
