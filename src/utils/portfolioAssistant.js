@@ -41,7 +41,8 @@ function projectAnswer(project) {
     "Technology: " + project.stack.join(", "),
     "",
     "GitHub: " + project.github,
-    project.demo ? "Live demo: " + project.demo : "",
+    project.operationalNote ? "Implementation note: " + project.operationalNote : "",
+    project.demo ? (project.demoLabel || "Live demo") + ": " + project.demo : "",
   ].filter(Boolean).join("\n");
 }
 
