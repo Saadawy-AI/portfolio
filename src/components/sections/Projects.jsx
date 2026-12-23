@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiArrowRight, FiExternalLink, FiGithub, FiX } from "react-icons/fi";
 import { trackEvent } from "../../utils/analytics";
@@ -7,6 +7,22 @@ import projects from "../../data/projects";
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
+
+  useEffect(() => {
+    if (!selectedProject) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setSelectedProject(null);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedProject]);
 
   return (
     <section id="projects" className="relative px-4 py-20 sm:px-6 sm:py-24">
@@ -51,6 +67,7 @@ export default function Projects() {
                   trackEvent("project_open", { project: project.title })
                   setSelectedProject(project);
                 }}
+                aria-label={`View case study: ${project.title}`}
                 className="group flex h-full w-full flex-col text-left"
               >
                 <div className="relative aspect-[16/8] shrink-0 overflow-hidden bg-[#050b16]">
@@ -83,7 +100,7 @@ export default function Projects() {
                     </div>
 
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-[3px] text-gray-500">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.17em] text-gray-500">
                         Impact
                       </p>
                       <p className="mt-1.5 line-clamp-2 text-xs leading-[1.55] text-cyan-100/90">
@@ -121,6 +138,9 @@ export default function Projects() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedProject(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="project-modal-title"
             className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/80 p-4 backdrop-blur-xl"
           >
             <motion.div
@@ -135,7 +155,7 @@ export default function Projects() {
                   <span className="rounded-full bg-cyan-400/10 px-2.5 py-1 text-xs text-cyan-300">
                     {selectedProject.category}
                   </span>
-                  <h2 className="mt-3 text-2xl font-bold tracking-tight">
+                  <h2 id="project-modal-title" className="mt-3 text-2xl font-bold tracking-tight">
                     {selectedProject.title}
                   </h2>
                 </div>
@@ -184,6 +204,17 @@ export default function Projects() {
                   {selectedProject.architecture}
                 </p>
               </div>
+
+              {selectedProject.operationalNote && (
+                <aside className="mt-4 rounded-xl border border-amber-300/15 bg-amber-300/[0.04] p-4">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-amber-200">
+                    Implementation note
+                  </p>
+                  <p className="mt-2 text-xs leading-6 text-gray-300">
+                    {selectedProject.operationalNote}
+                  </p>
+                </aside>
+              )}
 
               <div className="mt-5 grid gap-5 md:grid-cols-2">
                 <div className="rounded-xl border border-white/10 bg-white/[0.03] p-5">
@@ -237,7 +268,7 @@ export default function Projects() {
                 <a
                   href={selectedProject.github}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   onClick={() =>
                     trackEvent("project_github_click", {
                       project: selectedProject.title,
@@ -253,7 +284,7 @@ export default function Projects() {
                   <a
                     href={selectedProject.demo}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     onClick={() =>
                       trackEvent("project_demo_click", {
                         project: selectedProject.title,
@@ -262,7 +293,7 @@ export default function Projects() {
                     className="inline-flex items-center gap-2 rounded-xl bg-cyan-500 px-5 py-3 font-semibold text-black transition hover:bg-cyan-300"
                   >
                     <FiExternalLink className="h-4 w-4" />
-                    Live Demo
+                    {selectedProject.demoLabel || "Live Demo"}
                   </a>
                 )}
               </div>

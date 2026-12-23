@@ -38,7 +38,7 @@ It brings together selected projects, technical skills, training, certifications
 
 | Project | Main focus | Technologies |
 |---|---|---|
-| [Egypt Air Quality Intelligence Platform](https://github.com/Saadawy-AI/Egypt-Air-Quality-Intelligence-Platform) | Cloud-ready air-quality lakehouse and governed analytics for Egypt's 27 governorates | Python, Kafka, Airflow, Databricks, PySpark, ADLS Gen2, Delta Lake, PostgreSQL |
+| [Egypt Air Quality Intelligence Platform](https://github.com/Saadawy-AI/Egypt-Air-Quality-Intelligence-Platform) | Governed air-quality data platform for Egypt's 27 governorates, with a documented Azure lakehouse target path | Python, Kafka, Airflow, Databricks, PySpark, ADLS Gen2, Delta Lake, PostgreSQL |
 | [FHVHV Distributed Kubernetes Cluster](https://github.com/Saadawy-AI/fhvhv-distributed-data-cluster) | Four-device distributed data platform for NYC trip-duration prediction | K3s, Spark, MinIO, Airflow, Kafka, PostgreSQL |
 | [IKEA Shopping Analytics Platform](https://github.com/Saadawy-AI/Ikea-Shopping-Data-ML-Platform) | OLTP-to-warehouse analytics and sales forecasting | SQL Server, Python, Star Schema, XGBoost, Streamlit |
 | [Smart City Real-Time Pipeline](https://github.com/Saadawy-AI/SmartCity) | Real-time multi-topic streaming and distributed processing | Kafka, Spark Structured Streaming, Docker, Parquet |
@@ -106,9 +106,7 @@ src/
 │   ├── common/
 │   ├── layout/
 │   └── sections/
-├── data/
-├── pages/
-├── hooks/
+├── data/                        # Canonical project case-study data
 ├── assets/
 └── utils/
 public/

@@ -11,11 +11,11 @@ const projects = [
       problem:
         "Air-quality and weather data for Egypt comes from independent providers with different schemas, timestamps, geographic coverage, and measurement semantics. The platform needs a traceable pipeline that can publish reliable products without confusing station observations, provider AQI, and research model outputs.",
       solution:
-        "Built a source-to-consumption platform around Python ingestion and validation, Kafka-compatible event transport, an ADLS Gen2 medallion lakehouse, PySpark and Azure Databricks processing, Airflow orchestration, and Streamlit products. Operational telemetry, notifications, and audit records are isolated in a separate PostgreSQL OLTP boundary.",
+        "Implemented a source-to-consumption platform with Python ingestion and validation, Kafka-compatible transport, dimensional processing, Airflow orchestration, and Streamlit products. Its cloud target path is organized around Azure Event Hubs, ADLS Gen2, Azure Databricks, PySpark, and Delta Lake; local Kafka and Spark support development and diagnostics. Operational telemetry, notifications, and audit records remain isolated in a separate PostgreSQL OLTP boundary.",
       impact:
-        "Established a governed data platform for Egypt's 27 governorates, with source lineage, data-quality and publication gates, dimensional analytics, and explicit separation between operational monitoring, published analytics, and research-only ML.",
+        "Established a governed platform foundation for Egypt's 27 governorates, with source lineage, data-quality and publication gates, dimensional analytics, and clear boundaries between operational monitoring, published analytics, and research-only ML.",
       architecture:
-        "OpenAQ + Open-Meteo Air Quality / Weather -> Python ingestion, normalization & validation -> Azure Event Hubs (Kafka protocol; local Kafka for development) -> ADLS Gen2 Bronze -> Azure Databricks / PySpark + Delta Lake -> Silver dimensional warehouse -> Gold Analytics and gated ML outputs -> Streamlit. Airflow orchestrates workflows; PostgreSQL stores operational OLTP separately.",
+        "Cloud target path: OpenAQ + Open-Meteo Air Quality / Weather -> Python ingestion, normalization & validation -> Azure Event Hubs (Kafka protocol) -> ADLS Gen2 Bronze -> Azure Databricks / PySpark + Delta Lake -> Silver dimensional warehouse -> Gold Analytics and gated ML outputs -> Streamlit. Airflow orchestrates workflows. Local Kafka / Spark are for development and diagnostics; PostgreSQL stores operational OLTP separately.",
       flow: [
         "OpenAQ + Open-Meteo",
         "Python Ingestion",
@@ -60,6 +60,8 @@ const projects = [
       ],
       github: "https://github.com/Saadawy-AI/Egypt-Air-Quality-Intelligence-Platform",
       demo: "https://egypt-air-quality-intelligence-platform-kzg4nyxhvzpkcgmgjqpzvg.streamlit.app/",
+      demoLabel: "Open Dashboard",
+      operationalNote: "The hosted dashboard is a consumer-facing view of versioned snapshots; it does not by itself mean the Azure ingestion pipeline is currently running. Cloud execution is guarded by Event Hubs connectivity preflight. The five-day PM2.5 / PM10 model is research-only, not an approved operational forecast.",
     },
   {
       slug: "distributed-kubernetes-cluster-for-nyc-fhvhv-trip-duration-prediction",
