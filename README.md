@@ -31,7 +31,8 @@ It brings together selected projects, technical skills, training, certifications
 | Big Data | Apache Spark, distributed processing, Kafka streaming, Kubernetes, and data-lake architecture |
 | Applied ML | Predictive modelling and deployed machine-learning applications |
 | Training and credentials | DEPI Data Engineering, Huawei Big Data Associate, NTI Machine Learning, and certificates |
-| Projects | Project summaries, tools, repositories, and available live demos |
+| Projects | Five selected case studies with architecture, challenges, technology stacks, repositories, and available live demos |
+| Portfolio assistant | Instant answers grounded in the published project, skills, training, and contact information |
 
 ## ⭐ Featured projects
 
