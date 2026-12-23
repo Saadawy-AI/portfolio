@@ -18,9 +18,9 @@ export default function App() {
   return (
     <>
       <ScrollProgress />
-      <Navbar />
+      <a href="#main-content" className="sr-only z-[100002] rounded-lg bg-cyan-400 px-4 py-2 font-semibold text-black focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to main content</a>\n      <Navbar />
 
-      <main className="relative">
+      <main id="main-content" className="relative">
         <Hero />
         <AvailableFor />
 

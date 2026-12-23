@@ -124,7 +124,7 @@ export default function Experience() {
           className="mb-10 text-center"
         >
           <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.28em] text-cyan-400">
-            Professional Training
+            Training & Education
           </p>
           <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Experience & Education
@@ -211,7 +211,7 @@ export default function Experience() {
                   <a
                     href={item.credential}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/25 bg-cyan-400/[0.08] px-3 py-1.5 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-400/15"
                   >
                     <FaAward className="h-3.5 w-3.5" />
