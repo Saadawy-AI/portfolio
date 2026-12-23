@@ -9,6 +9,46 @@ import road from "../../assets/road.webp";
 
 const projects = [
   {
+    title: "Egypt Air Quality Intelligence Platform",
+    category: "End-to-End Data Engineering & Cloud Lakehouse",
+    image: "https://raw.githubusercontent.com/Saadawy-AI/Egypt-Air-Quality-Intelligence-Platform/main/docs/assets/screenshots/00_System_Architecture.jpg",
+    problem:
+      "Egyptian air-quality and weather data arrives from multiple providers with different schemas, timestamps, geographic coverage, and measurement semantics. The platform needs a traceable pipeline that can publish useful products without mixing station observations, provider AQI, and research model outputs.",
+    solution:
+      "Built a source-to-consumption platform around Python ingestion and validation, Kafka-compatible event transport, an ADLS Gen2 medallion lakehouse, PySpark and Azure Databricks processing, Airflow orchestration, and Streamlit products. Operational telemetry, notifications, and audit records are kept in a separate PostgreSQL OLTP boundary.",
+    impact:
+      "Established a governed data platform for Egypt's 27 governorates, with source lineage, data-quality and publication gates, dimensional analytics, and explicit separation between operational monitoring, published analytics, and research-only ML.",
+    architecture:
+      "OpenAQ + Open-Meteo Air Quality / Weather -> Python ingestion, normalization & validation -> Azure Event Hubs (Kafka protocol; local Kafka for development) -> ADLS Gen2 Bronze -> Azure Databricks / PySpark + Delta Lake -> Silver dimensional warehouse -> Gold Analytics and gated ML outputs -> Streamlit. Airflow orchestrates workflows; PostgreSQL stores operational OLTP separately.",
+    dataset:
+      "Core feeds: OpenAQ station observations, Open-Meteo Air Quality, and Open-Meteo Weather. The data model preserves source identity, sensor and event-time lineage, multiple readings within an hour, and Africa/Cairo reporting context. CAMS historical and research data is handled as a separately qualified dataset.",
+    challenges: [
+      "Preserving source, sensor, and batch lineage while preventing duplicate or conflicting records from collapsing into one hourly row.",
+      "Designing Silver dimensional facts that retain multiple OpenAQ readings in the same hour and keep provider/model outputs separate from physical observations.",
+      "Maintaining a strict boundary between the analytical lakehouse and PostgreSQL operational OLTP services.",
+      "Adding freshness, completeness, validation, and release gates so stale snapshots or research forecasts are not presented as approved operational products.",
+    ],
+    learned:
+      "How to design cloud-ready lakehouse platforms with reliable ingestion, event-time governance, dimensional modeling, orchestration, independent consumer products, and explicit ML release controls.",
+    stack: [
+      "Python",
+      "Apache Kafka",
+      "Azure Event Hubs",
+      "Apache Airflow",
+      "Azure Databricks",
+      "Apache Spark",
+      "PySpark",
+      "ADLS Gen2",
+      "Delta Lake",
+      "PostgreSQL",
+      "Docker",
+      "Streamlit",
+      "Pytest",
+    ],
+    github: "https://github.com/Saadawy-AI/Egypt-Air-Quality-Intelligence-Platform",
+    demo: "https://egypt-air-quality-intelligence-platform-kzg4nyxhvzpkcgmgjqpzvg.streamlit.app/",
+  },
+  {
     title: "IKEA Shopping Analytics Platform",
     category: "Data Engineering & Analytics",
     image: ikea,
