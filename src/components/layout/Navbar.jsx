@@ -10,7 +10,7 @@ export default function Navbar() {
 
 
   useEffect(() => {
-    const sections = ["top", "about", "skills", "experience", "projects", "certifications", "contact"];
+    const sections = ["top", "about", "skills", "projects", "experience", "certifications", "contact"];
 
     const handleScroll = () => {
       const current = window.scrollY;

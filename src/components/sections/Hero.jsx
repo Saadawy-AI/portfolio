@@ -43,8 +43,8 @@ export default function Hero() {
             <div className="mb-7 flex items-center gap-3 lg:hidden">
               <img src={profile} alt="Muhammad Mostafa Saadawy" className="h-16 w-16 rounded-2xl border border-cyan-400/25 object-cover" />
               <div>
-                <p className="text-xs font-semibold text-white">Muhammad Mostafa Saadawy</p>
-                <p className="mt-1 text-[11px] text-gray-400">Data Engineering · Big Data</p>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-cyan-300">Data Engineering</p>
+                <p className="mt-1 text-[11px] text-gray-400">Big Data · Analytics</p>
               </div>
             </div>
 
@@ -154,6 +154,7 @@ export default function Hero() {
 
               <a
                 href="https://github.com/Saadawy-AI"
+                aria-label="GitHub profile"
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => trackEvent("social_click", { platform: "github", source: "hero" })}
@@ -164,6 +165,7 @@ export default function Hero() {
 
               <a
                 href="https://www.linkedin.com/in/muhammad-saadawy-b52b01226/"
+                aria-label="LinkedIn profile"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent("social_click", { platform: "linkedin", source: "hero" })}
@@ -174,6 +176,7 @@ export default function Hero() {
  
               <a
                 href="mailto:elsameenm@gmail.com"
+                aria-label="Send email"
                 onClick={() => trackEvent("contact_click", { source: "hero_email_icon" })}
                 className="transition hover:text-cyan-400"
               >
@@ -207,15 +210,15 @@ export default function Hero() {
 
               </div>
 
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-5 text-center backdrop-blur-xl">
+              <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3 text-center backdrop-blur-xl sm:rounded-2xl sm:p-5">
 
-                <h2 className="text-3xl font-bold text-cyan-400">
+                <h2 className="text-2xl font-bold text-cyan-400 sm:text-3xl">
 
                   5+
 
                 </h2>
 
-                <p className="mt-2 text-sm text-gray-400">
+                <p className="mt-1.5 text-[10px] leading-4 text-gray-400 sm:mt-2 sm:text-sm">
 
                   Warehouse Schemas
 
@@ -223,17 +226,17 @@ export default function Hero() {
 
               </div>
 
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-5 text-center backdrop-blur-xl">
+              <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3 text-center backdrop-blur-xl sm:rounded-2xl sm:p-5">
 
-                <h2 className="text-3xl font-bold text-cyan-400">
+                <h2 className="text-2xl font-bold text-cyan-400 sm:text-3xl">
 
                   27
 
                 </h2>
 
-                <p className="mt-2 text-sm text-gray-400">
+                <p className="mt-1.5 text-[10px] leading-4 text-gray-400 sm:mt-2 sm:text-sm">
 
-                  Governorates in EAQI
+                  Governorates in platform scope
 
                 </p>
 

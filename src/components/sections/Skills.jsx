@@ -22,8 +22,6 @@ import {
   SiPandas,
   SiNumpy,
   SiStreamlit,
-  SiFastapi,
-  SiMysql,
 } from "react-icons/si";
 
 const skillGroups = [
@@ -45,7 +43,7 @@ const skillGroups = [
       { name: "ADLS Gen2", icon: <FaDatabase className="text-cyan-400" /> },
       { name: "Delta Lake", icon: <FaDatabase className="text-emerald-400" /> },
       { name: "MinIO Data Lake", icon: <FaCloud className="text-cyan-400" /> },
-      { name: "SQL", icon: <SiMysql className="text-orange-500" /> },
+      { name: "SQL", icon: <FaDatabase className="text-orange-400" /> },
       { name: "Batch & Streaming", icon: <FaProjectDiagram className="text-emerald-400" /> },
     ],
   },
@@ -78,7 +76,7 @@ const skillGroups = [
     skills: [
       { name: "Python", icon: <SiPython className="text-yellow-400" /> },
       { name: "Java", icon: <FaJava className="text-red-500" /> },
-      { name: "REST APIs", icon: <SiFastapi className="text-green-500" /> },
+      { name: "REST APIs", icon: <FaProjectDiagram className="text-green-400" /> },
       { name: "Object-Oriented Programming", icon: <FaCodeBranch className="text-cyan-400" /> },
       { name: "Jupyter Notebook", icon: <FaCode className="text-purple-400" /> },
     ],
