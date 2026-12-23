@@ -1,4 +1,5 @@
 import Navbar from "./components/layout/Navbar";
+import Footer from "./components/layout/Footer";
 
 import Hero from "./components/sections/Hero";
 import AvailableFor from "./components/sections/AvailableFor";
@@ -11,11 +12,12 @@ import Contact from "./components/sections/Contact";
 import ChatBot from "./components/chatbot/ChatBot";
 
 import SectionWrapper from "./components/common/SectionWrapper";
+import ScrollProgress from "./components/common/ScrollProgress";
 
 export default function App() {
   return (
     <>
-      {/* Navbar */}
+      <ScrollProgress />
       <Navbar />
 
       <main className="relative">
@@ -47,6 +49,7 @@ export default function App() {
         </SectionWrapper>
       </main>
 
+      <Footer />
       <ChatBot />
     </>
   );

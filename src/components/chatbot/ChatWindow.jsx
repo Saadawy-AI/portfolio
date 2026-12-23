@@ -1,334 +1,186 @@
-import { useState, useRef, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Mic, Send, Trash2, X } from "lucide-react";
-import { portfolioContext } from "./chatData";
+import { answerPortfolioQuestion } from "../../utils/portfolioAssistant";
 import { trackEvent } from "../../utils/analytics";
+
 const suggestions = [
-  "Tell me about yourself",
-  "Explain IKEA project",
-  "Explain Smart City project",
-  "What are your skills?",
+  "Explain the EAQI platform",
+  "Tell me about the distributed cluster",
+  "What are his core skills?",
+  "How can I contact Mohamed?",
 ];
 
+const initialMessage = {
+  sender: "bot",
+  text: "Hello! I'm Mohamed's Portfolio Assistant. I can guide you through his projects, technical skills, training, and career interests.",
+};
+
 export default function ChatWindow({ close }) {
-  const [messages, setMessages] = useState([
-    {
-      sender: "bot",
-      text: "Hello. I am Mohamed's portfolio assistant. Ask me about his projects, skills, experience, or availability.",
-    },
-  ]);
-
+  const [messages, setMessages] = useState([initialMessage]);
   const [input, setInput] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [history, setHistory] = useState([]);
-
+  const [notice, setNotice] = useState("");
   const chatRef = useRef(null);
   const recognitionRef = useRef(null);
 
-  // Auto scroll
   useEffect(() => {
-    if (chatRef.current) {
-      chatRef.current.scrollTop =
-        chatRef.current.scrollHeight;
-    }
+    const element = chatRef.current;
+    if (element) element.scrollTo({ top: element.scrollHeight, behavior: "smooth" });
   }, [messages]);
 
-  // Typing effect
-  const typeResponse = (fullText) => {
-    let index = 0;
-    let current = "";
+  useEffect(() => () => {
+    recognitionRef.current?.stop?.();
+  }, []);
 
-    setMessages((prev) => [
-      ...prev,
-      { sender: "bot", text: "" },
+  const sendMessage = (value) => {
+    const question = String(value || "").trim();
+    if (!question) return;
+
+    const answer = answerPortfolioQuestion(question);
+    setMessages((current) => [
+      ...current,
+      { sender: "user", text: question },
+      { sender: "bot", text: answer },
     ]);
-
-    const interval = setInterval(() => {
-      current += fullText[index];
-
-      setMessages((prev) => {
-        const updated = [...prev];
-        updated[updated.length - 1].text = current;
-        return updated;
-      });
-
-      index++;
-
-      if (index >= fullText.length) {
-        clearInterval(interval);
-      }
-    }, 10);
+    setInput("");
+    setNotice("");
+    trackEvent("portfolio_assistant_question", { length: question.length });
   };
 
-  // Voice Recognition
   const startVoice = () => {
-    const SpeechRecognition =
-      window.SpeechRecognition ||
-      window.webkitSpeechRecognition;
-
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRecognition) {
-      alert("Voice recognition is not supported.");
+      setNotice("Voice input is not supported in this browser. You can type your question instead.");
       return;
     }
 
     const recognition = new SpeechRecognition();
-
     recognition.lang = "en-US";
-
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
     recognition.onresult = (event) => {
-      const transcript =
-        event.results[0][0].transcript;
-
-      setInput(transcript);
+      const transcript = event.results?.[0]?.[0]?.transcript || "";
+      if (transcript) setInput(transcript);
     };
-
-    recognition.start();
-
+    recognition.onerror = () => setNotice("Voice input could not be started. Please type your question.");
+    recognition.onend = () => {
+      recognitionRef.current = null;
+    };
     recognitionRef.current = recognition;
-  };
-
-  // Gemini API
-  const askGemini = async (question) => {
-    const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
-
-    if (!apiKey) {
-      return "API Error: Gemini API key is not configured. Add VITE_GEMINI_API_KEY to .env and restart the dev server.";
-    }
-
-    const conversationHistory = history
-      .map((msg) => `${msg.role}: ${msg.text}`)
-      .join("\n");
-
-    const prompt = `
-${portfolioContext}
-
-Previous Conversation:
-${conversationHistory}
-
-User Question:
-${question}
-`;
-
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          contents: [
-            {
-              parts: [
-                {
-                  text: prompt,
-                },
-              ],
-            },
-          ],
-        }),
-      }
-    );
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      if (response.status === 401 || response.status === 403) {
-        return "API Error: Invalid or unauthorized Gemini API credentials. Check your key and Google Cloud project settings.";
-      }
-      return `API Error: ${data.error?.message || "Unknown error"}`;
-    }
-
-    return (
-      data?.candidates?.[0]?.content?.parts?.[0]?.text ||
-      "No response from Gemini."
-    );
-  };
-
-  // Send Message
-  const sendMessage = async (text) => {
-    if (!text.trim()) return;
-
-    setMessages((prev) => [
-      ...prev,
-      { sender: "user", text },
-    ]);
-
-    setInput("");
-    setLoading(true);
-
+    setNotice("Listening…");
     try {
-      const aiResponse = await askGemini(text);
-
-      setHistory((prev) => [
-        ...prev,
-        { role: "user", text },
-        { role: "assistant", text: aiResponse },
-      ]);
-
-      setLoading(false);
-
-      typeResponse(aiResponse);
+      recognition.start();
     } catch {
-      setLoading(false);
-
-      setMessages((prev) => [
-        ...prev,
-        {
-          sender: "bot",
-          text: "Error connecting to Gemini API.",
-        },
-      ]);
+      setNotice("Voice input is already active. Please try again in a moment.");
     }
   };
 
-  // Clear Chat
   const clearChat = () => {
-    setMessages([
-      {
-        sender: "bot",
-        text: "Chat cleared. Ask me again.",
-      },
-    ]);
-
-    setHistory([]);
+    setMessages([{ ...initialMessage, text: "Conversation cleared. What would you like to know about Mohamed?" }]);
+    setNotice("");
+    trackEvent("portfolio_assistant_cleared");
   };
 
   return (
-    <div className="fixed inset-x-3 bottom-20 z-[9999] h-[min(680px,calc(100vh-6rem))] rounded-2xl border border-cyan-400/20 bg-[#08111f]/95 p-4 shadow-2xl backdrop-blur-xl sm:inset-x-auto sm:bottom-28 sm:right-8 sm:w-[400px] sm:p-5">
-
-      {/* HEADER */}
-
-      <div className="mb-4 flex items-center justify-between">
-        <h3 className="font-bold text-cyan-400">
-          AI Portfolio Assistant
-        </h3>
- 
-        <div className="flex gap-2">
+    <section
+      id="portfolio-assistant-window"
+      role="dialog"
+      aria-modal="false"
+      aria-label="Portfolio assistant"
+      className="fixed inset-x-3 bottom-20 z-[9999] flex h-[min(650px,calc(100dvh-6rem))] flex-col rounded-2xl border border-cyan-400/20 bg-[#08111f]/[0.98] p-3 shadow-[0_24px_80px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:inset-x-auto sm:bottom-28 sm:right-8 sm:w-[390px] sm:p-4"
+    >
+      <header className="mb-3 flex items-center justify-between gap-3 border-b border-white/[0.07] pb-3">
+        <div>
+          <h3 className="text-sm font-bold text-white">Portfolio Assistant</h3>
+          <p className="mt-0.5 text-[11px] text-gray-500">Quick answers about projects and experience</p>
+        </div>
+        <div className="flex gap-1.5">
           <button
+            type="button"
             onClick={clearChat}
-            className="rounded-lg border border-white/10 p-2 text-gray-300 transition hover:border-cyan-400 hover:text-cyan-300"
-            aria-label="Clear chat"
+            className="rounded-lg border border-white/10 p-2 text-gray-400 transition hover:border-cyan-400/40 hover:text-cyan-200"
+            aria-label="Clear conversation"
           >
-            <Trash2 size={16} />
+            <Trash2 size={15} />
           </button>
           <button
+            type="button"
             onClick={close}
-            className="rounded-lg border border-white/10 p-2 text-gray-300 transition hover:border-cyan-400 hover:text-cyan-300"
-            aria-label="Close chat"
+            className="rounded-lg border border-white/10 p-2 text-gray-400 transition hover:border-cyan-400/40 hover:text-cyan-200"
+            aria-label="Close assistant"
           >
-            <X size={16} />
+            <X size={15} />
           </button>
         </div>
-      </div>
-
-      {/* CHAT */}
+      </header>
 
       <div
         ref={chatRef}
-        className="h-[42vh] min-h-[230px] overflow-y-auto rounded-xl bg-black/20 p-3 sm:h-[330px]"
+        aria-live="polite"
+        aria-relevant="additions text"
+        className="min-h-0 flex-1 space-y-2.5 overflow-y-auto rounded-xl bg-black/20 p-3"
       >
-        {messages.map((msg, index) => (
+        {messages.map((message, index) => (
           <div
-            key={index}
-            className={`mb-3 rounded-xl p-3 text-sm ${
-              msg.sender === "bot"
-                ? "bg-cyan-500/10 text-cyan-300"
-                : "bg-gray-800 text-right"
+            key={`${index}-${message.sender}`}
+            className={`max-w-[92%] whitespace-pre-wrap break-words rounded-xl px-3 py-2.5 text-xs leading-5 sm:text-[13px] ${message.sender === "bot"
+              ? "border border-cyan-400/10 bg-cyan-500/[0.08] text-gray-200"
+              : "ml-auto bg-slate-700/80 text-white"
             }`}
           >
-            <pre className="whitespace-pre-wrap font-sans">
-              {msg.text}
-            </pre>
+            {message.text}
           </div>
         ))}
-
-        {loading && (
-          <div className="text-sm text-cyan-400">
-            Thinking...
-          </div>
-        )}
       </div>
 
-      {/* SUGGESTIONS */}
-
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div className="mt-3 flex flex-wrap gap-1.5">
         {suggestions.map((item) => (
           <button
             key={item}
+            type="button"
             onClick={() => sendMessage(item)}
-            className="rounded-lg bg-black/30 px-3 py-1 text-xs transition hover:bg-cyan-500 hover:text-black"
+            className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-[10px] text-gray-300 transition hover:border-cyan-400/30 hover:bg-cyan-400/[0.08] hover:text-cyan-100"
           >
             {item}
           </button>
         ))}
       </div>
 
-      {/* QUICK ACTIONS */}
+      {notice && <p role="status" className="mt-2 text-[11px] text-cyan-200/80">{notice}</p>}
 
-      <div className="mt-4 grid grid-cols-2 gap-2">
-
-        <a
- 
-          href="https://github.com/Saadawy-AI"
-          target="_blank"
-          rel="noreferrer"
-          onClick={() => trackEvent("chatbot_quick_link", { target: "github" })}
-          className="rounded-xl bg-black/30 p-2 text-center text-sm hover:bg-cyan-500 hover:text-black"
-        >
-          GitHub
-        </a>
-
-        <a
- 
-          href="https://linkedin.com/in/muhammad-saadawy"
-          target="_blank"
-          rel="noreferrer"
-          onClick={() => trackEvent("chatbot_quick_link", { target: "linkedin" })}
-          className="rounded-xl bg-black/30 p-2 text-center text-sm hover:bg-cyan-500 hover:text-black"
-        >
-          LinkedIn
-        </a>
-
-      </div>
-
-      {/* INPUT */}
-
-      <div className="mt-5 flex items-center gap-2">
-
+      <form
+        className="mt-3 flex items-center gap-2 border-t border-white/[0.07] pt-3"
+        onSubmit={(event) => {
+          event.preventDefault();
+          sendMessage(input);
+        }}
+      >
+        <label className="sr-only" htmlFor="portfolio-assistant-input">Ask about Mohamed's portfolio</label>
         <input
+          id="portfolio-assistant-input"
           value={input}
-          onChange={(e) => setInput(e.target.value)}
-          placeholder="Ask anything..."
-          className="flex-1 rounded-xl bg-black/30 px-4 py-3 outline-none"
-          onKeyDown={(e) => {
-            if (e.key === "Enter") {
-              sendMessage(input);
-            }
-          }}
+          onChange={(event) => setInput(event.target.value)}
+          placeholder="Ask about a project or skill…"
+          autoComplete="off"
+          className="min-w-0 flex-1 rounded-xl border border-white/10 bg-black/30 px-3 py-2.5 text-xs text-white outline-none transition placeholder:text-gray-600 focus:border-cyan-400/50"
         />
-
-        {/* Voice */}
-
         <button
+          type="button"
           onClick={startVoice}
- 
-          className="rounded-xl bg-black/40 px-3 py-3 transition hover:bg-cyan-500 hover:text-black"
-          aria-label="Start voice input"
+          className="rounded-xl border border-white/10 bg-black/30 p-2.5 text-gray-300 transition hover:border-cyan-400/40 hover:text-cyan-200"
+          aria-label="Use voice input"
         >
-          <Mic size={18} />
+          <Mic size={16} />
         </button>
-        {/* Send */}
-
         <button
-          onClick={() => sendMessage(input)}
- 
-          className="rounded-xl bg-cyan-500 px-3 py-3 font-bold text-black transition hover:bg-cyan-300"
-          aria-label="Send message"
+          type="submit"
+          disabled={!input.trim()}
+          className="rounded-xl bg-cyan-500 p-2.5 text-black transition hover:bg-cyan-300 disabled:cursor-not-allowed disabled:opacity-40"
+          aria-label="Send question"
         >
-          <Send size={18} />
+          <Send size={16} />
         </button>
-      </div>
-    </div>
+      </form>
+      <p className="mt-2 text-center text-[10px] text-gray-600">Answers are generated from the portfolio's published information.</p>
+    </section>
   );
- 
 }

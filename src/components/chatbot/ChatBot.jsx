@@ -7,44 +7,34 @@ import { trackEvent } from "../../utils/analytics";
 export default function ChatBot() {
   const [open, setOpen] = useState(false);
 
+  const toggle = () => {
+    trackEvent(open ? "portfolio_assistant_close" : "portfolio_assistant_open");
+    setOpen((current) => !current);
+  };
+
   return (
     <>
-      {/* Floating AI Button */}
-
       <motion.button
-        animate={{
-          boxShadow: [
-            "0 0 10px #06b6d4",
-            "0 0 25px #06b6d4",
-            "0 0 10px #06b6d4",
-          ],
-        }}
-        transition={{
-          repeat: Infinity,
-          duration: 2,
-        }}
-        whileHover={{ scale: 1.08 }}
-        whileTap={{ scale: 0.95 }}
-        onClick={() => {
-          trackEvent(open ? "chatbot_close_button" : "chatbot_open");
-          setOpen(!open);
-        }}
-        className="fixed bottom-5 right-5 z-[9999] inline-flex items-center gap-2 rounded-full bg-cyan-500 px-4 py-3 text-sm font-bold text-black shadow-2xl sm:bottom-8 sm:right-8 sm:px-5 sm:py-4"
-        aria-label="Open AI portfolio assistant"
+        type="button"
+        whileHover={{ y: -2 }}
+        whileTap={{ scale: 0.97 }}
+        onClick={toggle}
+        className="fixed bottom-4 right-4 z-[9999] inline-flex items-center gap-2 rounded-full border border-cyan-200/20 bg-cyan-500 px-3.5 py-3 text-xs font-bold text-slate-950 shadow-[0_8px_30px_rgba(6,182,212,0.24)] transition hover:bg-cyan-300 sm:bottom-6 sm:right-6 sm:px-4"
+        aria-label={open ? "Close portfolio assistant" : "Open portfolio assistant"}
+        aria-controls="portfolio-assistant-window"
+        aria-expanded={open}
       >
-        <Bot size={20} />
-        <span className="hidden sm:inline">AI Assistant</span>
+        <Bot size={18} />
+        <span className="hidden sm:inline">Portfolio Assistant</span>
       </motion.button>
-
-      {/* Chat Window */}
 
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ scale: 0.85, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.85, opacity: 0 }}
-            transition={{ duration: 0.25 }}
+            initial={{ opacity: 0, y: 12, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.98 }}
+            transition={{ duration: 0.18 }}
           >
             <ChatWindow close={() => setOpen(false)} />
           </motion.div>
