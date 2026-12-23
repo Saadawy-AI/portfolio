@@ -80,7 +80,7 @@ jobs:
         run: npm run build
 
       - name: Commit verified dependency lockfile updates
-        if: success() && github.event_name == "push" && github.ref == "refs/heads/main"
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
         shell: bash
         run: |
           if ! git diff --quiet -- package-lock.json; then
