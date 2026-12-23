@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiArrowRight, FiExternalLink, FiGithub, FiX } from "react-icons/fi";
 import { trackEvent } from "../../utils/analytics";
@@ -7,20 +7,51 @@ import projects from "../../data/projects";
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
+  const modalRef = useRef(null);
+  const triggerRef = useRef(null);
 
   useEffect(() => {
     if (!selectedProject) return undefined;
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") setSelectedProject(null);
-    };
-    window.addEventListener("keydown", handleKeyDown);
+    const dialog = modalRef.current;
+    const getFocusableElements = () =>
+      dialog?.querySelectorAll(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      ) || [];
+    getFocusableElements()[0]?.focus();
 
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setSelectedProject(null);
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+      const focusable = getFocusableElements();
+      if (!focusable.length) {
+        event.preventDefault();
+        dialog?.focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
+      triggerRef.current?.focus?.();
     };
   }, [selectedProject]);
 
@@ -63,10 +94,12 @@ export default function Projects() {
             >
               <button
                 type="button"
-                onClick={() => {
-                  trackEvent("project_open", { project: project.title })
+                onClick={(event) => {
+                  triggerRef.current = event.currentTarget;
+                  trackEvent("project_open", { project: project.title });
                   setSelectedProject(project);
                 }}
+                aria-haspopup="dialog"
                 aria-label={`View case study: ${project.title}`}
                 className="group flex h-full w-full flex-col text-left"
               >
@@ -138,17 +171,20 @@ export default function Projects() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedProject(null)}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="project-modal-title"
-            className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/80 p-4 backdrop-blur-xl"
+            role="presentation"
+            className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/80 p-3 backdrop-blur-xl sm:p-4"
           >
             <motion.div
               initial={{ scale: 0.94, y: 20 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.94, y: 20 }}
               onClick={(e) => e.stopPropagation()}
-              className="max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-cyan-400/10 bg-[#08111f] p-5 sm:p-7"
+              ref={modalRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="project-modal-title"
+              tabIndex={-1}
+              className="max-h-[calc(100dvh-1.5rem)] w-full max-w-4xl overflow-y-auto rounded-2xl border border-cyan-400/10 bg-[#08111f] p-4 outline-none sm:max-h-[92vh] sm:p-7"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
@@ -205,6 +241,29 @@ export default function Projects() {
                 </p>
               </div>
 
+              {selectedProject.flow?.length > 0 && (
+                <section
+                  aria-label="Data pipeline flow"
+                  className="mt-4 rounded-xl border border-cyan-400/15 bg-cyan-400/[0.035] p-4 sm:p-5"
+                >
+                  <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-200">
+                    Pipeline at a glance
+                  </h4>
+                  <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-2">
+                    {selectedProject.flow.map((step, index) => (
+                      <div key={`${index}-${step}`} className="inline-flex items-center gap-2">
+                        {index > 0 && (
+                          <FiArrowRight aria-hidden="true" className="h-3 w-3 shrink-0 text-cyan-400/60" />
+                        )}
+                        <span className="rounded-lg border border-white/10 bg-[#08111f] px-2.5 py-1.5 text-[11px] font-medium text-gray-200">
+                          {step}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+
               {selectedProject.operationalNote && (
                 <aside className="mt-4 rounded-xl border border-amber-300/15 bg-amber-300/[0.04] p-4">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-amber-200">
@@ -214,6 +273,23 @@ export default function Projects() {
                     {selectedProject.operationalNote}
                   </p>
                 </aside>
+              )}
+
+
+              {selectedProject.highlights?.length > 0 && (
+                <section className="mt-5 rounded-xl border border-white/10 bg-white/[0.03] p-5">
+                  <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-300">
+                    Key Highlights
+                  </h4>
+                  <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                    {selectedProject.highlights.map((highlight) => (
+                      <li key={highlight} className="flex gap-2.5 text-xs leading-5 text-gray-300">
+                        <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-cyan-400" />
+                        <span>{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
               )}
 
               <div className="mt-5 grid gap-5 md:grid-cols-2">
