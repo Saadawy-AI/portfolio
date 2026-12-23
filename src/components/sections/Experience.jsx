@@ -108,7 +108,7 @@ const coursework = [
 ];
 
 export default function Experience() {
-  const [expandedExperience, setExpandedExperience] = useState(experiences[0].title);
+  const [expandedExperience, setExpandedExperience] = useState(null);
 
   return (
     <section id="experience" className="relative overflow-hidden px-4 py-20 sm:px-6 sm:py-24">
