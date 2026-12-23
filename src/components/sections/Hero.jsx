@@ -17,7 +17,7 @@ export default function Hero() {
   const resumeUrl = `${import.meta.env.BASE_URL}cv.pdf`;
 
   return (
-    <section className="relative flex min-h-screen items-center overflow-hidden px-0 pb-16 pt-28 lg:pt-32">
+    <section id="top" aria-labelledby="hero-title" className="relative flex min-h-screen items-center overflow-hidden px-0 pb-16 pt-28 lg:pt-32">
       {/* Background Glow */}
  
       <div className="pointer-events-none absolute -left-40 top-20 h-[450px] w-[450px] rounded-full bg-cyan-500/20 blur-[140px]" />
@@ -40,13 +40,21 @@ export default function Hero() {
             transition={{ duration: .8 }}
           >
 
-            <p className="mb-4 text-sm uppercase tracking-[5px] text-cyan-400">
+            <div className="mb-7 flex items-center gap-3 lg:hidden">
+              <img src={profile} alt="Muhammad Mostafa Saadawy" className="h-16 w-16 rounded-2xl border border-cyan-400/25 object-cover" />
+              <div>
+                <p className="text-xs font-semibold text-white">Muhammad Mostafa Saadawy</p>
+                <p className="mt-1 text-[11px] text-gray-400">Data Engineering · Big Data</p>
+              </div>
+            </div>
+
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-cyan-400">
 
               Hello, I'm
 
             </p>
 
-            <h1 className="text-4xl font-black leading-tight sm:text-5xl lg:text-6xl">
+            <h1 id="hero-title" className="text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
 
               Muhammad{" "}
 
@@ -58,7 +66,7 @@ export default function Hero() {
 
             </h1>
 
-            <div className="mt-6 h-12 text-2xl font-semibold text-gray-300 sm:text-3xl">
+            <div className="mt-5 h-10 text-xl font-semibold text-gray-300 sm:text-2xl">
 
               <TypeAnimation
                 sequence={[
@@ -75,7 +83,7 @@ export default function Hero() {
 
             </div>
  
-            <p className="mt-7 max-w-2xl text-lg leading-8 text-gray-300">
+            <p className="mt-6 max-w-2xl text-sm leading-7 text-gray-300 sm:text-base sm:leading-8">
 
               I build end-to-end Data Engineering solutions — from batch and
               streaming ETL pipelines to orchestration, dimensional warehouses,
@@ -85,8 +93,8 @@ export default function Hero() {
 
             </p>
 
-            <div className="mt-6 flex flex-wrap gap-3 text-sm text-gray-300">
-              <span className="rounded-xl border border-cyan-400/20 bg-cyan-400/10 px-4 py-2">
+            <div className="mt-5 flex flex-wrap gap-2 text-xs text-gray-300">
+              <span className="rounded-lg border border-cyan-400/20 bg-cyan-400/[0.08] px-3 py-1.5">
                 End-to-End ETL
               </span>
 
@@ -100,7 +108,7 @@ export default function Hero() {
             </div>
             {/* BUTTONS */}
 
-            <div className="mt-9 flex flex-wrap gap-4">
+            <div className="mt-8 flex flex-wrap gap-3">
 
               <Button
  
@@ -142,7 +150,7 @@ export default function Hero() {
             </div>
             {/* SOCIALS */}
 
-            <div className="mt-10 flex gap-6">
+            <div className="mt-8 flex gap-5">
 
               <a
                 href="https://github.com/Saadawy-AI"
@@ -151,17 +159,17 @@ export default function Hero() {
                 onClick={() => trackEvent("social_click", { platform: "github", source: "hero" })}
                 className="transition hover:text-cyan-400"
               >
-                <FaGithub size={27} />
+                <FaGithub size={23} />
               </a>
 
               <a
-                href="https://www.linkedin.com/in/muhammad-saadawy/"
+                href="https://www.linkedin.com/in/muhammad-saadawy-b52b01226/"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent("social_click", { platform: "linkedin", source: "hero" })}
                 className="transition hover:text-cyan-400"
               >
-                <FaLinkedin size={27} />
+                <FaLinkedin size={23} />
               </a>
  
               <a
@@ -169,7 +177,7 @@ export default function Hero() {
                 onClick={() => trackEvent("contact_click", { source: "hero_email_icon" })}
                 className="transition hover:text-cyan-400"
               >
-                <MdEmail size={27} />
+                <MdEmail size={23} />
               </a>
 
             </div>
@@ -180,18 +188,18 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.8 }}
-              className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3"
+              className="mt-10 grid grid-cols-3 gap-2 sm:gap-4"
             >
 
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-5 text-center backdrop-blur-xl">
+              <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3 text-center backdrop-blur-xl sm:rounded-2xl sm:p-5">
 
-                <h2 className="text-3xl font-bold text-cyan-400">
+                <h2 className="text-2xl font-bold text-cyan-400 sm:text-3xl">
 
                   10+
 
                 </h2>
 
-                <p className="mt-2 text-sm text-gray-400">
+                <p className="mt-1.5 text-[10px] leading-4 text-gray-400 sm:mt-2 sm:text-sm">
 
                   ETL Pipelines Built
 
@@ -219,13 +227,13 @@ export default function Hero() {
 
                 <h2 className="text-3xl font-bold text-cyan-400">
 
-                  2027
+                  27
 
                 </h2>
 
                 <p className="mt-2 text-sm text-gray-400">
 
-                  Expected Graduation
+                  Governorates in EAQI
 
                 </p>
 
@@ -275,7 +283,7 @@ export default function Hero() {
  
               <img
                 src={profile}
-                alt="profile"
+                alt="Muhammad Mostafa Saadawy portrait"
                 loading="eager"
                 fetchPriority="high"
                 className="h-[430px] w-[330px] rounded-[25px] object-cover"

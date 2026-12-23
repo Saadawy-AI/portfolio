@@ -1,58 +1,36 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Download } from "lucide-react";
 import { trackEvent } from "../../utils/analytics";
 export default function Navbar() {
   const resumeUrl = `${import.meta.env.BASE_URL}cv.pdf`;
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState("about");
+  const [active, setActive] = useState("top");
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const [showNav, setShowNav] = useState(true);
-  const lastScroll = useRef(0);
 
   useEffect(() => {
+    const sections = ["top", "about", "skills", "experience", "projects", "certifications", "contact"];
+
     const handleScroll = () => {
       const current = window.scrollY;
+      setScrolled(current > 24);
 
-      setScrolled(current > 40);
- 
-      if (current > lastScroll.current && current > 180) {
-        setShowNav(false);
-      } else {
-        setShowNav(true);
+      let currentSection = "top";
+      for (const id of sections) {
+        const element = document.getElementById(id);
+        if (element && element.getBoundingClientRect().top <= 150) currentSection = id;
       }
-
-      lastScroll.current = current;
-      const sections = [
-        "about",
-        "skills",
-        "experience",
-        "projects",
-        "certifications",
-        "contact",
-      ];
-
-      sections.forEach((section) => {
-        const el = document.getElementById(section);
-
-        if (!el) return;
-
-        const top = el.offsetTop - 140;
-        const height = el.offsetHeight;
-
-        if (current >= top && current < top + height) {
-          setActive(section);
-        }
-      });
+      setActive((previous) => previous === currentSection ? previous : currentSection);
     };
 
-    window.addEventListener("scroll", handleScroll);
-
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const links = [
+    { name: "Home", id: "top" },
     { name: "About", id: "about" },
     { name: "Skills", id: "skills" },
     { name: "Experience", id: "experience" },
@@ -74,8 +52,8 @@ export default function Navbar() {
 
   return (
     <motion.nav
-      initial={{ y: -120 }}
-      animate={{ y: showNav ? 0 : -120 }}
+      initial={{ y: -24, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
       transition={{
         duration: 0.35,
         ease: "easeInOut",
@@ -86,13 +64,13 @@ export default function Navbar() {
           : "bg-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-8 py-5">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-6 lg:px-8">
         {/* Logo */}
 
         <motion.a
-          href="/"
+          href="#top"
           whileHover={{ scale: 1.05 }}
-          className="group flex items-center gap-2 text-3xl font-black tracking-wide"
+          className="group flex items-center gap-2 text-2xl font-bold tracking-tight sm:text-3xl"
         >
           <span className="transition group-hover:text-cyan-300">
             Saadawy
@@ -115,12 +93,12 @@ export default function Navbar() {
 
         {/* Desktop */}
 
-        <div className="hidden items-center gap-1 lg:gap-3 md:flex">
+        <div className="hidden items-center gap-1 lg:flex xl:gap-2">
           {links.map((link) => (
             <button
               key={link.id}
               onClick={() => scrollToSection(link.id)}
-              className="relative overflow-hidden rounded-full px-3 py-2 text-sm lg:px-5 lg:text-base"
+              className="relative overflow-hidden rounded-full px-2.5 py-2 text-xs xl:px-3 xl:text-sm"
             >
               {active === link.id && (
                 <motion.div
@@ -150,7 +128,7 @@ export default function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackEvent("resume_download", { source: "navbar" })}
-            className="ml-5 flex items-center gap-2 rounded-full bg-cyan-400 px-6 py-3 font-semibold text-black shadow-[0_0_35px_rgba(6,182,212,.45)]"
+            className="ml-2 flex items-center gap-1.5 rounded-full bg-cyan-400 px-4 py-2.5 text-xs font-semibold text-black shadow-[0_0_24px_rgba(6,182,212,.24)] transition hover:bg-cyan-300"
           >
             <Download size={18} />
             Resume
@@ -160,8 +138,12 @@ export default function Navbar() {
         {/* Mobile */}
 
         <button
+          type="button"
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="rounded-xl border border-cyan-400/20 bg-white/5 p-3 md:hidden"
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-navigation"
+          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+          className="rounded-xl border border-cyan-400/20 bg-white/5 p-2.5 lg:hidden"
         >
           {mobileOpen ? (
             <X className="text-cyan-300" />
@@ -177,7 +159,8 @@ export default function Navbar() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="border-t border-cyan-400/10 bg-[#020817]/95 px-6 py-6 backdrop-blur-3xl md:hidden"
+            id="mobile-navigation"
+            className="border-t border-cyan-400/10 bg-[#020817]/95 px-5 py-5 backdrop-blur-3xl lg:hidden"
           >
             <div className="flex flex-col gap-3">
               {links.map((link) => (
@@ -201,7 +184,7 @@ export default function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent("resume_download", { source: "mobile_nav" })}
-                className="mt-4 flex items-center justify-center gap-2 rounded-full bg-cyan-400 py-3 font-semibold text-black"
+                className="mt-2 flex items-center justify-center gap-2 rounded-full bg-cyan-400 py-2.5 text-sm font-semibold text-black"
               >
                 <Download size={18} />
                 Resume

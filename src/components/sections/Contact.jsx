@@ -14,8 +14,8 @@ const contacts = [
   {
     title: "LinkedIn",
  
-    value: "linkedin.com/in/muhammad-saadawy",
-    link: "https://www.linkedin.com/in/muhammad-saadawy/",
+    value: "linkedin.com/in/muhammad-saadawy-b52b01226",
+    link: "https://www.linkedin.com/in/muhammad-saadawy-b52b01226/",
     icon: <FaLinkedin />,
   },
   {
@@ -92,8 +92,8 @@ export default function Contact() {
               key={index}
  
               href={item.link}
-              target="_blank"
-              rel="noreferrer"
+              target={item.title === "Email" ? undefined : "_blank"}
+              rel={item.title === "Email" ? undefined : "noopener noreferrer"}
               onClick={() =>
                 trackEvent("contact_card_click", { method: item.title })
               }
@@ -135,6 +135,8 @@ export default function Contact() {
           <div className="grid gap-4 sm:grid-cols-2">
             <input
               name="name"
+              autoComplete="name"
+              aria-label="Your name"
               required
               placeholder="Your name"
               className="rounded-xl border border-white/10 bg-black/20 px-4 py-3 outline-none transition focus:border-cyan-400"
@@ -143,6 +145,8 @@ export default function Contact() {
             <input
               name="email"
               type="email"
+              autoComplete="email"
+              aria-label="Your email address"
               required
               placeholder="Your email"
               className="rounded-xl border border-white/10 bg-black/20 px-4 py-3 outline-none transition focus:border-cyan-400"
@@ -151,11 +155,14 @@ export default function Contact() {
 
           <textarea
             name="message"
+            aria-label="Your message"
             required
-            rows="5"
+            rows="4"
             placeholder="Tell me about the role, project, or opportunity..."
             className="resize-none rounded-xl border border-white/10 bg-black/20 px-4 py-3 outline-none transition focus:border-cyan-400"
           />
+
+          <p className="text-[11px] leading-5 text-gray-500">Submitting this form opens your default email app with the message pre-filled; the website does not store your message.</p>
 
           <button
             type="submit"
