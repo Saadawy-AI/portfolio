@@ -1,56 +1,76 @@
+import { lazy, Suspense } from "react";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
-
 import Hero from "./components/sections/Hero";
 import AvailableFor from "./components/sections/AvailableFor";
-import About from "./components/sections/About";
-import Skills from "./components/sections/Skills";
-import Experience from "./components/sections/Experience";
-import Projects from "./components/sections/Projects";
-import Certifications from "./components/sections/Certifications";
-import Contact from "./components/sections/Contact";
-import ChatBot from "./components/chatbot/ChatBot";
-
-import SectionWrapper from "./components/common/SectionWrapper";
 import ScrollProgress from "./components/common/ScrollProgress";
+import SectionWrapper from "./components/common/SectionWrapper";
+
+const About = lazy(() => import("./components/sections/About"));
+const Skills = lazy(() => import("./components/sections/Skills"));
+const Experience = lazy(() => import("./components/sections/Experience"));
+const Projects = lazy(() => import("./components/sections/Projects"));
+const Certifications = lazy(() => import("./components/sections/Certifications"));
+const Contact = lazy(() => import("./components/sections/Contact"));
+const ChatBot = lazy(() => import("./components/chatbot/ChatBot"));
+
+function SectionFallback() {
+  return <div aria-hidden="true" className="min-h-56" />;
+}
+
+function DeferredSection({ children }) {
+  return (
+    <SectionWrapper>
+      <Suspense fallback={<SectionFallback />}>{children}</Suspense>
+    </SectionWrapper>
+  );
+}
 
 export default function App() {
   return (
     <>
       <ScrollProgress />
-      <a href="#main-content" className="sr-only z-[100002] rounded-lg bg-cyan-400 px-4 py-2 font-semibold text-black focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to main content</a>\n      <Navbar />
+      <a
+        href="#main-content"
+        className="sr-only z-[100002] rounded-lg bg-cyan-400 px-4 py-2 font-semibold text-black focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+      >
+        Skip to main content
+      </a>
+      <Navbar />
 
       <main id="main-content" className="relative">
         <Hero />
         <AvailableFor />
 
-        <SectionWrapper>
+        <DeferredSection>
           <About />
-        </SectionWrapper>
+        </DeferredSection>
 
-        <SectionWrapper>
+        <DeferredSection>
           <Skills />
-        </SectionWrapper>
+        </DeferredSection>
 
-        <SectionWrapper>
+        <DeferredSection>
           <Projects />
-        </SectionWrapper>
+        </DeferredSection>
 
-        <SectionWrapper>
+        <DeferredSection>
           <Experience />
-        </SectionWrapper>
+        </DeferredSection>
 
-        <SectionWrapper>
+        <DeferredSection>
           <Certifications />
-        </SectionWrapper>
+        </DeferredSection>
 
-        <SectionWrapper>
+        <DeferredSection>
           <Contact />
-        </SectionWrapper>
+        </DeferredSection>
       </main>
 
       <Footer />
-      <ChatBot />
+      <Suspense fallback={null}>
+        <ChatBot />
+      </Suspense>
     </>
   );
 }
