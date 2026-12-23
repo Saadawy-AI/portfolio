@@ -40,6 +40,9 @@ jobs:
             exit 1
           fi
 
+      - name: Run portfolio content and accessibility smoke checks
+        run: npm run test:portfolio
+
       - name: Run ESLint
         run: npm run lint
 

@@ -91,9 +91,10 @@ Vite prints the local development URL after startup.
 ## 🏗️ Production build
 
 ```bash
+npm run test:portfolio
+npm run lint
 npm run build
 npm run preview
-npm run lint
 ```
 
 The production-ready static site is generated in `dist/`.
