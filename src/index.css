@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+/* amber accent: remaps the cyan utilities */
+@theme {
+  --color-cyan-100: #fdf0d5;
+  --color-cyan-200: #fadfa6;
+  --color-cyan-300: #f7cc75;
+  --color-cyan-400: #f2b84b;
+  --color-cyan-500: #e3a232;
+}
+
 :root {
   color-scheme: dark;
   font-synthesis: none;
@@ -48,12 +57,12 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid #67e8f9;
+  outline: 2px solid #f7cc75;
   outline-offset: 4px;
 }
 
 ::selection {
-  background: #22d3ee;
+  background: #f2b84b;
   color: #000;
 }
 
@@ -66,12 +75,12 @@ button {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(#22d3ee, #3b82f6);
+  background: linear-gradient(#f2b84b, #c08457);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(#67e8f9, #60a5fa);
+  background: linear-gradient(#f7cc75, #e3c15a);
 }
 
 @media (prefers-reduced-motion: reduce) {

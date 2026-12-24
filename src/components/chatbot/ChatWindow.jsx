@@ -7,12 +7,12 @@ const suggestions = [
   "Explain the EAQI platform",
   "Tell me about the distributed cluster",
   "What are his core skills?",
-  "How can I contact Mohamed?",
+  "How can I contact Muhammad?",
 ];
 
 const initialMessage = {
   sender: "bot",
-  text: "Hello! I'm Mohamed's Portfolio Assistant. I can guide you through his projects, technical skills, training, and career interests.",
+  text: "Hello! I'm Muhammad's Portfolio Assistant. I can guide you through his projects, technical skills, training, and career interests.",
 };
 
 export default function ChatWindow({ close }) {
@@ -75,7 +75,7 @@ export default function ChatWindow({ close }) {
   };
 
   const clearChat = () => {
-    setMessages([{ ...initialMessage, text: "Conversation cleared. What would you like to know about Mohamed?" }]);
+    setMessages([{ ...initialMessage, text: "Conversation cleared. What would you like to know about Muhammad?" }]);
     setNotice("");
     trackEvent("portfolio_assistant_cleared");
   };
@@ -154,7 +154,7 @@ export default function ChatWindow({ close }) {
           sendMessage(input);
         }}
       >
-        <label className="sr-only" htmlFor="portfolio-assistant-input">Ask about Mohamed's portfolio</label>
+        <label className="sr-only" htmlFor="portfolio-assistant-input">Ask about Muhammad's portfolio</label>
         <input
           id="portfolio-assistant-input"
           value={input}

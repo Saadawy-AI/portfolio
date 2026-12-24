@@ -6,12 +6,22 @@ import { trackEvent } from "../../utils/analytics";
 import projects from "../../data/projects";
 
 export default function Projects() {
-  const [selectedProject, setSelectedProject] = useState(null);
+  const [selectedProject, setSelectedProject] = useState(() => projects.find((p) => `#${p.slug}` === window.location.hash) || null);
   const modalRef = useRef(null);
   const triggerRef = useRef(null);
 
   useEffect(() => {
+    const openFromHash = () => {
+      const match = projects.find((p) => `#${p.slug}` === window.location.hash);
+      if (match) setSelectedProject(match);
+    };
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, []);
+
+  useEffect(() => {
     if (!selectedProject) return undefined;
+    window.history.replaceState(null, "", `#${selectedProject.slug}`);
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -51,6 +61,7 @@ export default function Projects() {
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
+      window.history.replaceState(null, "", "#projects");
       triggerRef.current?.focus?.();
     };
   }, [selectedProject]);
@@ -90,7 +101,7 @@ export default function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: index * 0.08 }}
               viewport={{ once: true }}
-              className={`h-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#08111f] shadow-[0_12px_36px_rgba(0,0,0,0.12)] transition duration-300 hover:-translate-y-1 hover:border-cyan-400/25 hover:shadow-[0_18px_44px_rgba(6,182,212,0.07)] ${index === 3 ? "xl:col-span-2 xl:col-start-2" : index === 4 ? "xl:col-span-2 xl:col-start-4" : "xl:col-span-2"}`}
+              className={`h-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#08111f] shadow-[0_12px_36px_rgba(0,0,0,0.12)] transition duration-300 hover:-translate-y-1 hover:border-cyan-400/25 hover:shadow-[0_18px_44px_rgba(242,184,75,0.07)] ${index === 0 ? "md:col-span-2 xl:col-span-6" : index < 3 ? "xl:col-span-3" : "xl:col-span-3"}`}
             >
               <button
                 type="button"

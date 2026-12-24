@@ -2,10 +2,10 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
 
 const links = [
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
+  { label: "Experience", href: "#experience" },
+  { label: "Skills", href: "#skills" },
+  { label: "About", href: "#about" },
   { label: "Certifications", href: "#certifications" },
   { label: "Contact", href: "#contact" },
 ];
@@ -39,7 +39,7 @@ export default function Footer() {
             <a href="https://github.com/Saadawy-AI" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="rounded-lg border border-white/10 p-2.5 text-gray-400 transition hover:border-cyan-400/30 hover:text-cyan-300">
               <FaGithub size={16} />
             </a>
-            <a href="https://www.linkedin.com/in/muhammad-saadawy-b52b01226/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className="rounded-lg border border-white/10 p-2.5 text-gray-400 transition hover:border-cyan-400/30 hover:text-cyan-300">
+            <a href="https://www.linkedin.com/in/muhammad-saadawy/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className="rounded-lg border border-white/10 p-2.5 text-gray-400 transition hover:border-cyan-400/30 hover:text-cyan-300">
               <FaLinkedin size={16} />
             </a>
             <a href="mailto:elsameenm@gmail.com" aria-label="Send email" className="rounded-lg border border-white/10 p-2.5 text-gray-400 transition hover:border-cyan-400/30 hover:text-cyan-300">

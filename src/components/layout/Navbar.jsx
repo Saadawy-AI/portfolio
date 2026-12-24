@@ -10,7 +10,7 @@ export default function Navbar() {
 
 
   useEffect(() => {
-    const sections = ["top", "about", "skills", "projects", "experience", "certifications", "contact"];
+    const sections = ["top", "projects", "experience", "skills", "about", "certifications", "contact"];
 
     const handleScroll = () => {
       const current = window.scrollY;
@@ -31,11 +31,11 @@ export default function Navbar() {
 
   const links = [
     { name: "Home", id: "top" },
-    { name: "About", id: "about" },
-    { name: "Skills", id: "skills" },
-    { name: "Projects", id: "projects" },
-    { name: "Experience", id: "experience" },
-    { name: "Certifications", id: "certifications" },
+      { name: "Projects", id: "projects" },
+      { name: "Experience", id: "experience" },
+      { name: "Skills", id: "skills" },
+      { name: "About", id: "about" },
+      { name: "Certifications", id: "certifications" },
     { name: "Contact", id: "contact" },
   ];
  
@@ -60,7 +60,7 @@ export default function Navbar() {
       }}
       className={`fixed inset-x-0 top-0 z-[99999] transition-all duration-500 ${
         scrolled
-          ? "border-b border-cyan-400/10 bg-[#020817]/65 backdrop-blur-3xl shadow-[0_10px_50px_rgba(6,182,212,0.08)]"
+          ? "border-b border-cyan-400/10 bg-[#020817]/65 backdrop-blur-3xl shadow-[0_10px_50px_rgba(242,184,75,0.08)]"
           : "bg-transparent"
       }`}
     >
@@ -128,7 +128,7 @@ export default function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackEvent("resume_download", { source: "navbar" })}
-            className="ml-2 flex items-center gap-1.5 rounded-full bg-cyan-400 px-4 py-2.5 text-xs font-semibold text-black shadow-[0_0_24px_rgba(6,182,212,.24)] transition hover:bg-cyan-300"
+            className="ml-2 flex items-center gap-1.5 rounded-full bg-cyan-400 px-4 py-2.5 text-xs font-semibold text-black shadow-[0_0_24px_rgba(242,184,75,.24)] transition hover:bg-cyan-300"
           >
             <Download size={18} />
             Resume

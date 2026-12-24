@@ -13,7 +13,7 @@ const experiences = [
       "Completed a six-month Data Engineering track focused on designing end-to-end batch and streaming pipelines, building analytics-ready data warehouses, processing data at scale, and implementing cloud analytics workflows.",
     highlights: [
       "Built and maintained 10+ end-to-end batch and streaming ETL pipelines using Python, SQL, Apache Spark, Apache Kafka, and Apache Airflow.",
-      "Designed 5+ Star Schema data warehouse models and improved analytical query performance by 30–40%.",
+      "Designed 5+ Star Schema data warehouse models and improved analytical query performance by 30–40% in training exercises.",
       "Processed large datasets with Hadoop, Hive, and Spark.",
       "Implemented workflows using Azure Data Factory, Azure Synapse Analytics, Dedicated SQL Pools, and Azure Stream Analytics.",
       "Applied Git, GitHub Actions, and CI/CD practices to automate data engineering workflows.",
@@ -81,6 +81,7 @@ const experiences = [
       "Applied data preprocessing, exploratory analysis, and feature engineering.",
       "Compared model performance using appropriate evaluation metrics.",
       "Built practical prediction interfaces and deployed applications with Streamlit.",
+      "Completed the track with a 92% score.",
     ],
     stack: [
       "Python",
@@ -146,7 +147,7 @@ export default function Experience() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className={`group flex h-full flex-col rounded-2xl border bg-[#08111f]/90 p-5 backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-cyan-400/30 hover:shadow-[0_16px_48px_rgba(6,182,212,0.07)] sm:p-6 ${isExpanded ? "border-cyan-400/25" : "border-white/10"}`}
+                className={`group flex h-full flex-col rounded-2xl border bg-[#08111f]/90 p-5 backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-cyan-400/30 hover:shadow-[0_16px_48px_rgba(242,184,75,0.07)] sm:p-6 ${isExpanded ? "border-cyan-400/25" : "border-white/10"}`}
               >
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div className="flex min-w-0 gap-3">
@@ -281,6 +282,7 @@ export default function Experience() {
             </div>
           </motion.article>
         </div>
+        <p className="mt-6 text-center text-sm text-gray-300">Leadership: ICPC MNU Team Mentor · MENTOR Network Mentor · Student Activities Administrator</p>
       </div>
     </section>
   );

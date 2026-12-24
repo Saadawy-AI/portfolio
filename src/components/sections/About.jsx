@@ -38,7 +38,7 @@ export default function About() {
         >
           <div className="relative">
             <div className="absolute -inset-5 rounded-[2rem] bg-gradient-to-br from-cyan-500/20 via-blue-500/10 to-transparent blur-2xl" />
-            <div className="relative overflow-hidden rounded-[2rem] border border-cyan-400/20 bg-white/[0.04] p-2 shadow-[0_20px_80px_rgba(6,182,212,0.10)]">
+            <div className="relative overflow-hidden rounded-[2rem] border border-cyan-400/20 bg-white/[0.04] p-2 shadow-[0_20px_80px_rgba(242,184,75,0.10)]">
               <img
                 src={myPhoto}
                 alt="Muhammad Mostafa Saadawy"

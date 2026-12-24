@@ -11,7 +11,6 @@ const assistant = read("src/utils/portfolioAssistant.js");
 const app = read("src/App.jsx");
 const nav = read("src/components/layout/Navbar.jsx");
 const html = read("index.html");
-const available = read("src/components/sections/AvailableFor.jsx");
 const skills = read("src/components/sections/Skills.jsx");
 const hero = read("src/components/sections/Hero.jsx");
 const packageJson = JSON.parse(read("package.json"));
@@ -47,7 +46,7 @@ assert.ok(!assistant.includes("generativelanguage.googleapis.com"), "No direct b
 assert.ok(!("react-router-dom" in packageJson.dependencies), "Unused routing dependencies should not ship with the portfolio.");
 assert.ok(!("@icons-pack/react-simple-icons" in packageJson.dependencies), "Unused icon packs should not ship with the portfolio.");
 
-const orderedSections = ["<Hero />", "<About />", "<Skills />", "<Projects />", "<Experience />", "<Certifications />", "<Contact />"];
+const orderedSections = ["<Hero />", "<Projects />", "<Experience />", "<Skills />", "<About />", "<Certifications />", "<Contact />"];
 const sectionPositions = orderedSections.map((section) => app.indexOf(section));
 assert.ok(sectionPositions.every((position) => position >= 0), "All required homepage sections must be present.");
 assert.ok(sectionPositions.every((position, index) => index === 0 || position > sectionPositions[index - 1]), "Homepage sections must keep the approved order.");
@@ -63,29 +62,8 @@ assert.ok(html.includes('rel="canonical"'), "Canonical URL must be declared.");
 assert.ok(html.includes('property="og:image"'), "Open Graph image must be declared.");
 assert.ok(html.includes('name="twitter:card"'), "Twitter card metadata must be declared.");
 
-assert.ok(available.includes("Egypt · Hybrid · Remote"), "Availability should not imply a Cairo-based location.");
+assert.ok(hero.includes("Egypt · Hybrid · Remote"), "Availability should not imply a Cairo-based location.");
 assert.ok(skills.includes('"CatBoost"') && skills.includes('"XGBoost"') && skills.includes('"SQL Server"'), "Skills should reflect the showcased project technologies.");
-
-const floatingSkillsStart = hero.indexOf("/* FLOATING SKILLS");
-assert.ok(floatingSkillsStart >= 0, "The Hero must define its floating skill labels.");
-const floatingSkillsEnd = hero.indexOf("\n\n          </motion.div>", floatingSkillsStart);
-assert.ok(floatingSkillsEnd > floatingSkillsStart, "The floating skill section must close before the scroll indicator.");
-const floatingSkills = hero.slice(floatingSkillsStart, floatingSkillsEnd);
-const expectedHeroSkills = [
-  "Data Engineering",
-  "Data Insights",
-  "Data Orchestration",
-  "Data Warehousing",
-  "Azure Cloud",
-  "ETL Pipelines",
-];
-assert.equal(floatingSkills.split("<motion.div").length - 1, 6, "The Hero must display exactly six floating skill labels.");
-for (const skill of expectedHeroSkills) {
-  assert.ok(floatingSkills.includes(skill), "Missing Hero skill label: " + skill);
-}
-assert.ok(floatingSkills.includes("top-[27%]") && floatingSkills.includes("bottom-[27%]"), "The side labels must be balanced around the portrait.");
-assert.ok(hero.includes("w-[190px]") && hero.includes("xl:w-[260px]"), "The portrait sizing must preserve side clearance for the skill labels.");
-assert.ok(hero.includes("Data Insights · Analytics") && !hero.includes("Big Data · Analytics"), "The mobile identity block must use the updated Data Insights label.");
 
 const requiredAssets = [
   "public/cv.pdf",

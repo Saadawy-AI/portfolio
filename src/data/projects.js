@@ -99,7 +99,7 @@ const projects = [
         "4-device K3s cluster with private Tailscale networking.",
         "3 Spark worker nodes with 32 cores and ~20 GiB RAM.",
         "MinIO Bronze / Silver / Gold layered data lake.",
-        "Airflow orchestration, Kafka streaming, and Streamlit analytics.",
+        "Airflow orchestration, Kafka pipeline events, and Streamlit analytics.",
       ],
       stack: [
         "Kubernetes",
@@ -205,7 +205,7 @@ const projects = [
       solution:
         "Built a full ML pipeline with cleaning, EDA, feature engineering, CatBoost training, evaluation, and Streamlit deployment.",
       impact:
-        "Achieved 92.6% accuracy and packaged the model into a usable prediction application.",
+        "Packaged a severity classifier into a usable Streamlit app. Metrics are being re-validated after finding a leakage-prone feature.",
       architecture:
         "CSV dataset -> cleaning and EDA -> feature engineering -> CatBoost model -> evaluation -> Streamlit app.",
       flow: [
@@ -226,9 +226,8 @@ const projects = [
       learned:
         "Why CatBoost is useful for categorical-heavy data and how evaluation changes when classes are imbalanced.",
       highlights: [
-        "92.6% accuracy with CatBoost.",
-        "Weighted F1-score of 0.92.",
-        "14,013 test samples in the classification report.",
+        "CatBoost multi-class classifier (Fatal / Serious / Slight).",
+        "Evaluation under revision: removing a derived severity feature.",
         "Streamlit app with instant severity prediction.",
       ],
       stack: ["Python", "CatBoost", "Scikit-learn", "Pandas", "EDA", "Streamlit"],

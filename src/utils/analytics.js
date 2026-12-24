@@ -12,5 +12,7 @@ export function trackEvent(action, details = {}) {
     window.gtag("event", action, details);
   }
 
+  window.va?.("event", { name: action, data: details });
+
   window.dispatchEvent(new CustomEvent("portfolio:event", { detail: event }));
 }

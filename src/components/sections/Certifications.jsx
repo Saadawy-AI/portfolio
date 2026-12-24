@@ -119,7 +119,7 @@ export default function Certifications() {
               transition={{ duration: 0.55, delay: index * 0.08 }}
               viewport={{ once: true }}
               whileHover={{ y: -6 }}
-              className={`group overflow-hidden rounded-2xl border bg-[#08111f]/90 p-5 backdrop-blur-xl transition duration-300 hover:border-cyan-400/30 hover:shadow-[0_16px_48px_rgba(6,182,212,0.07)] sm:p-6 ${item.featured ? "border-cyan-400/25 ring-1 ring-cyan-400/10" : "border-white/10"}`}
+              className={`group overflow-hidden rounded-2xl border bg-[#08111f]/90 p-5 backdrop-blur-xl transition duration-300 hover:border-cyan-400/30 hover:shadow-[0_16px_48px_rgba(242,184,75,0.07)] sm:p-6 ${item.featured ? "border-cyan-400/25 ring-1 ring-cyan-400/10" : "border-white/10"}`}
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-center gap-3">

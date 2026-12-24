@@ -14,8 +14,8 @@ const contacts = [
   {
     title: "LinkedIn",
  
-    value: "linkedin.com/in/muhammad-saadawy-b52b01226",
-    link: "https://www.linkedin.com/in/muhammad-saadawy-b52b01226/",
+    value: "linkedin.com/in/muhammad-saadawy",
+    link: "https://www.linkedin.com/in/muhammad-saadawy/",
     icon: <FaLinkedin />,
   },
   {

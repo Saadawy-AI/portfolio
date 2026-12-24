@@ -1,12 +1,10 @@
 import { motion } from "framer-motion";
-import { TypeAnimation } from "react-type-animation";
 
 import { FaGithub, FaLinkedin } from "react-icons/fa";
  
 import { MdEmail } from "react-icons/md";
 import { HiArrowRight } from "react-icons/hi";
 import { FiDownload } from "react-icons/fi";
-import { BsChatDots } from "react-icons/bs";
 import profile from "../../assets/profile.webp";
 
 import Container from "../common/Container";
@@ -60,7 +58,7 @@ export default function Hero() {
 
               <span className="text-cyan-400">
 
-                Mostafa Saadawy
+                Saadawy
 
               </span>
 
@@ -68,44 +66,25 @@ export default function Hero() {
 
             <div className="mt-5 h-10 text-xl font-semibold text-gray-300 sm:text-2xl">
 
-              <TypeAnimation
-                sequence={[
-                  "Data Engineer",
-                  2200,
-                  "Big Data Engineer",
-                  1800,
-                  "Analytics Engineer",
-                  1800,
-                ]}
-                speed={50}
-                repeat={Infinity}
-              />
+              Data Engineer
 
             </div>
  
             <p className="mt-6 max-w-2xl text-sm leading-7 text-gray-300 sm:text-base sm:leading-8">
 
-              I build end-to-end Data Engineering solutions — from batch and
-              streaming ETL pipelines to orchestration, dimensional warehouses,
-              and cloud analytics. My core toolkit includes Python, SQL, Spark,
-              Kafka, Airflow, and Azure, complemented by Big Data and practical
-              Machine Learning experience.
+              I turn raw data into reliable, analytics-ready tables with Python, SQL, Spark, Kafka and Airflow. Final-year Computers and AI student in Minya, Egypt.
 
             </p>
 
-            <div className="mt-5 flex flex-wrap gap-2 text-xs text-gray-300">
-              <span className="rounded-lg border border-cyan-400/20 bg-cyan-400/[0.08] px-3 py-1.5">
-                End-to-End ETL
-              </span>
-
-              <span className="rounded-xl border border-cyan-400/20 bg-cyan-400/10 px-4 py-2">
-                Data Warehousing
-              </span>
-
-              <span className="rounded-xl border border-cyan-400/20 bg-cyan-400/10 px-4 py-2">
-                Batch & Streaming
-              </span>
-            </div>
+            <p className="mt-4 text-sm text-cyan-300">Open to data engineering internships and junior roles · Egypt · Hybrid · Remote</p>
+            <ol aria-label="Air quality platform pipeline" className="mt-5 flex flex-wrap items-center gap-2 text-xs">
+              {["Sources", "Kafka", "Spark", "Delta Lake", "Dashboard"].map((step, i) => (
+                <li key={step} className="flex items-center gap-2">
+                  {i > 0 && <span aria-hidden="true" className="text-cyan-400">→</span>}
+                  <a href="#egypt-air-quality-intelligence-platform" className="rounded-lg border border-cyan-400/30 px-3 py-1.5 hover:bg-cyan-400/10">{step}</a>
+                </li>
+              ))}
+            </ol>
             {/* BUTTONS */}
 
             <div className="mt-8 flex flex-wrap gap-3">
@@ -121,7 +100,7 @@ export default function Hero() {
                 }
                 onTrack={() => trackEvent("hero_view_projects")}
               >
-                View Projects
+                View projects
 
                 <HiArrowRight className="ml-2 h-5 w-5" />
 
@@ -134,18 +113,10 @@ export default function Hero() {
               onTrack={() => trackEvent("resume_download", { source: "hero" })}
             >
               <FiDownload className="mr-2 h-5 w-5" />
-              Download Resume
+              Download CV
             </Button>
 
-              <Button
-                variant="ghost"
-                href="mailto:elsameenm@gmail.com"
-                className="border border-white/10 bg-white/5"
-                onTrack={() => trackEvent("contact_click", { source: "hero" })}
-              >
-                <BsChatDots className="mr-2 h-5 w-5" />
-                Contact Me
-              </Button>
+              
 
             </div>
             {/* SOCIALS */}
@@ -164,7 +135,7 @@ export default function Hero() {
               </a>
 
               <a
-                href="https://www.linkedin.com/in/muhammad-saadawy-b52b01226/"
+                href="https://www.linkedin.com/in/muhammad-saadawy/"
                 aria-label="LinkedIn profile"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -196,11 +167,11 @@ export default function Hero() {
 
               <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3 text-center backdrop-blur-xl sm:rounded-2xl sm:p-5">
 
-                <h2 className="text-2xl font-bold text-cyan-400 sm:text-3xl">
+                <p className="text-2xl font-bold text-cyan-400 sm:text-3xl">
 
                   10+
 
-                </h2>
+                </p>
 
                 <p className="mt-1.5 text-[10px] leading-4 text-gray-400 sm:mt-2 sm:text-sm">
 
@@ -212,11 +183,11 @@ export default function Hero() {
 
               <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3 text-center backdrop-blur-xl sm:rounded-2xl sm:p-5">
 
-                <h2 className="text-2xl font-bold text-cyan-400 sm:text-3xl">
+                <p className="text-2xl font-bold text-cyan-400 sm:text-3xl">
 
                   5+
 
-                </h2>
+                </p>
 
                 <p className="mt-1.5 text-[10px] leading-4 text-gray-400 sm:mt-2 sm:text-sm">
 
@@ -228,15 +199,15 @@ export default function Hero() {
 
               <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3 text-center backdrop-blur-xl sm:rounded-2xl sm:p-5">
 
-                <h2 className="text-2xl font-bold text-cyan-400 sm:text-3xl">
+                <p className="text-2xl font-bold text-cyan-400 sm:text-3xl">
 
                   27
 
-                </h2>
+                </p>
 
                 <p className="mt-1.5 text-[10px] leading-4 text-gray-400 sm:mt-2 sm:text-sm">
 
-                  Governorates in platform scope
+                  Egyptian governorates in scope
 
                 </p>
 
@@ -281,7 +252,7 @@ export default function Hero() {
               bg-white/5
               p-3 xl:p-4
               backdrop-blur-xl
-              shadow-[0_0_70px_rgba(34,211,238,.15)]"
+              shadow-[0_0_70px_rgba(242,184,75,.15)]"
             >
  
               <img
@@ -293,90 +264,11 @@ export default function Hero() {
               />
             </motion.div>
 
-            {/* FLOATING SKILLS — six balanced labels around the portrait, with clear space between labels and image */}
-            <motion.div
-              animate={{ y: [0, -7, 0] }}
-              transition={{ repeat: Infinity, duration: 3.4, ease: "easeInOut" }}
-              className="absolute left-1/2 top-2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-cyan-400/30 bg-[#111827]/95 px-3 py-1.5 text-xs font-semibold shadow-lg shadow-cyan-950/30 backdrop-blur-lg xl:px-4 xl:py-2 xl:text-sm"
-            >
-              Data Engineering
-            </motion.div>
-
-            <motion.div
-              animate={{ y: [0, 8, 0] }}
-              transition={{ repeat: Infinity, duration: 3.8, ease: "easeInOut" }}
-              className="absolute left-0 top-[27%] z-20 whitespace-nowrap rounded-full border border-cyan-400/30 bg-[#111827]/95 px-2 py-1.5 text-[10px] font-semibold shadow-lg shadow-cyan-950/30 backdrop-blur-lg xl:px-3 xl:py-2 xl:text-xs"
-            >
-              Data Insights
-            </motion.div>
-
-            <motion.div
-              animate={{ y: [0, -8, 0] }}
-              transition={{ repeat: Infinity, duration: 4.1, ease: "easeInOut" }}
-              className="absolute right-0 top-[27%] z-20 whitespace-nowrap rounded-full border border-cyan-400/30 bg-[#111827]/95 px-2 py-1.5 text-[10px] font-semibold shadow-lg shadow-cyan-950/30 backdrop-blur-lg xl:px-3 xl:py-2 xl:text-xs"
-            >
-              Data Orchestration
-            </motion.div>
-
-            <motion.div
-              animate={{ y: [0, -7, 0] }}
-              transition={{ repeat: Infinity, duration: 3.6, ease: "easeInOut" }}
-              className="absolute bottom-[27%] left-0 z-20 whitespace-nowrap rounded-full border border-cyan-400/30 bg-[#111827]/95 px-2 py-1.5 text-[10px] font-semibold shadow-lg shadow-cyan-950/30 backdrop-blur-lg xl:px-3 xl:py-2 xl:text-xs"
-            >
-              Data Warehousing
-            </motion.div>
-
-            <motion.div
-              animate={{ y: [0, 8, 0] }}
-              transition={{ repeat: Infinity, duration: 4.2, ease: "easeInOut" }}
-              className="absolute bottom-[27%] right-0 z-20 whitespace-nowrap rounded-full border border-cyan-400/30 bg-[#111827]/95 px-2 py-1.5 text-[10px] font-semibold shadow-lg shadow-cyan-950/30 backdrop-blur-lg xl:px-3 xl:py-2 xl:text-xs"
-            >
-              Azure Cloud
-            </motion.div>
-
-            <motion.div
-              animate={{ y: [0, -6, 0] }}
-              transition={{ repeat: Infinity, duration: 3.8, ease: "easeInOut" }}
-              className="absolute bottom-2 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-cyan-400/30 bg-[#111827]/95 px-4 py-1.5 text-xs font-semibold shadow-lg shadow-cyan-950/30 backdrop-blur-lg xl:px-5 xl:py-2 xl:text-sm"
-            >
-              ETL Pipelines
-            </motion.div>
-
           </motion.div>
 
         </div>
 
       </Container>
-
-      {/* SCROLL INDICATOR */}
-
-      <motion.div
-        animate={{
-          y: [0, 10, 0],
-        }}
-        transition={{
-          repeat: Infinity,
-          duration: 1.6,
-        }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
-      >
-
-        <div className="flex h-12 w-7 justify-center rounded-full border border-gray-500">
-
-          <motion.div
-            animate={{
-              y: [4, 18, 4],
-            }}
-            transition={{
-              repeat: Infinity,
-              duration: 1.6,
-            }}
-            className="mt-2 h-3 w-3 rounded-full bg-cyan-400"
-          />
-
-        </div>
-
-      </motion.div>
 
     </section>
   );

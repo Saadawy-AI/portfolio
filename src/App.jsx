@@ -2,7 +2,6 @@ import { lazy, Suspense } from "react";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import Hero from "./components/sections/Hero";
-import AvailableFor from "./components/sections/AvailableFor";
 import ScrollProgress from "./components/common/ScrollProgress";
 import SectionWrapper from "./components/common/SectionWrapper";
 
@@ -40,15 +39,6 @@ export default function App() {
 
       <main id="main-content" className="relative">
         <Hero />
-        <AvailableFor />
-
-        <DeferredSection>
-          <About />
-        </DeferredSection>
-
-        <DeferredSection>
-          <Skills />
-        </DeferredSection>
 
         <DeferredSection>
           <Projects />
@@ -56,6 +46,14 @@ export default function App() {
 
         <DeferredSection>
           <Experience />
+        </DeferredSection>
+
+        <DeferredSection>
+          <Skills />
+        </DeferredSection>
+
+        <DeferredSection>
+          <About />
         </DeferredSection>
 
         <DeferredSection>

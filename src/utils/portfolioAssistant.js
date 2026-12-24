@@ -1,6 +1,6 @@
 import projects from "../data/projects";
 
-const LINKEDIN = "https://www.linkedin.com/in/muhammad-saadawy-b52b01226/";
+const LINKEDIN = "https://www.linkedin.com/in/muhammad-saadawy/";
 const EMAIL = "elsameenm@gmail.com";
 
 const experience = [
@@ -50,8 +50,8 @@ function projectAnswer(project) {
 export function answerPortfolioQuestion(question) {
   const q = String(question || "").toLowerCase();
 
-  if (/\b(hi|hello|hey|salam|السلام|مرحبا)\b/.test(q)) {
-    return "Hello! I'm Mohamed's Portfolio Assistant. Ask me about his projects, Data Engineering skills, training, education, or availability.";
+  if (/\b(hi|hello|hey|salam)\b|السلام|مرحبا/.test(q)) {
+    return "Hello! I'm Muhammad's Portfolio Assistant. Ask me about his projects, Data Engineering skills, training, education, or availability.";
   }
 
   const projectMatchers = [
@@ -68,7 +68,7 @@ export function answerPortfolioQuestion(question) {
   }
 
   if (/\b(skill|skills|tech stack|technology|technologies|tools)\b/.test(q)) {
-    return "Mohamed focuses primarily on Data Engineering and distributed data platforms.\n\nCore stack: " + skills + ".\n\nHis project work demonstrates these tools across cloud lakehouse, real-time streaming, distributed processing, data warehousing, and applied ML use cases.";
+    return "Muhammad focuses primarily on Data Engineering and distributed data platforms.\n\nCore stack: " + skills + ".\n\nHis project work demonstrates these tools across cloud lakehouse, real-time streaming, distributed processing, data warehousing, and applied ML use cases.";
   }
 
   if (/\b(experience|training|depi|huawei|nti|internship)\b/.test(q)) {
@@ -76,7 +76,7 @@ export function answerPortfolioQuestion(question) {
   }
 
   if (/\b(education|university|degree|graduation|study|college)\b/.test(q)) {
-    return "Mohamed is studying for a B.Sc. in Computer Science and Artificial Intelligence at Minya National University, Egypt. Expected graduation: 2027. Relevant areas include databases, data warehousing, distributed systems, data structures, algorithms, data mining, and machine learning.";
+    return "Muhammad is studying for a B.Sc. in Computer Science and Artificial Intelligence at Minya National University, Egypt. Expected graduation: 2027. Relevant areas include databases, data warehousing, distributed systems, data structures, algorithms, data mining, and machine learning.";
   }
 
   if (/\b(certificate|certification|credentials|achievement|top performer)\b/.test(q)) {
@@ -84,12 +84,12 @@ export function answerPortfolioQuestion(question) {
   }
 
   if (/\b(contact|email|linkedin|hire|hiring|job|role|intern|opportunit)\b/.test(q)) {
-    return "Mohamed is open to Data Engineering internships and junior roles, with Big Data and analytics opportunities also of interest.\n\nEmail: " + EMAIL + "\nLinkedIn: " + LINKEDIN + "\nGitHub: https://github.com/Saadawy-AI";
+    return "Muhammad is open to Data Engineering internships and junior roles, with Big Data and analytics opportunities also of interest.\n\nEmail: " + EMAIL + "\nLinkedIn: " + LINKEDIN + "\nGitHub: https://github.com/Saadawy-AI";
   }
 
   if (/\b(about|who|yourself|mohamed|profile)\b/.test(q)) {
-    return "Mohamed Mostafa Saadawy is a Computer Science and Artificial Intelligence student at Minya National University, focused on Data Engineering. He builds end-to-end data workflows spanning ingestion, streaming, orchestration, dimensional warehouses, cloud lakehouses, and analytics. Big Data and practical Machine Learning complement his core focus.";
+    return "Muhammad Mostafa Saadawy is a Computer Science and Artificial Intelligence student at Minya National University, focused on Data Engineering. He builds end-to-end data workflows spanning ingestion, streaming, orchestration, dimensional warehouses, cloud lakehouses, and analytics. Big Data and practical Machine Learning complement his core focus.";
   }
 
-  return "I can help with Mohamed's five featured projects, technical stack, DEPI / Huawei / NTI training, education, certifications, or career availability. Try asking: “Explain EAQI”, “What is his distributed cluster?”, “What technologies does he use?”, or “How can I contact him?”";
+  return "I can help with Muhammad's five featured projects, technical stack, DEPI / Huawei / NTI training, education, certifications, or career availability. Try asking: “Explain EAQI”, “What is his distributed cluster?”, “What technologies does he use?”, or “How can I contact him?”";
 }
