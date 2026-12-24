@@ -77,7 +77,7 @@ const expectedHeroSkills = [
   "Azure Cloud",
   "ETL Pipelines",
 ];
-assert.equal((floatingSkills.match(/<motion\\.div/g) || []).length, 6, "The Hero must display exactly six floating skill labels.");
+assert.equal(floatingSkills.split("<motion.div").length - 1, 6, "The Hero must display exactly six floating skill labels.");
 for (const skill of expectedHeroSkills) {
   assert.ok(floatingSkills.includes(skill), "Missing Hero skill label: " + skill);
 }
