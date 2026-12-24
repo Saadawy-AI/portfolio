@@ -307,7 +307,7 @@ export default function Hero() {
               transition={{ repeat: Infinity, duration: 3.8, ease: "easeInOut" }}
               className="absolute left-0 top-[27%] z-20 whitespace-nowrap rounded-full border border-cyan-400/30 bg-[#111827]/95 px-2 py-1.5 text-[10px] font-semibold shadow-lg shadow-cyan-950/30 backdrop-blur-lg xl:px-3 xl:py-2 xl:text-xs"
             >
-              Big Data
+              Data Insights
             </motion.div>
 
             <motion.div

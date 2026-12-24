@@ -68,10 +68,12 @@ assert.ok(skills.includes('"CatBoost"') && skills.includes('"XGBoost"') && skill
 
 const floatingSkillsStart = hero.indexOf("/* FLOATING SKILLS");
 assert.ok(floatingSkillsStart >= 0, "The Hero must define its floating skill labels.");
-const floatingSkills = hero.slice(floatingSkillsStart);
+const floatingSkillsEnd = hero.indexOf("\n\n          </motion.div>", floatingSkillsStart);
+assert.ok(floatingSkillsEnd > floatingSkillsStart, "The floating skill section must close before the scroll indicator.");
+const floatingSkills = hero.slice(floatingSkillsStart, floatingSkillsEnd);
 const expectedHeroSkills = [
   "Data Engineering",
-  "Big Data",
+  "Data Insights",
   "Data Orchestration",
   "Data Warehousing",
   "Azure Cloud",
