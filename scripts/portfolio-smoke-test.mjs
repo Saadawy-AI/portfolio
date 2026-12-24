@@ -85,6 +85,7 @@ for (const skill of expectedHeroSkills) {
 }
 assert.ok(floatingSkills.includes("top-[27%]") && floatingSkills.includes("bottom-[27%]"), "The side labels must be balanced around the portrait.");
 assert.ok(hero.includes("w-[190px]") && hero.includes("xl:w-[260px]"), "The portrait sizing must preserve side clearance for the skill labels.");
+assert.ok(hero.includes("Data Insights · Analytics") && !hero.includes("Big Data · Analytics"), "The mobile identity block must use the updated Data Insights label.");
 
 const requiredAssets = [
   "public/cv.pdf",

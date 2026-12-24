@@ -44,7 +44,7 @@ export default function Hero() {
               <img src={profile} alt="Muhammad Mostafa Saadawy" className="h-16 w-16 rounded-2xl border border-cyan-400/25 object-cover" />
               <div>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-cyan-300">Data Engineering</p>
-                <p className="mt-1 text-[11px] text-gray-400">Big Data · Analytics</p>
+                <p className="mt-1 text-[11px] text-gray-400">Data Insights · Analytics</p>
               </div>
             </div>
 
