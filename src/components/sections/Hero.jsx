@@ -255,7 +255,7 @@ export default function Hero() {
               duration: 0.8,
               delay: 0.2,
             }}
-            className="relative hidden h-[560px] w-full max-w-[600px] items-center justify-center lg:flex xl:h-[600px]"
+            className="relative hidden h-[560px] w-full max-w-[620px] items-center justify-center lg:flex xl:h-[600px]"
           >
 
             {/* Glow */}
@@ -279,7 +279,7 @@ export default function Hero() {
               className="relative z-10 overflow-hidden rounded-[35px]
               border border-cyan-400/20
               bg-white/5
-              p-4 xl:p-5
+              p-3 xl:p-4
               backdrop-blur-xl
               shadow-[0_0_70px_rgba(34,211,238,.15)]"
             >
@@ -289,31 +289,39 @@ export default function Hero() {
                 alt="Muhammad Mostafa Saadawy portrait"
                 loading="eager"
                 fetchPriority="high"
-                className="h-[380px] w-[260px] rounded-[25px] object-cover xl:h-[430px] xl:w-[330px]"
+                className="h-[340px] w-[190px] rounded-[25px] object-cover xl:h-[410px] xl:w-[260px]"
               />
             </motion.div>
 
-            {/* FLOATING SKILLS — arranged around the portrait, never over it */}
+            {/* FLOATING SKILLS — six balanced labels around the portrait, with clear space between labels and image */}
             <motion.div
               animate={{ y: [0, -7, 0] }}
               transition={{ repeat: Infinity, duration: 3.4, ease: "easeInOut" }}
-              className="absolute left-1/2 top-2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-cyan-400/30 bg-[#111827]/90 px-4 py-2 text-sm font-semibold shadow-lg shadow-cyan-950/30 backdrop-blur-lg"
+              className="absolute left-1/2 top-2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-cyan-400/30 bg-[#111827]/95 px-3 py-1.5 text-xs font-semibold shadow-lg shadow-cyan-950/30 backdrop-blur-lg xl:px-4 xl:py-2 xl:text-sm"
             >
               Data Engineering
             </motion.div>
 
             <motion.div
               animate={{ y: [0, 8, 0] }}
-              transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-              className="absolute left-0 top-[30%] z-20 whitespace-nowrap rounded-full border border-cyan-400/30 bg-[#111827]/90 px-3 py-2 text-xs font-semibold shadow-lg shadow-cyan-950/30 backdrop-blur-lg sm:px-4 sm:text-sm"
+              transition={{ repeat: Infinity, duration: 3.8, ease: "easeInOut" }}
+              className="absolute left-0 top-[27%] z-20 whitespace-nowrap rounded-full border border-cyan-400/30 bg-[#111827]/95 px-2 py-1.5 text-[10px] font-semibold shadow-lg shadow-cyan-950/30 backdrop-blur-lg xl:px-3 xl:py-2 xl:text-xs"
             >
               Big Data
             </motion.div>
 
             <motion.div
+              animate={{ y: [0, -8, 0] }}
+              transition={{ repeat: Infinity, duration: 4.1, ease: "easeInOut" }}
+              className="absolute right-0 top-[27%] z-20 whitespace-nowrap rounded-full border border-cyan-400/30 bg-[#111827]/95 px-2 py-1.5 text-[10px] font-semibold shadow-lg shadow-cyan-950/30 backdrop-blur-lg xl:px-3 xl:py-2 xl:text-xs"
+            >
+              Data Orchestration
+            </motion.div>
+
+            <motion.div
               animate={{ y: [0, -7, 0] }}
               transition={{ repeat: Infinity, duration: 3.6, ease: "easeInOut" }}
-              className="absolute bottom-[25%] left-0 z-20 whitespace-nowrap rounded-full border border-cyan-400/30 bg-[#111827]/90 px-3 py-2 text-xs font-semibold shadow-lg shadow-cyan-950/30 backdrop-blur-lg sm:px-4 sm:text-sm"
+              className="absolute bottom-[27%] left-0 z-20 whitespace-nowrap rounded-full border border-cyan-400/30 bg-[#111827]/95 px-2 py-1.5 text-[10px] font-semibold shadow-lg shadow-cyan-950/30 backdrop-blur-lg xl:px-3 xl:py-2 xl:text-xs"
             >
               Data Warehousing
             </motion.div>
@@ -321,7 +329,7 @@ export default function Hero() {
             <motion.div
               animate={{ y: [0, 8, 0] }}
               transition={{ repeat: Infinity, duration: 4.2, ease: "easeInOut" }}
-              className="absolute bottom-[25%] right-0 z-20 whitespace-nowrap rounded-full border border-cyan-400/30 bg-[#111827]/90 px-3 py-2 text-xs font-semibold shadow-lg shadow-cyan-950/30 backdrop-blur-lg sm:px-4 sm:text-sm"
+              className="absolute bottom-[27%] right-0 z-20 whitespace-nowrap rounded-full border border-cyan-400/30 bg-[#111827]/95 px-2 py-1.5 text-[10px] font-semibold shadow-lg shadow-cyan-950/30 backdrop-blur-lg xl:px-3 xl:py-2 xl:text-xs"
             >
               Azure Cloud
             </motion.div>
@@ -329,7 +337,7 @@ export default function Hero() {
             <motion.div
               animate={{ y: [0, -6, 0] }}
               transition={{ repeat: Infinity, duration: 3.8, ease: "easeInOut" }}
-              className="absolute bottom-2 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-cyan-400/30 bg-[#111827]/90 px-5 py-2 text-sm font-semibold shadow-lg shadow-cyan-950/30 backdrop-blur-lg"
+              className="absolute bottom-2 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-cyan-400/30 bg-[#111827]/95 px-4 py-1.5 text-xs font-semibold shadow-lg shadow-cyan-950/30 backdrop-blur-lg xl:px-5 xl:py-2 xl:text-sm"
             >
               ETL Pipelines
             </motion.div>

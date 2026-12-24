@@ -13,6 +13,7 @@ const nav = read("src/components/layout/Navbar.jsx");
 const html = read("index.html");
 const available = read("src/components/sections/AvailableFor.jsx");
 const skills = read("src/components/sections/Skills.jsx");
+const hero = read("src/components/sections/Hero.jsx");
 const packageJson = JSON.parse(read("package.json"));
 
 const expectedTitles = [
@@ -64,6 +65,24 @@ assert.ok(html.includes('name="twitter:card"'), "Twitter card metadata must be d
 
 assert.ok(available.includes("Egypt · Hybrid · Remote"), "Availability should not imply a Cairo-based location.");
 assert.ok(skills.includes('"CatBoost"') && skills.includes('"XGBoost"') && skills.includes('"SQL Server"'), "Skills should reflect the showcased project technologies.");
+
+const floatingSkillsStart = hero.indexOf("/* FLOATING SKILLS");
+assert.ok(floatingSkillsStart >= 0, "The Hero must define its floating skill labels.");
+const floatingSkills = hero.slice(floatingSkillsStart);
+const expectedHeroSkills = [
+  "Data Engineering",
+  "Big Data",
+  "Data Orchestration",
+  "Data Warehousing",
+  "Azure Cloud",
+  "ETL Pipelines",
+];
+assert.equal((floatingSkills.match(/<motion\\.div/g) || []).length, 6, "The Hero must display exactly six floating skill labels.");
+for (const skill of expectedHeroSkills) {
+  assert.ok(floatingSkills.includes(skill), "Missing Hero skill label: " + skill);
+}
+assert.ok(floatingSkills.includes("top-[27%]") && floatingSkills.includes("bottom-[27%]"), "The side labels must be balanced around the portrait.");
+assert.ok(hero.includes("w-[190px]") && hero.includes("xl:w-[260px]"), "The portrait sizing must preserve side clearance for the skill labels.");
 
 const requiredAssets = [
   "public/cv.pdf",
