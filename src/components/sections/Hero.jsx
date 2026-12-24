@@ -307,7 +307,7 @@ export default function Hero() {
               transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
               className="absolute left-0 top-[30%] z-20 whitespace-nowrap rounded-full border border-cyan-400/30 bg-[#111827]/90 px-3 py-2 text-xs font-semibold shadow-lg shadow-cyan-950/30 backdrop-blur-lg sm:px-4 sm:text-sm"
             >
-              Hadoop
+              Big Data
             </motion.div>
 
             <motion.div
@@ -315,7 +315,7 @@ export default function Hero() {
               transition={{ repeat: Infinity, duration: 3.6, ease: "easeInOut" }}
               className="absolute bottom-[25%] left-0 z-20 whitespace-nowrap rounded-full border border-cyan-400/30 bg-[#111827]/90 px-3 py-2 text-xs font-semibold shadow-lg shadow-cyan-950/30 backdrop-blur-lg sm:px-4 sm:text-sm"
             >
-              Spark
+              Data Warehousing
             </motion.div>
 
             <motion.div
@@ -323,7 +323,7 @@ export default function Hero() {
               transition={{ repeat: Infinity, duration: 4.2, ease: "easeInOut" }}
               className="absolute bottom-[25%] right-0 z-20 whitespace-nowrap rounded-full border border-cyan-400/30 bg-[#111827]/90 px-3 py-2 text-xs font-semibold shadow-lg shadow-cyan-950/30 backdrop-blur-lg sm:px-4 sm:text-sm"
             >
-              Kafka
+              Azure Cloud
             </motion.div>
 
             <motion.div
@@ -331,7 +331,7 @@ export default function Hero() {
               transition={{ repeat: Infinity, duration: 3.8, ease: "easeInOut" }}
               className="absolute bottom-2 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-cyan-400/30 bg-[#111827]/90 px-5 py-2 text-sm font-semibold shadow-lg shadow-cyan-950/30 backdrop-blur-lg"
             >
-              Database
+              ETL Pipelines
             </motion.div>
 
           </motion.div>
