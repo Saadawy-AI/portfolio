@@ -255,7 +255,7 @@ export default function Hero() {
               duration: 0.8,
               delay: 0.2,
             }}
-            className="relative hidden justify-center lg:flex"
+            className="relative hidden h-[560px] w-full max-w-[600px] items-center justify-center lg:flex xl:h-[600px]"
           >
 
             {/* Glow */}
@@ -276,10 +276,10 @@ export default function Hero() {
                 repeat: Infinity,
                 ease: "easeInOut",
               }}
-              className="relative overflow-hidden rounded-[35px]
+              className="relative z-10 overflow-hidden rounded-[35px]
               border border-cyan-400/20
               bg-white/5
-              p-5
+              p-4 xl:p-5
               backdrop-blur-xl
               shadow-[0_0_70px_rgba(34,211,238,.15)]"
             >
@@ -289,106 +289,49 @@ export default function Hero() {
                 alt="Muhammad Mostafa Saadawy portrait"
                 loading="eager"
                 fetchPriority="high"
-                className="h-[430px] w-[330px] rounded-[25px] object-cover"
+                className="h-[380px] w-[260px] rounded-[25px] object-cover xl:h-[430px] xl:w-[330px]"
               />
             </motion.div>
 
-            {/* FLOATING SKILLS */}
-
+            {/* FLOATING SKILLS — arranged around the portrait, never over it */}
             <motion.div
-              animate={{
-                y: [0, -10, 0],
-              }}
-              transition={{
-                repeat: Infinity,
-                duration: 3,
-              }}
-              className="absolute -right-4 top-12 rounded-full
-              border border-cyan-400/30
-              bg-[#111827]/80
-              px-4 py-2 text-sm font-semibold
-              backdrop-blur-lg"
+              animate={{ y: [0, -7, 0] }}
+              transition={{ repeat: Infinity, duration: 3.4, ease: "easeInOut" }}
+              className="absolute left-1/2 top-2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-cyan-400/30 bg-[#111827]/90 px-4 py-2 text-sm font-semibold shadow-lg shadow-cyan-950/30 backdrop-blur-lg"
             >
-
               Data Engineering
-
             </motion.div>
 
             <motion.div
-              animate={{
-                y: [0, 10, 0],
-              }}
-              transition={{
-                repeat: Infinity,
-                duration: 4,
-              }}
-              className="absolute -left-8 top-16 rounded-full
-              border border-cyan-400/30
-              bg-[#111827]/80
-              px-5 py-2 font-semibold
-              backdrop-blur-lg"
+              animate={{ y: [0, 8, 0] }}
+              transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
+              className="absolute left-0 top-[30%] z-20 whitespace-nowrap rounded-full border border-cyan-400/30 bg-[#111827]/90 px-3 py-2 text-xs font-semibold shadow-lg shadow-cyan-950/30 backdrop-blur-lg sm:px-4 sm:text-sm"
             >
-
-               Hadoop
-
+              Hadoop
             </motion.div>
-                        <motion.div
-              animate={{
-                y: [0, -10, 0],
-              }}
-              transition={{
-                repeat: Infinity,
-                duration: 3.5,
-              }}
-              className="absolute left-8 bottom-24 rounded-full
-              border border-cyan-400/30
-              bg-[#111827]/80
-              px-5 py-2 font-semibold
-              backdrop-blur-lg"
-            >
 
+            <motion.div
+              animate={{ y: [0, -7, 0] }}
+              transition={{ repeat: Infinity, duration: 3.6, ease: "easeInOut" }}
+              className="absolute bottom-[25%] left-0 z-20 whitespace-nowrap rounded-full border border-cyan-400/30 bg-[#111827]/90 px-3 py-2 text-xs font-semibold shadow-lg shadow-cyan-950/30 backdrop-blur-lg sm:px-4 sm:text-sm"
+            >
               Spark
-
             </motion.div>
 
             <motion.div
-              animate={{
-                y: [0, 10, 0],
-              }}
-              transition={{
-                repeat: Infinity,
-                duration: 4.5,
-              }}
-              className="absolute right-8 bottom-28 rounded-full
-              border border-cyan-400/30
-              bg-[#111827]/80
-              px-5 py-2 font-semibold
-              backdrop-blur-lg"
+              animate={{ y: [0, 8, 0] }}
+              transition={{ repeat: Infinity, duration: 4.2, ease: "easeInOut" }}
+              className="absolute bottom-[25%] right-0 z-20 whitespace-nowrap rounded-full border border-cyan-400/30 bg-[#111827]/90 px-3 py-2 text-xs font-semibold shadow-lg shadow-cyan-950/30 backdrop-blur-lg sm:px-4 sm:text-sm"
             >
-
-             Kafka
-
+              Kafka
             </motion.div>
 
             <motion.div
-              animate={{
-                y: [0, -8, 0],
-              }}
-              transition={{
-                repeat: Infinity,
-                duration: 3.8,
-              }}
-              className="absolute bottom-0.5 left-1/2 -translate-x-1/2
-              rounded-full
-              border border-cyan-400/30
-              bg-[#111827]/80
-              px-6 py-3
-              font-semibold
-              backdrop-blur-lg"
+              animate={{ y: [0, -6, 0] }}
+              transition={{ repeat: Infinity, duration: 3.8, ease: "easeInOut" }}
+              className="absolute bottom-2 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-cyan-400/30 bg-[#111827]/90 px-5 py-2 text-sm font-semibold shadow-lg shadow-cyan-950/30 backdrop-blur-lg"
             >
-
               Database
-
             </motion.div>
 
           </motion.div>
