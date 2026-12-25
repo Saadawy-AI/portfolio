@@ -1,4 +1,71 @@
 import process from "node:process";
+import { createHash } from "node:crypto";
+
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT_MAX = 5;
+const RATE_LIMIT_SCRIPT = `
+local current = redis.call("INCR", KEYS[1])
+if current == 1 then
+  redis.call("PEXPIRE", KEYS[1], ARGV[1])
+end
+local ttl = redis.call("PTTL", KEYS[1])
+return {current, ttl}
+`;
+
+async function enforceRateLimit(req) {
+  const redisUrl = process.env.UPSTASH_REDIS_REST_URL;
+  const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN;
+
+  // Keep existing deployments functional until shared rate-limit storage is configured.
+  if (!redisUrl || !redisToken) return { configured: false, limited: false };
+
+  let endpoint;
+  try {
+    endpoint = new URL(redisUrl);
+  } catch {
+    throw new Error("Invalid Upstash Redis REST URL.");
+  }
+  if (endpoint.protocol !== "https:") {
+    throw new Error("Upstash Redis REST URL must use HTTPS.");
+  }
+
+  const forwardedFor = req.headers?.["x-forwarded-for"];
+  const rawIp = typeof forwardedFor === "string"
+    ? forwardedFor.split(",")[0].trim()
+    : "";
+  const identity = rawIp || "unknown";
+  const digest = createHash("sha256").update(identity).digest("hex");
+  const key = `portfolio:contact:rate:${digest}`;
+
+  const response = await fetch(`${endpoint.origin}/pipeline`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${redisToken}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify([[
+      "EVAL",
+      RATE_LIMIT_SCRIPT,
+      "1",
+      key,
+      String(RATE_LIMIT_WINDOW_MS),
+    ]]),
+    signal: AbortSignal.timeout(5000),
+  });
+
+  if (!response.ok) throw new Error("Rate-limit service request failed.");
+  const payload = await response.json();
+  const result = payload?.[0]?.result;
+  if (!Array.isArray(result) || !Number.isFinite(Number(result[0]))) {
+    throw new Error("Rate-limit service returned an invalid response.");
+  }
+
+  return {
+    configured: true,
+    limited: Number(result[0]) > RATE_LIMIT_MAX,
+    retryAfter: Math.max(1, Math.ceil(Number(result[1]) / 1000)),
+  };
+}
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -32,6 +99,19 @@ export default async function handler(req, res) {
   }
 
   try {
+    const rateLimit = await enforceRateLimit(req);
+    if (rateLimit.limited) {
+      res.setHeader("Retry-After", String(rateLimit.retryAfter));
+      return res.status(429).json({ error: "Too many messages. Please try again later." });
+    }
+  } catch {
+    // Fail closed when rate limiting has been configured but its service is unavailable.
+    if (process.env.UPSTASH_REDIS_REST_URL || process.env.UPSTASH_REDIS_REST_TOKEN) {
+      return res.status(503).json({ error: "The contact service is temporarily unavailable." });
+    }
+  }
+
+  try {
     const upstream = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
@@ -45,6 +125,7 @@ export default async function handler(req, res) {
         subject: `Portfolio enquiry from ${cleanName}`,
         text: `Name: ${cleanName}\nEmail: ${cleanEmail}\n\n${cleanMessage}`,
       }),
+      signal: AbortSignal.timeout(10000),
     });
 
     if (!upstream.ok) {
