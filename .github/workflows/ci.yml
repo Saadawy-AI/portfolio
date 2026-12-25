@@ -32,9 +32,6 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
 
-      - name: Verify reproducible lockfile installation
-        run: npm ci
-
       - name: Summarize dependency audit
         shell: bash
         run: |
