@@ -63,7 +63,7 @@ const projects = [
       erdImage: "https://github.com/Saadawy-AI/Egypt-Air-Quality-Intelligence-Platform/blob/main/docs/architecture/erd/OLTP_OPERATIONS_ERD.png",
       erdSource: "https://github.com/Saadawy-AI/Egypt-Air-Quality-Intelligence-Platform/blob/main/docs/architecture/erd/OLTP_OPERATIONS_ERD.drawio",
       sourceAudit: "https://github.com/Saadawy-AI/Egypt-Air-Quality-Intelligence-Platform/blob/main/docs/reports/EAQI_SOURCE_CATALOG_CORRECTION_2026-12-25.md",
-      demo: "https://egypt-air-quality-intelligence-platform-kzg4nyxhvzpkcgmgjqpzvg.streamlit.app/",
+      demo: "https://egypt-air-quality-intelligence-platform.streamlit.app/",
       demoLabel: "Open Dashboard",
       operationalNote: "The hosted analytics dashboard is a consumer-facing view of versioned snapshots; it does not by itself prove that the Azure ingestion pipeline is currently running. Cloud execution is guarded by Event Hubs connectivity preflight. The platform scope is 27 governorates, but provider coverage is product-specific. The last qualified OpenAQ inventory is dated 10 December 2026 and approved zero sensors as ground-truth labels; a fresh inventory was not obtained in the 25 December review. Open-Meteo CAMS Global is model output; its latest metadata is not bound to each response, and a seven-day request does not guarantee seven complete forecast days. The separate Platform Operations Center is a local Docker Compose application (port 18502); the 11 December 2026 closeout recorded HTTP 200 and a six-tab AppTest with zero exceptions. The hourly pollutant anomaly detector is parked, so stored anomaly records are historical. The five-day PM2.5 / PM10 model is research-only, not an approved operational forecast.",
     },
