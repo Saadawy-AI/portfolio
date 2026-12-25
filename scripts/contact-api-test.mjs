@@ -75,6 +75,17 @@ try {
   process.env.CONTACT_TO_EMAIL = "owner@example.com";
   process.env.CONTACT_FROM_EMAIL = "Portfolio <portfolio@example.com>";
 
+  // A partial Upstash configuration must fail closed rather than bypass rate limiting.
+  process.env.UPSTASH_REDIS_REST_URL = "https://example.upstash.io";
+  delete process.env.UPSTASH_REDIS_REST_TOKEN;
+  const partialRateLimitConfig = await invoke("POST", {
+    name: "Test User",
+    email: "test@example.com",
+    message: "A genuine enquiry",
+  });
+  assert.equal(partialRateLimitConfig.statusCode, 503);
+  delete process.env.UPSTASH_REDIS_REST_URL;
+
   let sentPayload;
   globalThis.fetch = async (url, options) => {
     assert.equal(url, "https://api.resend.com/emails");
@@ -142,7 +153,7 @@ try {
   assert.equal(limited.headers["Retry-After"], "600");
   assert.equal(resendCount, 5);
 
-  console.log("Contact API tests passed: method, validation, honeypot, configuration, delivery, provider failure, and shared rate limiting.");
+  console.log("Contact API tests passed: method, validation, honeypot, configuration, partial rate-limit configuration, delivery, provider failure, and shared rate limiting.");
 } finally {
   globalThis.fetch = originalFetch;
   for (const [key, value] of Object.entries({
