@@ -93,7 +93,7 @@ export default function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.3, delay: Math.min(index * 0.035, 0.12) }}
-              className={`overflow-hidden rounded-2xl border border-white/10 bg-[#172033] ${index === 0 ? "md:col-span-2" : ""}`}
+              className={`glass-surface overflow-hidden rounded-2xl ${index === 0 ? "md:col-span-2" : ""}`}
             >
               <div className={index === 0 ? "grid lg:grid-cols-[1.02fr_0.98fr]" : ""}>
                 <button
@@ -106,7 +106,10 @@ export default function Projects() {
                   <img
                     src={project.image}
                     alt={`${project.title} project screenshot`}
+                    width="1440"
+                    height="960"
                     loading="lazy"
+                    decoding="async"
                     className={`w-full object-cover transition duration-500 group-hover:scale-[1.015] ${index === 0 ? "h-full min-h-[240px] max-h-[360px]" : "h-44 sm:h-48"}`}
                   />
                 </button>
@@ -130,6 +133,7 @@ export default function Projects() {
                     >
                       Case study <FiArrowRight />
                     </button>
+                    <a href={"/projects/" + project.slug + "/"} onClick={() => trackEvent("project_case_study_page", { project: project.title })} className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-300/40 hover:text-amber-200">Full page <FiExternalLink /></a>
                     <a
                       href={project.github}
                       target="_blank"

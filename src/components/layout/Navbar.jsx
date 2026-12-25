@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Download } from "lucide-react";
+import { Menu, X, Download, Sun, Moon } from "lucide-react";
 import { trackEvent } from "../../utils/analytics";
+import useTheme from "../common/useTheme";
 
 const links = [
   { name: "Projects", id: "projects" },
@@ -12,11 +13,27 @@ const links = [
   { name: "Contact", id: "contact" },
 ];
 
+function ThemeButton({ theme, toggleTheme }) {
+  const nextTheme = theme === "dark" ? "light" : "dark";
+  return (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      aria-label={`Switch to ${nextTheme} mode`}
+      title={`Switch to ${nextTheme} mode`}
+      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-amber-300 transition hover:border-amber-300/40 hover:bg-amber-300/10"
+    >
+      {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
+    </button>
+  );
+}
+
 export default function Navbar() {
   const resumeUrl = `${import.meta.env.BASE_URL}cv.pdf`;
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("top");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     const sections = ["top", ...links.map((link) => link.id)];
@@ -36,6 +53,7 @@ export default function Navbar() {
 
   const scrollToSection = (id) => {
     trackEvent("nav_click", { section: id });
+    if (window.location.pathname !== "/") { window.location.assign("/#" + id); return; }
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
     setMobileOpen(false);
   };
@@ -45,13 +63,13 @@ export default function Navbar() {
       initial={{ y: -12, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.3 }}
-      className={`fixed inset-x-0 top-0 z-[99999] border-b transition-colors duration-200 ${scrolled ? "border-white/10 bg-[#0E1420]/95 backdrop-blur-md" : "border-transparent bg-[#0E1420]/70"}`}
+      className={`glass-nav fixed inset-x-0 top-0 z-[99999] transition-colors duration-200 ${scrolled ? "shadow-[0_12px_40px_rgba(2,8,23,0.10)]" : ""}`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <div className="mx-auto flex w-full min-w-0 max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
         <a
-          href="#top"
+          href={window.location.pathname.startsWith("/projects/") ? "/" : "#top"}
           onClick={() => trackEvent("nav_click", { section: "top" })}
-          className="text-lg font-semibold tracking-tight text-[#E8ECF4] transition hover:text-amber-300 sm:text-xl"
+          className="min-w-0 text-base font-semibold tracking-tight text-[#E8ECF4] transition hover:text-amber-300 sm:text-xl"
         >
           Muhammad Saadawy<span className="text-amber-300">.</span>
         </a>
@@ -67,26 +85,29 @@ export default function Navbar() {
               {link.name}
             </button>
           ))}
+        </div>
+
+        <div className="ml-auto flex shrink-0 items-center gap-2">
+          <ThemeButton theme={theme} toggleTheme={toggleTheme} />
           <a
             href={resumeUrl}
             download
             onClick={() => trackEvent("resume_download", { source: "navbar" })}
-            className="ml-2 inline-flex items-center gap-2 rounded-lg bg-amber-300 px-3.5 py-2.5 text-xs font-semibold text-[#0E1420] transition hover:bg-amber-200"
+            className="hidden items-center gap-2 rounded-lg bg-amber-300 px-3.5 py-2.5 text-xs font-semibold text-[#0E1420] transition hover:bg-amber-200 sm:inline-flex"
           >
             <Download size={15} /> CV
           </a>
+          <button
+            type="button"
+            onClick={() => setMobileOpen((open) => !open)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            className="rounded-lg border border-white/10 p-2 text-[#E8ECF4] lg:hidden"
+          >
+            {mobileOpen ? <X size={19} /> : <Menu size={19} />}
+          </button>
         </div>
-
-        <button
-          type="button"
-          onClick={() => setMobileOpen((open) => !open)}
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-navigation"
-          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="rounded-lg border border-white/10 p-2 text-[#E8ECF4] lg:hidden"
-        >
-          {mobileOpen ? <X size={19} /> : <Menu size={19} />}
-        </button>
       </div>
 
       <AnimatePresence>
@@ -96,7 +117,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             id="mobile-navigation"
-            className="border-t border-white/10 bg-[#0E1420] px-4 py-4 lg:hidden"
+            className="glass-surface border-x-0 border-b-0 px-4 py-4 lg:hidden"
           >
             <div className="flex flex-col gap-1.5">
               {links.map((link) => (
@@ -113,7 +134,7 @@ export default function Navbar() {
                 href={resumeUrl}
                 download
                 onClick={() => trackEvent("resume_download", { source: "mobile_nav" })}
-                className="mt-2 flex items-center justify-center gap-2 rounded-lg bg-amber-300 py-3 text-sm font-semibold text-[#0E1420]"
+                className="mt-2 flex items-center justify-center gap-2 rounded-lg bg-amber-300 py-3 text-sm font-semibold text-[#0E1420] sm:hidden"
               >
                 <Download size={16} /> Download CV
               </a>

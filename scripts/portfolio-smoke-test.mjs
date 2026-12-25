@@ -60,7 +60,8 @@ assert.ok(projectUi.includes("projectAnchor"), "Projects must support short dire
 assert.ok(hero.includes("Data engineer building batch and streaming pipelines."), "Hero headline must be static and accurate.");
 assert.ok(hero.includes("Sources") && hero.includes("Kafka") && hero.includes("Spark") && hero.includes("Delta") && hero.includes("Dashboard"), "Hero must include the interactive data pipeline.");
 assert.ok(hero.includes("setActiveStage"), "Each hero pipeline step must be interactive.");
-assert.ok(hero.includes("Cairo · Hybrid · Remote"), "Availability must name Cairo, hybrid, and remote.");
+assert.ok(hero.includes("href=\"#air-quality\""), "Hero project deep link must be valid.");
+assert.ok(hero.includes("Cairo") && hero.includes("Hybrid") && hero.includes("Remote"), "Availability must name Cairo, hybrid, and remote.");
 assert.ok(!/27\s+governorates/i.test(hero), "Unverified governorate coverage must not appear as a Hero metric.");
 assert.ok(!hero.includes("10+") && !hero.includes("5+"), "Repeated training metrics must not be displayed in the Hero.");
 assert.ok(about.includes("../../assets/profile.webp"), "Hero and About must use the same portrait asset.");
@@ -71,10 +72,12 @@ const sectionPositions = orderedSections.map((section) => app.indexOf(section));
 assert.ok(sectionPositions.every((position) => position >= 0), "All required homepage sections must be present.");
 assert.ok(sectionPositions.every((position, index) => index === 0 || position > sectionPositions[index - 1]), "Homepage sections must keep the approved order.");
 assert.ok(nav.indexOf('{ name: "Projects", id: "projects" }') < nav.indexOf('{ name: "Experience", id: "experience" }'), "Navigation order must match homepage order.");
-assert.ok(nav.includes('href="#top"') && !nav.includes('{ name: "Home", id: "top" }'), "Home must be combined with the logo.");
+assert.ok(nav.includes('"#top"') && nav.includes('startsWith("/projects/")') && !nav.includes('{ name: "Home", id: "top" }'), "Logo must return home from case studies and represent the homepage.");
 assert.ok(!nav.includes("animate={{ opacity: [0.3, 1, 0.3]"), "Navbar must not use a pulsing logo dot.");
 assert.ok(app.includes('href="#main-content"') && app.includes('id="main-content"'), "Keyboard users need a skip-to-content link.");
 assert.ok(!app.includes("ScrollProgress"), "The fixed scroll indicator must not overlap mobile content.");
+assert.ok(app.includes("ThemeProvider") && app.includes("ProjectDetails"), "Theme and project routes must be wired.");
+assert.ok(exists("src/components/common/CustomCursor.jsx") && exists("src/components/common/ThemeProvider.jsx") && exists("src/pages/ProjectDetails.jsx"), "Theme and project files must exist.");
 
 const coreSkills = skills.match(/const coreSkills = \[([\s\S]*?)\n\];/)?.[1] || "";
 assert.equal((coreSkills.match(/name:/g) || []).length, 15, "Show approximately 15 core skills.");
@@ -101,6 +104,10 @@ assert.ok(html.includes('rel="canonical"'), "Canonical URL must be declared.");
 assert.ok(html.includes('property="og:image"') && html.includes("og-image.jpg"), "Open Graph image must use a PNG/JPG-compatible asset.");
 assert.ok(html.includes('name="twitter:card"'), "Twitter card metadata must be declared.");
 assert.ok(html.includes("window.vaq") && html.includes("/_vercel/insights/script.js"), "Vercel Analytics must queue events and load the tracking script.");
+assert.ok(html.includes("saadawy-theme"), "Theme pre-hydration must exist.");
+assert.ok(read("vercel.json").includes("/projects/:slug"), "Project rewrites must exist.");
+assert.ok(read("public/sitemap.xml").includes("/projects/egypt-air-quality-intelligence-platform/"), "Project page URLs must be in sitemap.");
+for(const n of ["egypt-air-quality","fhvhv-distributed-cluster","ikea-analytics","smart-city-streaming","road-collisions"])assert.ok(exists("public/images/projects/"+n+".webp"),"Missing optimized asset "+n);
 assert.ok(!html.includes("muhammad-saadawy-b52b01226"), "Portfolio metadata must use one LinkedIn URL.");
 assert.ok(about.includes("Minia National University"), "Education name must be consistent in the About section.");
 

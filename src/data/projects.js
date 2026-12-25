@@ -6,7 +6,7 @@ const projects = [
       result: "3 provider feeds · 27 governorates in platform scope",
       title: "Egypt Air Quality Intelligence Platform",
       category: "End-to-End Data Engineering & Cloud Lakehouse",
-      image: "https://raw.githubusercontent.com/Saadawy-AI/Egypt-Air-Quality-Intelligence-Platform/main/docs/assets/screenshots/05_Streamlit_Analytics_and_Research.jpg",
+      image: "/images/projects/egypt-air-quality.webp",
       problem:
         "Air-quality and weather data for Egypt comes from independent providers with different schemas, timestamps, geographic coverage, and measurement semantics. The platform needs a traceable pipeline that can publish reliable products without confusing station observations, provider AQI, and research model outputs.",
       solution:
@@ -69,7 +69,7 @@ const projects = [
       title: "Big Data Project — Distributed Kubernetes Cluster for NYC FHVHV Trip Duration Prediction",
       category: "Big Data & Distributed Data Engineering",
       image:
-        "https://raw.githubusercontent.com/Saadawy-AI/fhvhv-distributed-data-cluster/main/Project%20Architecture.jpg",
+        "/images/projects/fhvhv-distributed-cluster.webp",
       problem:
         "A distributed Big Data platform was needed to handle the full lifecycle of NYC FHVHV trip data across multiple physical machines instead of a single local environment.",
       solution:
@@ -123,7 +123,7 @@ const projects = [
       result: "18 months synthetic history · 14-day forecast",
       title: "IKEA Shopping Analytics Platform",
       category: "Data Engineering & Analytics",
-      image: "https://raw.githubusercontent.com/Saadawy-AI/Ikea-Shopping-Data-ML-Platform/main/Images/7-%20streamlit-dashboard.png",
+      image: "/images/projects/ikea-analytics.webp",
       problem:
         "An e-commerce admin workflow needed a cleaner way to move transactional sales data into analytics and forecasting.",
       solution:
@@ -165,7 +165,7 @@ const projects = [
       result: "5 Kafka topics · 2 Spark workers",
       title: "Smart City Real-Time Pipeline",
       category: "Streaming Data Engineering",
-      image: "https://raw.githubusercontent.com/Saadawy-AI/SmartCity/main/Images/Kafka%20topics%20%2B%20console%20consumer.png",
+      image: "/images/projects/smart-city-streaming.webp",
       problem:
         "Smart city sensor events need continuous ingestion, transformation, and storage without waiting for batch windows.",
       solution:
@@ -206,7 +206,7 @@ const projects = [
       result: "46,707 records · leakage-free evaluation",
       title: "Road Collisions Prediction",
       category: "Machine Learning",
-      image: "https://raw.githubusercontent.com/Saadawy-AI/Road-Collisions-ML/main/Images/Prediction%20Insights%20Dashboard.png",
+      image: "/images/projects/road-collisions.webp",
       problem:
         "Road collision severity is hard to estimate from messy, imbalanced real-world accident data.",
       solution:

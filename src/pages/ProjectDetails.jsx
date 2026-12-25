@@ -1,0 +1,154 @@
+import { useEffect } from "react";
+import { FiArrowLeft, FiArrowRight, FiExternalLink, FiGithub } from "react-icons/fi";
+import Navbar from "../components/layout/Navbar";
+import Footer from "../components/layout/Footer";
+import CustomCursor from "../components/common/CustomCursor";
+import projects from "../data/projects";
+
+function setMeta(attribute, key, value) {
+  let element = document.head.querySelector(`meta[${attribute}="${key}"]`);
+  if (!element) {
+    element = document.createElement("meta");
+    element.setAttribute(attribute, key);
+    document.head.appendChild(element);
+  }
+  element.setAttribute("content", value);
+}
+
+export default function ProjectDetails({ slug }) {
+  const project = projects.find((item) => item.slug === slug);
+
+  useEffect(() => {
+    if (!project) {
+      document.title = "Project not found | Muhammad Saadawy";
+      return;
+    }
+    const pageUrl = `https://saadawy-portfolio.vercel.app/projects/${project.slug}/`;
+    document.title = `${project.title} | Muhammad Saadawy`;
+    setMeta("name", "description", project.impact);
+    setMeta("property", "og:type", "article");
+    setMeta("property", "og:title", `${project.title} | Muhammad Saadawy`);
+    setMeta("property", "og:description", project.impact);
+    setMeta("property", "og:image", project.image.startsWith("http") ? project.image : `https://saadawy-portfolio.vercel.app${project.image}`);
+    setMeta("property", "og:url", pageUrl);
+    setMeta("name", "twitter:card", "summary_large_image");
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
+    }
+    canonical.href = pageUrl;
+    return () => { document.title = "Muhammad Saadawy | Data Engineering Portfolio"; };
+  }, [project]);
+
+  if (!project) {
+    return (
+      <>
+        <Navbar />
+        <main className="mx-auto flex min-h-[70vh] max-w-4xl flex-col items-start justify-center px-5 pt-24">
+          <p className="text-sm font-semibold text-amber-300">404 · PROJECT NOT FOUND</p>
+          <h1 className="mt-3 text-3xl font-bold text-white">This case study is unavailable.</h1>
+          <a href="/" className="mt-6 inline-flex items-center gap-2 rounded-lg bg-amber-300 px-4 py-3 text-sm font-semibold text-[#0E1420]"><FiArrowLeft /> Back to portfolio</a>
+        </main>
+        <Footer />
+      </>
+    );
+  }
+
+  const index = projects.indexOf(project);
+  const previous = projects[(index - 1 + projects.length) % projects.length];
+  const next = projects[(index + 1) % projects.length];
+
+  return (
+    <>
+      <CustomCursor />
+      <Navbar />
+      <main className="min-w-0 px-4 pb-16 pt-28 sm:px-6">
+        <article className="mx-auto max-w-5xl">
+          <a href="/#projects" className="inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-amber-300"><FiArrowLeft /> All projects</a>
+          <header className="mt-8 max-w-4xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-300">{project.category}</p>
+            <h1 className="mt-3 break-words text-3xl font-bold leading-tight tracking-tight text-[#E8ECF4] sm:text-4xl lg:text-5xl">{project.title}</h1>
+            {project.result && <p className="mt-4 inline-flex rounded-lg border border-amber-300/25 bg-amber-300/[0.08] px-3 py-2 text-sm font-semibold text-amber-100">{project.result}</p>}
+            <p className="mt-5 max-w-3xl text-base leading-8 text-slate-300">{project.impact}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-amber-300 px-4 py-3 text-sm font-semibold text-[#0E1420] transition hover:bg-amber-200"><FiGithub /> Source code</a>
+              {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-4 py-3 text-sm font-semibold text-white transition hover:border-amber-300/40 hover:text-amber-200"><FiExternalLink /> {project.demoLabel || "Live demo"}</a>}
+            </div>
+          </header>
+
+          <figure className="glass-surface mt-10 overflow-hidden rounded-2xl p-2 sm:p-3">
+            <img src={project.image} alt={`${project.title} project visual`} width="1200" height="700" loading="eager" decoding="async" className="max-h-[560px] w-full rounded-xl bg-[#0E1420] object-contain" />
+            <figcaption className="px-2 pb-1 pt-3 text-xs text-slate-500">Project implementation visual</figcaption>
+          </figure>
+
+          <section className="mt-10 grid gap-4 md:grid-cols-3">
+            {[
+              ["Problem", project.problem],
+              ["Solution", project.solution],
+              ["Impact", project.impact],
+            ].map(([title, value]) => (
+              <div key={title} className="glass-surface min-w-0 rounded-2xl p-5">
+                <h2 className="text-sm font-semibold text-amber-300">{title}</h2>
+                <p className="mt-3 break-words text-sm leading-7 text-slate-300">{value}</p>
+              </div>
+            ))}
+          </section>
+
+          {project.flow?.length > 0 && (
+            <section className="glass-surface mt-5 rounded-2xl p-5 sm:p-6">
+              <h2 className="text-lg font-semibold text-[#E8ECF4]">Architecture flow</h2>
+              <ol className="mt-4 flex flex-wrap items-center gap-2">
+                {project.flow.map((step, stepIndex) => (
+                  <li key={step} className="inline-flex max-w-full items-center gap-2 rounded-lg border border-white/10 bg-black/10 px-3 py-2 text-xs text-slate-300">
+                    {stepIndex > 0 && <FiArrowRight className="shrink-0 text-amber-300" />}
+                    <span className="break-words">{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
+
+          <section className="mt-5 grid gap-5 lg:grid-cols-2">
+            <div className="glass-surface min-w-0 rounded-2xl p-5 sm:p-6">
+              <h2 className="text-lg font-semibold text-[#E8ECF4]">Engineering challenges</h2>
+              <ul className="mt-4 space-y-3">
+                {(project.challenges || []).map((item) => <li key={item} className="flex gap-3 text-sm leading-7 text-slate-300"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-300" /><span>{item}</span></li>)}
+              </ul>
+            </div>
+            <div className="glass-surface min-w-0 rounded-2xl p-5 sm:p-6">
+              <h2 className="text-lg font-semibold text-[#E8ECF4]">Key implementation details</h2>
+              <p className="mt-4 text-sm leading-7 text-slate-300">{project.architecture}</p>
+              <p className="mt-3 text-sm leading-7 text-slate-400">{project.dataset}</p>
+              {project.operationalNote && <p className="mt-3 rounded-lg border border-amber-300/20 bg-amber-300/[0.06] p-3 text-xs leading-6 text-slate-300">{project.operationalNote}</p>}
+            </div>
+          </section>
+
+          <section className="glass-surface mt-5 rounded-2xl p-5 sm:p-6">
+            <h2 className="text-lg font-semibold text-[#E8ECF4]">Highlights and technology stack</h2>
+            <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+              {(project.highlights || []).map((item) => <li key={item} className="flex gap-2 text-sm leading-6 text-slate-300"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-300" /><span>{item}</span></li>)}
+            </ul>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {project.stack.map((item) => <span key={item} className="rounded-lg border border-white/10 bg-black/10 px-3 py-2 font-mono text-xs text-slate-300">{item}</span>)}
+            </div>
+            {project.learned && <p className="mt-5 border-t border-white/10 pt-5 text-sm leading-7 text-slate-400"><strong className="text-amber-200">What I learned: </strong>{project.learned}</p>}
+          </section>
+
+          <nav aria-label="Other project case studies" className="mt-8 grid gap-3 sm:grid-cols-2">
+            <a href={`/projects/${previous.slug}/`} className="glass-surface rounded-xl p-4 transition hover:border-amber-300/40">
+              <span className="text-xs text-slate-500">Previous case study</span>
+              <span className="mt-1 block text-sm font-semibold text-[#E8ECF4]">{previous.title}</span>
+            </a>
+            <a href={`/projects/${next.slug}/`} className="glass-surface rounded-xl p-4 text-right transition hover:border-amber-300/40">
+              <span className="text-xs text-slate-500">Next case study</span>
+              <span className="mt-1 block text-sm font-semibold text-[#E8ECF4]">{next.title}</span>
+            </a>
+          </nav>
+        </article>
+      </main>
+      <Footer />
+    </>
+  );
+}
