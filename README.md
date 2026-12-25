@@ -77,7 +77,7 @@ The contact form sends messages through the Vercel serverless endpoint at `/api/
 - `RESEND_API_KEY`: Resend API key (keep it server-side; never expose it as a `VITE_*` variable).
 - `CONTACT_TO_EMAIL`: inbox that should receive enquiries.
 - `CONTACT_FROM_EMAIL`: sender address permitted by your Resend account. For production delivery to arbitrary recipients, verify a domain in Resend and use an address on that domain.
-- `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` (optional but strongly recommended): Upstash Redis REST credentials for shared IP-based rate limiting. When configured, the endpoint allows up to five accepted contact submissions per IP per 10-minute window. If the configured rate-limit service is unavailable, the endpoint fails closed; without these two variables, rate limiting is not active.
+- `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` (optional but strongly recommended): Upstash Redis REST credentials for shared IP-based rate limiting. When configured, the endpoint allows up to five valid contact-form requests per IP per 10-minute window. If the configured rate-limit service is unavailable, the endpoint fails closed; without these two variables, rate limiting is not active.
 
 Copy `.env.example` for local configuration. Keep all secrets server-side; never use a `VITE_*` prefix for them. The form reports an unconfigured email service clearly and keeps direct email as a fallback.
 
