@@ -39,7 +39,7 @@ It brings together selected projects, technical skills, training, certifications
 
 | Project | Main focus | Technologies |
 |---|---|---|
-| [Egypt Air Quality Intelligence Platform](https://github.com/Saadawy-AI/Egypt-Air-Quality-Intelligence-Platform) | Air-quality platform designed for all 27 governorates (feed coverage varies by provider), with a documented Azure lakehouse target and a separately validated local PostgreSQL OLTP / Operations layer | Python, Kafka, Airflow, Databricks, PySpark, ADLS Gen2, Delta Lake, PostgreSQL 16 |
+| [Egypt Air Quality Intelligence Platform](https://github.com/Saadawy-AI/Egypt-Air-Quality-Intelligence-Platform) · [Live Streamlit App](https://egypt-air-quality-intelligence-platform.streamlit.app/) | Air-quality platform designed for all 27 governorates (feed coverage varies by provider), with a documented Azure lakehouse target and a separately validated local PostgreSQL OLTP / Operations layer | Python, Kafka, Airflow, Databricks, PySpark, ADLS Gen2, Delta Lake, PostgreSQL 16 |
 | [FHVHV Distributed Kubernetes Cluster](https://github.com/Saadawy-AI/fhvhv-distributed-data-cluster) | Four-device distributed data platform for NYC trip-duration prediction | K3s, Spark, MinIO, Airflow, Kafka pipeline events, PostgreSQL |
 | [IKEA Shopping Analytics Platform](https://github.com/Saadawy-AI/Ikea-Shopping-Data-ML-Platform) | OLTP-to-warehouse analytics and sales forecasting | SQL Server, Python, Star Schema, XGBoost, Streamlit |
 | [Smart City Real-Time Pipeline](https://github.com/Saadawy-AI/SmartCity) | Real-time multi-topic streaming and distributed processing | Kafka, Spark Structured Streaming, Docker, Parquet |
