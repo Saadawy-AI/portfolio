@@ -3,20 +3,20 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Download } from "lucide-react";
 import { trackEvent } from "../../utils/analytics";
 
+const links = [
+  { name: "Projects", id: "projects" },
+  { name: "Experience", id: "experience" },
+  { name: "Skills", id: "skills" },
+  { name: "About", id: "about" },
+  { name: "Certifications", id: "certifications" },
+  { name: "Contact", id: "contact" },
+];
+
 export default function Navbar() {
   const resumeUrl = `${import.meta.env.BASE_URL}cv.pdf`;
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("top");
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  const links = [
-    { name: "Projects", id: "projects" },
-    { name: "Experience", id: "experience" },
-    { name: "Skills", id: "skills" },
-    { name: "About", id: "about" },
-    { name: "Certifications", id: "certifications" },
-    { name: "Contact", id: "contact" },
-  ];
 
   useEffect(() => {
     const sections = ["top", ...links.map((link) => link.id)];
