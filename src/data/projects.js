@@ -10,11 +10,11 @@ const projects = [
       problem:
         "Air-quality and weather data for Egypt comes from independent providers with different schemas, timestamps, geographic coverage, and measurement semantics. The platform needs a traceable pipeline that can publish reliable products without confusing station observations, provider AQI, and research model outputs.",
       solution:
-        "Implemented a source-to-consumption platform with Python ingestion and validation, Kafka-compatible transport, dimensional processing, Airflow orchestration, and Streamlit products. Its cloud target path is organized around Azure Event Hubs, ADLS Gen2, Azure Databricks, PySpark, and Delta Lake; local Kafka and Spark support development and diagnostics. Operational telemetry, notifications, and audit records remain isolated in a separate PostgreSQL OLTP boundary.",
+        "Implemented a source-to-consumption platform with Python ingestion and validation, Kafka-compatible transport, dimensional processing, Airflow orchestration, and Streamlit products. Its cloud target path is organized around Azure Event Hubs, ADLS Gen2, Azure Databricks, PySpark, and Delta Lake; local Kafka and Spark support development and diagnostics. Operational telemetry, notifications, and audit records remain isolated in a separate PostgreSQL OLTP boundary. The canonical PostgreSQL 16 egypt_air_operations schema defines 10 public tables and 6 foreign-key relationships for service telemetry, control-action audit, stored anomaly-alert history, and notification lifecycle. Airflow metadata is kept in a separate PostgreSQL service.",
       impact:
-        "Established a governed data platform designed for all 27 Egyptian governorates; actual feed availability and observation coverage vary by provider and are not claimed as complete. The platform includes source lineage, publication gates, dimensional analytics, and clear separation between operational monitoring and research ML.",
+        "Established a governed data platform designed for all 27 Egyptian governorates; actual feed availability and observation coverage vary by provider and are not claimed as complete. The platform includes source lineage, publication gates, dimensional analytics, and clear separation between operational monitoring and research ML. The 11 December 2026 local implementation closeout verified 10 public PostgreSQL OLTP tables, 6 foreign-key relationships, and a six-tab Operations dashboard; its Streamlit AppTest completed with zero exceptions.",
       architecture:
-        "Cloud target path: OpenAQ + Open-Meteo Air Quality / Weather -> Python ingestion, normalization & validation -> Azure Event Hubs (Kafka protocol) -> ADLS Gen2 Bronze -> Azure Databricks / PySpark + Delta Lake -> Silver dimensional warehouse -> Gold Analytics and gated ML outputs -> Streamlit. Airflow orchestrates workflows. Local Kafka / Spark are for development and diagnostics; PostgreSQL stores operational OLTP separately.",
+        "Cloud target path: OpenAQ + Open-Meteo Air Quality / Weather -> Python ingestion, normalization & validation -> Azure Event Hubs (Kafka protocol) -> ADLS Gen2 Bronze -> Azure Databricks / PySpark + Delta Lake -> Silver dimensional warehouse -> Gold Analytics and gated ML outputs -> Streamlit. Airflow orchestrates workflows. Local Kafka / Spark are for development and diagnostics; PostgreSQL stores operational OLTP separately. egypt_air_operations has 10 operational tables and 6 FKs; Airflow metadata PostgreSQL is a different service, while analytical dimensions/facts live in Databricks Delta Lake on ADLS Gen2.",
       flow: [
         "OpenAQ + Open-Meteo",
         "Python Ingestion",
@@ -41,6 +41,8 @@ const projects = [
         "Dimensional Silver warehouse with source and sensor lineage.",
         "Separate PostgreSQL OLTP boundary for operational telemetry and audit data.",
         "Automated orchestration, quality gates, and consumer snapshot validation.",
+        "PostgreSQL 16 OLTP schema: 10 operational tables and 6 foreign-key relationships, separate from Airflow metadata and the analytical lakehouse.",
+        "Locally verified six-tab Platform Operations Center for telemetry, historical alert records, notifications, database diagnostics, and audit.",
       ],
       stack: [
         "Python",
@@ -58,9 +60,11 @@ const projects = [
         "Pytest",
       ],
       github: "https://github.com/Saadawy-AI/Egypt-Air-Quality-Intelligence-Platform",
+      erdImage: "https://github.com/Saadawy-AI/Egypt-Air-Quality-Intelligence-Platform/blob/main/docs/architecture/erd/OLTP_OPERATIONS_ERD.png",
+      erdSource: "https://github.com/Saadawy-AI/Egypt-Air-Quality-Intelligence-Platform/blob/main/docs/architecture/erd/OLTP_OPERATIONS_ERD.drawio",
       demo: "https://egypt-air-quality-intelligence-platform-kzg4nyxhvzpkcgmgjqpzvg.streamlit.app/",
       demoLabel: "Open Dashboard",
-      operationalNote: "The hosted dashboard is a consumer-facing view of versioned snapshots; it does not by itself mean the Azure ingestion pipeline is currently running. Cloud execution is guarded by Event Hubs connectivity preflight. The five-day PM2.5 / PM10 model is research-only, not an approved operational forecast.",
+      operationalNote: "The hosted analytics dashboard is a consumer-facing view of versioned snapshots; it does not by itself prove that the Azure ingestion pipeline is currently running. Cloud execution is guarded by Event Hubs connectivity preflight. The separate Platform Operations Center is a local Docker Compose application (port 18502); the 11 December 2026 closeout recorded HTTP 200 and a six-tab AppTest with zero exceptions. The hourly pollutant anomaly detector is parked, so stored anomaly records are historical. The five-day PM2.5 / PM10 model is research-only, not an approved operational forecast.",
     },
   {
       slug: "distributed-kubernetes-cluster-for-nyc-fhvhv-trip-duration-prediction",

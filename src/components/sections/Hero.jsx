@@ -11,7 +11,7 @@ const pipeline = [
   { name: "Kafka", detail: "A message-broker boundary for local development and cloud-compatible ingestion. The production target uses Azure Event Hubs with the Kafka protocol." },
   { name: "Spark", detail: "PySpark transformations validate, standardize, and shape observations before publishing governed dimensional data." },
   { name: "Delta", detail: "Bronze, Silver, and Gold layers separate raw history, the dimensional warehouse, and consumer-ready outputs." },
-  { name: "Dashboard", detail: "Streamlit presents versioned analytics snapshots. Research forecasts are kept separate from approved operational data products." },
+  { name: "Dashboard", detail: "Streamlit presents versioned analytics snapshots. A separate local six-tab Operations Center reads PostgreSQL OLTP for service telemetry, historical alert records, notifications, and audit. Research forecasts remain separate from approved operational products." },
 ];
 
 export default function Hero() {

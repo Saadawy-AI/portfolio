@@ -43,6 +43,8 @@ function projectAnswer(project) {
     "",
     "GitHub: " + project.github,
     project.operationalNote ? "Implementation note: " + project.operationalNote : "",
+    project.erdImage ? "Operational OLTP ERD (PNG): " + project.erdImage : "",
+    project.erdSource ? "Editable OLTP ERD source: " + project.erdSource : "",
     project.demo ? (project.demoLabel || "Live demo") + ": " + project.demo : "",
   ].filter(Boolean).join("\n");
 }

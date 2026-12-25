@@ -69,6 +69,8 @@ function projectFallback(project) {
     "<h2>Key highlights</h2><ul>" + highlights + "</ul>" +
     "<h2>Dataset and implementation</h2><p>" + escapeHtml(project.dataset) + "</p>" +
     '<p><a href="' + escapeHtml(project.github) + '">View source code on GitHub</a></p>' +
+    (project.erdImage ? '<p><a href="' + escapeHtml(project.erdImage) + '">Open Operational OLTP ERD (PNG)</a></p>' : "") +
+    (project.erdSource ? '<p><a href="' + escapeHtml(project.erdSource) + '">Open editable OLTP ERD source</a></p>' : "") +
     (project.demo ? '<p><a href="' + escapeHtml(project.demo) + '">' + escapeHtml(project.demoLabel || "Open demo") + "</a></p>" : "") +
     "</article></main></div>";
 }

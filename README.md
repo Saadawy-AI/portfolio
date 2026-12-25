@@ -39,7 +39,7 @@ It brings together selected projects, technical skills, training, certifications
 
 | Project | Main focus | Technologies |
 |---|---|---|
-| [Egypt Air Quality Intelligence Platform](https://github.com/Saadawy-AI/Egypt-Air-Quality-Intelligence-Platform) | Air-quality data platform designed for 27 Egyptian governorates; feed coverage varies by provider, with a documented Azure lakehouse target path | Python, Kafka, Airflow, Databricks, PySpark, ADLS Gen2, Delta Lake, PostgreSQL |
+| [Egypt Air Quality Intelligence Platform](https://github.com/Saadawy-AI/Egypt-Air-Quality-Intelligence-Platform) | Air-quality platform designed for all 27 governorates (feed coverage varies by provider), with a documented Azure lakehouse target and a separately validated local PostgreSQL OLTP / Operations layer | Python, Kafka, Airflow, Databricks, PySpark, ADLS Gen2, Delta Lake, PostgreSQL 16 |
 | [FHVHV Distributed Kubernetes Cluster](https://github.com/Saadawy-AI/fhvhv-distributed-data-cluster) | Four-device distributed data platform for NYC trip-duration prediction | K3s, Spark, MinIO, Airflow, Kafka pipeline events, PostgreSQL |
 | [IKEA Shopping Analytics Platform](https://github.com/Saadawy-AI/Ikea-Shopping-Data-ML-Platform) | OLTP-to-warehouse analytics and sales forecasting | SQL Server, Python, Star Schema, XGBoost, Streamlit |
 | [Smart City Real-Time Pipeline](https://github.com/Saadawy-AI/SmartCity) | Real-time multi-topic streaming and distributed processing | Kafka, Spark Structured Streaming, Docker, Parquet |
@@ -71,6 +71,12 @@ flowchart TD
     C --> G[Project repositories]
     C --> H[Live demonstrations]
 ```
+
+### EAQI: verified local OLTP implementation
+
+The EAQI case study documents a distinct **PostgreSQL 16** operations database, egypt_air_operations, not a PostgreSQL analytics warehouse. Its canonical schema contains 10 public tables and six FK relationships across service registry/telemetry, control-action audit, stored anomaly-alert history, and notification recipients/preferences/events/deliveries/attempts. Airflow metadata uses a separate PostgreSQL service; the analytical dimensional warehouse belongs to Databricks / Delta Lake on ADLS Gen2.
+
+The 11 December 2026 local implementation closeout recorded a six-tab Platform Operations Center, HTTP 200 health endpoint, and a Streamlit AppTest with zero exceptions. The hourly pollutant anomaly detector is parked; the record store is for historical alerts, not proof of live scoring. See the [EAQI OLTP ERD (PNG)](https://github.com/Saadawy-AI/Egypt-Air-Quality-Intelligence-Platform/blob/main/docs/architecture/erd/OLTP_OPERATIONS_ERD.png) and its [editable draw.io source](https://github.com/Saadawy-AI/Egypt-Air-Quality-Intelligence-Platform/blob/main/docs/architecture/erd/OLTP_OPERATIONS_ERD.drawio).
 
 ## Contact form and analytics
 

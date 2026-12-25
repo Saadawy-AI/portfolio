@@ -150,6 +150,7 @@ export default function ProjectDetails({ slug }) {
               <h2 className="text-lg font-semibold text-[#E8ECF4]">Key implementation details</h2>
               <p className="mt-4 text-sm leading-7 text-slate-300">{project.architecture}</p>
               <p className="mt-3 text-sm leading-7 text-slate-400">{project.dataset}</p>
+              {(project.erdImage || project.erdSource) && <div className="mt-4 flex flex-wrap gap-3 text-xs font-semibold">{project.erdImage && <a href={project.erdImage} target="_blank" rel="noopener noreferrer" className="text-amber-300 hover:text-amber-200">Operational OLTP ERD (PNG)</a>}{project.erdSource && <a href={project.erdSource} target="_blank" rel="noopener noreferrer" className="text-amber-300 hover:text-amber-200">Editable draw.io source</a>}</div>}
               {project.operationalNote && <p className="mt-3 rounded-lg border border-amber-300/20 bg-amber-300/[0.06] p-3 text-xs leading-6 text-slate-300">{project.operationalNote}</p>}
             </div>
           </section>

@@ -46,6 +46,9 @@ assert.ok(!projectData.includes("92.6%"), "The invalid pre-leakage accuracy must
 assert.ok(!projectData.includes("road-collision-severity-app.streamlit.app"), "The unverified old Road demo must not be linked.");
 assert.ok(projectData.includes("Kafka for pipeline events"), "FHVHV must not be described as trip-data Kafka streaming.");
 assert.ok(projectData.includes("coverage vary by provider"), "Governorate platform scope must not be stated as full data coverage.");
+assert.ok(projectData.includes("10 public tables") && projectData.includes("6 foreign-key relationships"), "EAQI OLTP must retain verified table and FK counts.");
+assert.ok(projectData.includes("six-tab Operations dashboard"), "EAQI Operations scope must remain explicit.");
+assert.ok(projectData.includes("OLTP_OPERATIONS_ERD.png") && projectData.includes("OLTP_OPERATIONS_ERD.drawio"), "EAQI case study must link the ERD image and editable source.");
 
 assert.ok(projectUi.includes('import projects from "../../data/projects"'), "Project cards must use canonical project data.");
 assert.ok(!projectUi.includes("const projects = ["), "Project descriptions must not be duplicated in the UI component.");
@@ -115,6 +118,8 @@ assert.ok(!read("vercel.json").includes("\"rewrites\""), "Static project HTML mu
 const projectDetails = read("src/pages/ProjectDetails.jsx");
 assert.ok(projectDetails.includes("twitter:description") && projectDetails.includes("project-structured-data"), "Project details must keep social metadata and structured data in sync.");
 assert.ok(projectDetails.includes("Skip to project details"), "Project details need a keyboard skip link.");
+assert.ok(projectDetails.includes("project.erdImage") && projectDetails.includes("project.erdSource"), "Case studies must render optional ERD links.");
+assert.ok(read("scripts/prerender-project-pages.mjs").includes("editable OLTP ERD source"), "Static project HTML must expose ERD links to crawlers.");
 assert.ok(read("public/sitemap.xml").includes("/projects/egypt-air-quality-intelligence-platform/"), "Project page URLs must be in sitemap.");
 for (const name of ["egypt-air-quality","fhvhv-distributed-cluster","ikea-analytics","smart-city-streaming","road-collisions"]) {
   assert.ok(exists("public/images/projects/"+name+".webp"), "Missing optimized project asset "+name);
