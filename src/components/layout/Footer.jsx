@@ -23,7 +23,7 @@ export default function Footer() {
         </nav>
         <div className="flex items-center gap-2.5">
           <a href="https://github.com/Saadawy-AI" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="rounded-lg border border-white/10 p-2.5 text-slate-400 hover:border-amber-300/40 hover:text-amber-300"><FaGithub /></a>
-          <a href="https://www.linkedin.com/in/muhammad-saadawy/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className="rounded-lg border border-white/10 p-2.5 text-slate-400 hover:border-amber-300/40 hover:text-amber-300"><FaLinkedin /></a>
+          <a href="https://www.linkedin.com/in/muhammad-saadawy" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className="rounded-lg border border-white/10 p-2.5 text-slate-400 hover:border-amber-300/40 hover:text-amber-300"><FaLinkedin /></a>
           <a href="mailto:elsameenm@gmail.com" aria-label="Send email" className="rounded-lg border border-white/10 p-2.5 text-slate-400 hover:border-amber-300/40 hover:text-amber-300"><MdEmail /></a>
         </div>
       </div>
