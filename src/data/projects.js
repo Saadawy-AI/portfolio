@@ -1,6 +1,3 @@
-import ikea from "../assets/ikea.webp";
-import smartcity from "../assets/smartcity.webp";
-import road from "../assets/road.webp";
 
 const projects = [
   {
