@@ -3,36 +3,35 @@ import { motion } from "framer-motion";
 import { FiGithub, FiLinkedin, FiMail, FiSend } from "react-icons/fi";
 import { trackEvent } from "../../utils/analytics";
 
-const FORMSPREE_ENDPOINT = import.meta.env.VITE_FORMSPREE_ENDPOINT;
-
 export default function Contact() {
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState("");
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    if (!FORMSPREE_ENDPOINT) {
-      setStatus("The contact form is not connected yet. Please email me directly using the email link below.");
-      return;
-    }
-
     setSending(true);
     setStatus("");
     const form = event.currentTarget;
+    const data = new FormData(form);
+    const payload = Object.fromEntries(data.entries());
 
     try {
-      const response = await fetch(FORMSPREE_ENDPOINT, {
+      const response = await fetch("/api/contact", {
         method: "POST",
-        body: new FormData(form),
-        headers: { Accept: "application/json" },
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
       });
+      const result = await response.json().catch(() => ({}));
 
-      if (!response.ok) throw new Error("Form submission failed");
+      if (!response.ok) {
+        throw new Error(result.error || "The message could not be sent. Please try again.");
+      }
+
       form.reset();
       setStatus("Thanks — your message has been sent.");
-      trackEvent("contact_form_submit", { provider: "formspree" });
-    } catch {
-      setStatus("The message could not be sent. Please use the email link below.");
+      trackEvent("contact_form_submit", { provider: "resend" });
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : "The message could not be sent. Please email me directly.");
     } finally {
       setSending(false);
     }
@@ -54,9 +53,13 @@ export default function Contact() {
           onSubmit={handleSubmit}
           className="grid gap-4 rounded-2xl border border-white/10 bg-[#172033] p-5 sm:p-7"
         >
+          <div className="absolute -left-[10000px] h-px w-px overflow-hidden" aria-hidden="true">
+            <label htmlFor="contact-company">Leave this field empty</label>
+            <input id="contact-company" name="company" type="text" tabIndex={-1} autoComplete="off" />
+          </div>
           <label className="grid gap-2 text-xs font-medium text-gray-300">
             Your name
-            <input name="name" autoComplete="name" required maxLength={120}
+            <input name="name" autoComplete="name" required maxLength={100}
               className="rounded-lg border border-white/10 bg-[#0E1420] px-3 py-3 text-sm text-gray-100 outline-none transition focus:border-cyan-300/60"
               placeholder="Name" />
           </label>
@@ -74,9 +77,9 @@ export default function Contact() {
           </label>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p role="status" aria-live="polite" className="max-w-xl text-xs leading-5 text-gray-400">
-              {status || (FORMSPREE_ENDPOINT ? "Your message will be sent securely through Formspree." : "Contact form setup is pending its Formspree endpoint.")}
+              {status || "Messages are sent through a secure server-side email service. Please do not include sensitive information."}
             </p>
-            <button type="submit" disabled={sending || !FORMSPREE_ENDPOINT}
+            <button type="submit" disabled={sending}
               className="inline-flex items-center gap-2 rounded-lg bg-cyan-400 px-5 py-3 text-sm font-semibold text-[#101827] transition hover:bg-cyan-300 disabled:cursor-not-allowed disabled:opacity-50">
               <FiSend aria-hidden="true" /> {sending ? "Sending..." : "Send message"}
             </button>
@@ -85,7 +88,7 @@ export default function Contact() {
 
         <div className="mt-7 flex items-center gap-4 text-gray-400" aria-label="Contact links">
           <a href="https://github.com/Saadawy-AI" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="transition hover:text-cyan-200"><FiGithub size={20} /></a>
-          <a href="https://www.linkedin.com/in/muhammad-saadawy/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="transition hover:text-cyan-200"><FiLinkedin size={20} /></a>
+          <a href="https://www.linkedin.com/in/muhammad-saadawy" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="transition hover:text-cyan-200"><FiLinkedin size={20} /></a>
           <a href="mailto:elsameenm@gmail.com" aria-label="Email" className="transition hover:text-cyan-200"><FiMail size={20} /></a>
         </div>
       </div>
