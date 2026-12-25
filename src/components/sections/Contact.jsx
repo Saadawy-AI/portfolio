@@ -1,206 +1,97 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
-import { MdEmail } from "react-icons/md";
-import { FiDownload, FiSend } from "react-icons/fi";
+import { FiGithub, FiLinkedin, FiMail, FiSend } from "react-icons/fi";
 import { trackEvent } from "../../utils/analytics";
-const contacts = [
-  {
-    title: "Email",
- 
-    value: "elsameenm@gmail.com",
-    link: "mailto:elsameenm@gmail.com",
-    icon: <MdEmail />,
-  },
-  {
-    title: "LinkedIn",
- 
-    value: "linkedin.com/in/muhammad-saadawy-b52b01226",
-    link: "https://www.linkedin.com/in/muhammad-saadawy-b52b01226/",
-    icon: <FaLinkedin />,
-  },
-  {
-    title: "GitHub",
- 
-    value: "github.com/Saadawy-AI",
-    link: "https://github.com/Saadawy-AI",
-    icon: <FaGithub />,
-  },
-  {
-    title: "WhatsApp",
- 
-    value: "+20 122 686 7568",
-    link: "https://wa.me/201226867568",
-    icon: <FaWhatsapp />,
-  },
-];
 
- 
 export default function Contact() {
-  const resumeUrl = `${import.meta.env.BASE_URL}cv.pdf`;
+  const [sending, setSending] = useState(false);
+  const [status, setStatus] = useState("");
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    setSending(true);
+    setStatus("");
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const payload = Object.fromEntries(data.entries());
 
-    const form = new FormData(event.currentTarget);
-    const name = form.get("name");
-    const email = form.get("email");
-    const message = form.get("message");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const result = await response.json().catch(() => ({}));
 
-    const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
-    const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\n\n${message}`
-    );
+      if (!response.ok) {
+        throw new Error(result.error || "The message could not be sent. Please try again.");
+      }
 
-    trackEvent("contact_form_submit", { source: "contact_section" });
-    window.location.href = `mailto:elsameenm@gmail.com?subject=${subject}&body=${body}`;
+      form.reset();
+      setStatus("Thanks — your message has been sent.");
+      trackEvent("contact_form_submit", { provider: "resend" });
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : "The message could not be sent. Please email me directly.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
-    <section
-      id="contact"
-      className="relative overflow-hidden px-5 py-24 sm:px-6 sm:py-28"
-    >
-      <div className="pointer-events-none absolute left-0 bottom-0 h-[450px] w-[450px] rounded-full bg-cyan-500/10 blur-[150px]" />
-
-      <div className="mx-auto max-w-6xl">
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mb-12 text-center"
-        >
-          <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.28em] text-cyan-400">
-            Contact
-          </p>
-
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Open To Data Roles
-          </h2>
-
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-gray-400">
-            I'm actively seeking Data Engineering internships and junior roles,
-            especially opportunities involving ETL pipelines, data warehousing,
-            orchestration, and analytics platforms. Big Data is a secondary
-            focus, with Machine Learning as a complementary skill set.
-          </p>
-        </motion.div>
-
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {contacts.map((item, index) => (
-            <motion.a
-              key={index}
- 
-              href={item.link}
-              target={item.title === "Email" ? undefined : "_blank"}
-              rel={item.title === "Email" ? undefined : "noopener noreferrer"}
-              onClick={() =>
-                trackEvent("contact_card_click", { method: item.title })
-              }
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                delay: index * 0.15,
-              }}
-              whileHover={{
-                y: -8,
-                scale: 1.03,
-              }}
- 
-              className="rounded-xl border border-cyan-400/10 bg-[#08111f] p-5 text-center transition hover:border-cyan-400/30"
-            >
-              <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-lg bg-cyan-400/10 text-xl text-cyan-300">
-                {item.icon}
-              </div>
-              <h3 className="mt-3 text-lg font-bold">
-                {item.title}
-              </h3>
-
-              <p className="mt-2 break-all text-xs text-gray-400">
-                {item.value}
-              </p>
-            </motion.a>
-          ))}
- 
+    <section id="contact" className="px-5 py-20 sm:px-6 sm:py-24">
+      <div className="mx-auto max-w-3xl">
+        <div className="mb-8">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-cyan-300">Get in touch</p>
+          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">Hiring for a data role?</h2>
+          <p className="mt-3 text-sm leading-6 text-gray-400">Send me a message. I’m open to Data Engineering internships and junior opportunities.</p>
         </div>
 
         <motion.form
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
           viewport={{ once: true }}
           onSubmit={handleSubmit}
-          className="mx-auto mt-10 grid max-w-3xl gap-3 rounded-2xl border border-cyan-400/10 bg-[#08111f] p-4 sm:p-6"
+          className="grid gap-4 rounded-2xl border border-white/10 bg-[#172033] p-5 sm:p-7"
         >
-          <div className="grid gap-4 sm:grid-cols-2">
-            <input
-              name="name"
-              autoComplete="name"
-              aria-label="Your name"
-              required
-              placeholder="Your name"
-              className="rounded-xl border border-white/10 bg-black/20 px-4 py-3 outline-none transition focus:border-cyan-400"
-            />
-
-            <input
-              name="email"
-              type="email"
-              autoComplete="email"
-              aria-label="Your email address"
-              required
-              placeholder="Your email"
-              className="rounded-xl border border-white/10 bg-black/20 px-4 py-3 outline-none transition focus:border-cyan-400"
-            />
+          <div className="absolute -left-[10000px] h-px w-px overflow-hidden" aria-hidden="true">
+            <label htmlFor="contact-company">Leave this field empty</label>
+            <input id="contact-company" name="company" type="text" tabIndex={-1} autoComplete="off" />
           </div>
-
-          <textarea
-            name="message"
-            aria-label="Your message"
-            required
-            rows="4"
-            placeholder="Tell me about the role, project, or opportunity..."
-            className="resize-none rounded-xl border border-white/10 bg-black/20 px-4 py-3 outline-none transition focus:border-cyan-400"
-          />
-
-          <p className="text-[11px] leading-5 text-gray-500">Submitting this form opens your default email app with the message pre-filled; the website does not store your message.</p>
-
-          <button
-            type="submit"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-500 px-6 py-4 font-semibold text-black transition hover:bg-cyan-300 sm:w-fit"
-          >
-            <FiSend />
-            Send Message
-          </button>
+          <label className="grid gap-2 text-xs font-medium text-gray-300">
+            Your name
+            <input name="name" autoComplete="name" required maxLength={100}
+              className="rounded-lg border border-white/10 bg-[#0E1420] px-3 py-3 text-sm text-gray-100 outline-none transition focus:border-cyan-300/60"
+              placeholder="Name" />
+          </label>
+          <label className="grid gap-2 text-xs font-medium text-gray-300">
+            Email address
+            <input name="email" type="email" autoComplete="email" required maxLength={254}
+              className="rounded-lg border border-white/10 bg-[#0E1420] px-3 py-3 text-sm text-gray-100 outline-none transition focus:border-cyan-300/60"
+              placeholder="you@example.com" />
+          </label>
+          <label className="grid gap-2 text-xs font-medium text-gray-300">
+            Message
+            <textarea name="message" required rows={5} maxLength={5000}
+              className="resize-y rounded-lg border border-white/10 bg-[#0E1420] px-3 py-3 text-sm text-gray-100 outline-none transition focus:border-cyan-300/60"
+              placeholder="Tell me about the role or opportunity." />
+          </label>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p role="status" aria-live="polite" className="max-w-xl text-xs leading-5 text-gray-400">
+              {status || "Messages are sent through a secure server-side email service. Please do not include sensitive information."}
+            </p>
+            <button type="submit" disabled={sending}
+              className="inline-flex items-center gap-2 rounded-lg bg-cyan-400 px-5 py-3 text-sm font-semibold text-[#101827] transition hover:bg-cyan-300 disabled:cursor-not-allowed disabled:opacity-50">
+              <FiSend aria-hidden="true" /> {sending ? "Sending..." : "Send message"}
+            </button>
+          </div>
         </motion.form>
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.8 }}
-          className="mt-10 flex flex-wrap justify-center gap-3"
-        >
- 
-          <a
-            href={resumeUrl}
-            download
-            onClick={() => trackEvent("resume_download", { source: "contact" })}
-            className="inline-flex items-center gap-2 rounded-xl bg-cyan-500 px-5 py-3 text-sm font-semibold text-black transition hover:bg-cyan-300"
-          >
-            <FiDownload />
-            Download Resume
-          </a>
 
-          <a
-            href="mailto:elsameenm@gmail.com"
-            onClick={() => trackEvent("contact_click", { source: "contact_cta" })}
-            className="inline-flex items-center gap-2 rounded-xl border border-cyan-400 px-5 py-3 text-sm font-semibold text-cyan-300 transition hover:bg-cyan-400 hover:text-black"
-          >
-            <FiSend />
-            Send Email
-          </a>
-        </motion.div>
-
+        <div className="mt-7 flex items-center gap-4 text-gray-400" aria-label="Contact links">
+          <a href="https://github.com/Saadawy-AI" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="transition hover:text-cyan-200"><FiGithub size={20} /></a>
+          <a href="https://www.linkedin.com/in/muhammad-saadawy" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="transition hover:text-cyan-200"><FiLinkedin size={20} /></a>
+          <a href="mailto:elsameenm@gmail.com" aria-label="Email" className="transition hover:text-cyan-200"><FiMail size={20} /></a>
+        </div>
       </div>
     </section>
   );
- 
 }

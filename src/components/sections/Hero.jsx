@@ -1,384 +1,98 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { TypeAnimation } from "react-type-animation";
-
 import { FaGithub, FaLinkedin } from "react-icons/fa";
- 
 import { MdEmail } from "react-icons/md";
-import { HiArrowRight } from "react-icons/hi";
-import { FiDownload } from "react-icons/fi";
-import { BsChatDots } from "react-icons/bs";
+import { FiArrowRight, FiDownload } from "react-icons/fi";
 import profile from "../../assets/profile.webp";
-
-import Container from "../common/Container";
-import Button from "../common/Button";
 import { trackEvent } from "../../utils/analytics";
- 
+
+const pipeline = [
+  {
+    name: "Sources",
+    detail: "OpenAQ station observations and Open-Meteo air-quality and weather feeds, each normalized with source identity and event-time context.",
+  },
+  {
+    name: "Kafka",
+    detail: "A message-broker boundary for local development and cloud-compatible ingestion. The production target uses Azure Event Hubs with the Kafka protocol.",
+  },
+  {
+    name: "Spark",
+    detail: "PySpark transformations validate, standardize, and shape observations before publishing governed dimensional data.",
+  },
+  {
+    name: "Delta",
+    detail: "Bronze, Silver, and Gold layers separate raw history, the dimensional warehouse, and consumer-ready outputs.",
+  },
+  {
+    name: "Dashboard",
+    detail: "Streamlit presents versioned analytics snapshots. Research forecasts are kept separate from approved operational data products.",
+  },
+];
+
 export default function Hero() {
   const resumeUrl = `${import.meta.env.BASE_URL}cv.pdf`;
+  const [activeStage, setActiveStage] = useState(0);
 
   return (
-    <section id="top" aria-labelledby="hero-title" className="relative flex min-h-screen items-center overflow-hidden px-0 pb-16 pt-28 lg:pt-32">
-      {/* Background Glow */}
- 
-      <div className="pointer-events-none absolute -left-40 top-20 h-[450px] w-[450px] rounded-full bg-cyan-500/20 blur-[140px]" />
+    <section id="top" aria-labelledby="hero-title" className="relative overflow-hidden px-5 pb-14 pt-28 sm:px-6 lg:min-h-[88vh] lg:pt-32">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_18%,rgba(242,184,75,0.08),transparent_34rem)]" />
+      <div className="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>
+          <p className="mb-4 text-sm font-semibold text-cyan-300">Data Engineering · Big Data</p>
+          <h1 id="hero-title" className="max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            Muhammad Saadawy
+          </h1>
+          <h2 className="mt-5 max-w-2xl text-xl font-semibold leading-snug text-gray-200 sm:text-2xl">
+            Data engineer building batch and streaming pipelines.
+          </h2>
+          <p className="mt-5 max-w-2xl text-sm leading-7 text-gray-300 sm:text-base">
+            I turn raw data into reliable, analytics-ready tables with Python, SQL, Spark, Kafka and Airflow. B.Sc. student in Computers and Artificial Intelligence at Minia National University, Egypt.
+          </p>
+          <p className="mt-4 text-sm text-cyan-200">
+            Open to data engineering internships and junior roles · Cairo · Hybrid · Remote
+          </p>
 
-      <div className="pointer-events-none absolute right-0 bottom-0 h-[500px] w-[500px] rounded-full bg-blue-500/10 blur-[160px]" />
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a href="#projects" onClick={() => trackEvent("hero_view_projects")} className="inline-flex items-center gap-2 rounded-lg bg-cyan-400 px-5 py-3 text-sm font-semibold text-[#101827] transition hover:bg-cyan-300">
+              View projects <FiArrowRight aria-hidden="true" />
+            </a>
+            <a href={resumeUrl} download onClick={() => trackEvent("resume_download", { source: "hero" })} className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-5 py-3 text-sm font-semibold text-gray-100 transition hover:border-cyan-300/50 hover:text-cyan-200">
+              <FiDownload aria-hidden="true" /> Download CV
+            </a>
+          </div>
 
-      <div className="pointer-events-none absolute inset-0 
-      bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),
-      linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px)] 
-      bg-[size:50px_50px]" />
+          <div className="mt-7 flex items-center gap-4 text-gray-400">
+            <a href="https://github.com/Saadawy-AI" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="transition hover:text-cyan-200"><FaGithub size={19} /></a>
+            <a href="https://www.linkedin.com/in/muhammad-saadawy" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className="transition hover:text-cyan-200"><FaLinkedin size={19} /></a>
+            <a href="mailto:elsameenm@gmail.com" aria-label="Email Muhammad" className="transition hover:text-cyan-200"><MdEmail size={20} /></a>
+          </div>
+        </motion.div>
 
-      <Container className="relative z-10">
-        <div className="grid items-center gap-14 lg:grid-cols-2">
-
-          {/* LEFT SIDE */}
-
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: .8 }}
-          >
-
-            <div className="mb-7 flex items-center gap-3 lg:hidden">
-              <img src={profile} alt="Muhammad Mostafa Saadawy" className="h-16 w-16 rounded-2xl border border-cyan-400/25 object-cover" />
-              <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-cyan-300">Data Engineering</p>
-                <p className="mt-1 text-[11px] text-gray-400">Data Insights · Analytics</p>
-              </div>
+        <motion.div initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, delay: 0.08 }} className="grid gap-5">
+          <div className="mx-auto w-full max-w-[300px] overflow-hidden rounded-2xl border border-white/10 bg-[#172033] lg:max-w-[260px]">
+            <img src={profile} alt="Muhammad Mostafa Saadawy" className="aspect-[4/5] w-full object-cover" fetchPriority="high" />
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-[#172033] p-4 sm:p-5">
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gray-300">Air Quality pipeline</p>
+              <span className="font-mono text-[10px] text-gray-500">EAQI / FLOW</span>
             </div>
-
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-cyan-400">
-
-              Hello, I'm
-
-            </p>
-
-            <h1 id="hero-title" className="text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
-
-              Muhammad{" "}
-
-              <span className="text-cyan-400">
-
-                Mostafa Saadawy
-
-              </span>
-
-            </h1>
-
-            <div className="mt-5 h-10 text-xl font-semibold text-gray-300 sm:text-2xl">
-
-              <TypeAnimation
-                sequence={[
-                  "Data Engineer",
-                  2200,
-                  "Big Data Engineer",
-                  1800,
-                  "Analytics Engineer",
-                  1800,
-                ]}
-                speed={50}
-                repeat={Infinity}
-              />
-
-            </div>
- 
-            <p className="mt-6 max-w-2xl text-sm leading-7 text-gray-300 sm:text-base sm:leading-8">
-
-              I build end-to-end Data Engineering solutions — from batch and
-              streaming ETL pipelines to orchestration, dimensional warehouses,
-              and cloud analytics. My core toolkit includes Python, SQL, Spark,
-              Kafka, Airflow, and Azure, complemented by Big Data and practical
-              Machine Learning experience.
-
-            </p>
-
-            <div className="mt-5 flex flex-wrap gap-2 text-xs text-gray-300">
-              <span className="rounded-lg border border-cyan-400/20 bg-cyan-400/[0.08] px-3 py-1.5">
-                End-to-End ETL
-              </span>
-
-              <span className="rounded-xl border border-cyan-400/20 bg-cyan-400/10 px-4 py-2">
-                Data Warehousing
-              </span>
-
-              <span className="rounded-xl border border-cyan-400/20 bg-cyan-400/10 px-4 py-2">
-                Batch & Streaming
-              </span>
-            </div>
-            {/* BUTTONS */}
-
-            <div className="mt-8 flex flex-wrap gap-3">
-
-              <Button
- 
-                onClick={() =>
-                  document
-                    .getElementById("projects")
-                    ?.scrollIntoView({
-                      behavior: "smooth",
-                    })
-                }
-                onTrack={() => trackEvent("hero_view_projects")}
-              >
-                View Projects
-
-                <HiArrowRight className="ml-2 h-5 w-5" />
-
-              </Button>
- 
-              <Button
-              variant="outline"
-              href={resumeUrl}
-              download
-              onTrack={() => trackEvent("resume_download", { source: "hero" })}
-            >
-              <FiDownload className="mr-2 h-5 w-5" />
-              Download Resume
-            </Button>
-
-              <Button
-                variant="ghost"
-                href="mailto:elsameenm@gmail.com"
-                className="border border-white/10 bg-white/5"
-                onTrack={() => trackEvent("contact_click", { source: "hero" })}
-              >
-                <BsChatDots className="mr-2 h-5 w-5" />
-                Contact Me
-              </Button>
-
-            </div>
-            {/* SOCIALS */}
-
-            <div className="mt-8 flex gap-5">
-
-              <a
-                href="https://github.com/Saadawy-AI"
-                aria-label="GitHub profile"
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => trackEvent("social_click", { platform: "github", source: "hero" })}
-                className="transition hover:text-cyan-400"
-              >
-                <FaGithub size={23} />
-              </a>
-
-              <a
-                href="https://www.linkedin.com/in/muhammad-saadawy-b52b01226/"
-                aria-label="LinkedIn profile"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackEvent("social_click", { platform: "linkedin", source: "hero" })}
-                className="transition hover:text-cyan-400"
-              >
-                <FaLinkedin size={23} />
-              </a>
- 
-              <a
-                href="mailto:elsameenm@gmail.com"
-                aria-label="Send email"
-                onClick={() => trackEvent("contact_click", { source: "hero_email_icon" })}
-                className="transition hover:text-cyan-400"
-              >
-                <MdEmail size={23} />
-              </a>
-
-            </div>
-
-            {/* STATS */}
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8 }}
-              className="mt-10 grid grid-cols-3 gap-2 sm:gap-4"
-            >
-
-              <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3 text-center backdrop-blur-xl sm:rounded-2xl sm:p-5">
-
-                <h2 className="text-2xl font-bold text-cyan-400 sm:text-3xl">
-
-                  10+
-
-                </h2>
-
-                <p className="mt-1.5 text-[10px] leading-4 text-gray-400 sm:mt-2 sm:text-sm">
-
-                  ETL Pipelines Built
-
-                </p>
-
-              </div>
-
-              <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3 text-center backdrop-blur-xl sm:rounded-2xl sm:p-5">
-
-                <h2 className="text-2xl font-bold text-cyan-400 sm:text-3xl">
-
-                  5+
-
-                </h2>
-
-                <p className="mt-1.5 text-[10px] leading-4 text-gray-400 sm:mt-2 sm:text-sm">
-
-                  Warehouse Schemas
-
-                </p>
-
-              </div>
-
-              <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3 text-center backdrop-blur-xl sm:rounded-2xl sm:p-5">
-
-                <h2 className="text-2xl font-bold text-cyan-400 sm:text-3xl">
-
-                  27
-
-                </h2>
-
-                <p className="mt-1.5 text-[10px] leading-4 text-gray-400 sm:mt-2 sm:text-sm">
-
-                  Governorates in platform scope
-
-                </p>
-
-              </div>
-
-            </motion.div>
-
-          </motion.div>
-
-          {/* RIGHT SIDE */}
-
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{
-              duration: 0.8,
-              delay: 0.2,
-            }}
-            className="relative hidden h-[560px] w-full max-w-[620px] items-center justify-center lg:flex xl:h-[600px]"
-          >
-
-            {/* Glow */}
-
-            <div className="pointer-events-none absolute h-[470px] w-[470px] rounded-full bg-cyan-500/10 blur-[100px]" />
-
-            {/* IMAGE CARD */}
-
-            <motion.div
-              whileHover={{
-                scale: 1.03,
-              }}
-              animate={{
-                y: [0, -12, 0],
-              }}
-              transition={{
-                duration: 4,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="relative z-10 overflow-hidden rounded-[35px]
-              border border-cyan-400/20
-              bg-white/5
-              p-3 xl:p-4
-              backdrop-blur-xl
-              shadow-[0_0_70px_rgba(34,211,238,.15)]"
-            >
- 
-              <img
-                src={profile}
-                alt="Muhammad Mostafa Saadawy portrait"
-                loading="eager"
-                fetchPriority="high"
-                className="h-[340px] w-[190px] rounded-[25px] object-cover xl:h-[410px] xl:w-[260px]"
-              />
-            </motion.div>
-
-            {/* FLOATING SKILLS — six balanced labels around the portrait, with clear space between labels and image */}
-            <motion.div
-              animate={{ y: [0, -7, 0] }}
-              transition={{ repeat: Infinity, duration: 3.4, ease: "easeInOut" }}
-              className="absolute left-1/2 top-2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-cyan-400/30 bg-[#111827]/95 px-3 py-1.5 text-xs font-semibold shadow-lg shadow-cyan-950/30 backdrop-blur-lg xl:px-4 xl:py-2 xl:text-sm"
-            >
-              Data Engineering
-            </motion.div>
-
-            <motion.div
-              animate={{ y: [0, 8, 0] }}
-              transition={{ repeat: Infinity, duration: 3.8, ease: "easeInOut" }}
-              className="absolute left-0 top-[27%] z-20 whitespace-nowrap rounded-full border border-cyan-400/30 bg-[#111827]/95 px-2 py-1.5 text-[10px] font-semibold shadow-lg shadow-cyan-950/30 backdrop-blur-lg xl:px-3 xl:py-2 xl:text-xs"
-            >
-              Data Insights
-            </motion.div>
-
-            <motion.div
-              animate={{ y: [0, -8, 0] }}
-              transition={{ repeat: Infinity, duration: 4.1, ease: "easeInOut" }}
-              className="absolute right-0 top-[27%] z-20 whitespace-nowrap rounded-full border border-cyan-400/30 bg-[#111827]/95 px-2 py-1.5 text-[10px] font-semibold shadow-lg shadow-cyan-950/30 backdrop-blur-lg xl:px-3 xl:py-2 xl:text-xs"
-            >
-              Data Orchestration
-            </motion.div>
-
-            <motion.div
-              animate={{ y: [0, -7, 0] }}
-              transition={{ repeat: Infinity, duration: 3.6, ease: "easeInOut" }}
-              className="absolute bottom-[27%] left-0 z-20 whitespace-nowrap rounded-full border border-cyan-400/30 bg-[#111827]/95 px-2 py-1.5 text-[10px] font-semibold shadow-lg shadow-cyan-950/30 backdrop-blur-lg xl:px-3 xl:py-2 xl:text-xs"
-            >
-              Data Warehousing
-            </motion.div>
-
-            <motion.div
-              animate={{ y: [0, 8, 0] }}
-              transition={{ repeat: Infinity, duration: 4.2, ease: "easeInOut" }}
-              className="absolute bottom-[27%] right-0 z-20 whitespace-nowrap rounded-full border border-cyan-400/30 bg-[#111827]/95 px-2 py-1.5 text-[10px] font-semibold shadow-lg shadow-cyan-950/30 backdrop-blur-lg xl:px-3 xl:py-2 xl:text-xs"
-            >
-              Azure Cloud
-            </motion.div>
-
-            <motion.div
-              animate={{ y: [0, -6, 0] }}
-              transition={{ repeat: Infinity, duration: 3.8, ease: "easeInOut" }}
-              className="absolute bottom-2 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-cyan-400/30 bg-[#111827]/95 px-4 py-1.5 text-xs font-semibold shadow-lg shadow-cyan-950/30 backdrop-blur-lg xl:px-5 xl:py-2 xl:text-sm"
-            >
-              ETL Pipelines
-            </motion.div>
-
-          </motion.div>
-
-        </div>
-
-      </Container>
-
-      {/* SCROLL INDICATOR */}
-
-      <motion.div
-        animate={{
-          y: [0, 10, 0],
-        }}
-        transition={{
-          repeat: Infinity,
-          duration: 1.6,
-        }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
-      >
-
-        <div className="flex h-12 w-7 justify-center rounded-full border border-gray-500">
-
-          <motion.div
-            animate={{
-              y: [4, 18, 4],
-            }}
-            transition={{
-              repeat: Infinity,
-              duration: 1.6,
-            }}
-            className="mt-2 h-3 w-3 rounded-full bg-cyan-400"
-          />
-
-        </div>
-
-      </motion.div>
-
+            <ol className="mt-4 grid grid-cols-5 gap-1.5" aria-label="Interactive air quality platform pipeline">
+              {pipeline.map((stage, index) => (
+                <li key={stage.name}>
+                  <button type="button" aria-pressed={activeStage === index} onClick={() => setActiveStage(index)} className={`w-full rounded-md border px-1 py-2 text-[10px] font-semibold transition sm:text-xs ${activeStage === index ? "border-cyan-300/70 bg-cyan-300/10 text-cyan-100" : "border-white/10 text-gray-400 hover:border-white/30"}`}>
+                    {stage.name}
+                  </button>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-4 min-h-[4.5rem] text-xs leading-6 text-gray-300" aria-live="polite">{pipeline[activeStage].detail}</p>
+            <a href="#egypt-air-quality-intelligence-platform" className="mt-2 inline-flex items-center gap-2 text-xs font-semibold text-cyan-200 hover:text-cyan-100">
+              Explore the project <FiArrowRight aria-hidden="true" />
+            </a>
+          </div>
+        </motion.div>
+      </div>
     </section>
   );
- 
 }

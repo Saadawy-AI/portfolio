@@ -1,31 +1,31 @@
 import projects from "../data/projects";
 
-const LINKEDIN = "https://www.linkedin.com/in/muhammad-saadawy-b52b01226/";
+const LINKEDIN = "https://www.linkedin.com/in/muhammad-saadawy";
 const EMAIL = "elsameenm@gmail.com";
 
 const experience = [
   {
+    title: "Huawei Big Data Associate",
+    period: "4–30 Aug 2026",
+    details:
+      "Completed 80 hours of hands-on training through Huawei ICT Academy / NTI. Covered HDFS, MapReduce, YARN, Spark, Flink, Hive, HBase, Kafka, Flume, ZooKeeper, Python, SQL, and Linux. Certificate score: 95%.",
+  },
+  {
     title: "DEPI Data Engineering",
     period: "Jun–Dec 2025",
     details:
-      "Completed the Digital Egypt Pioneers Initiative (MCIT) Data Engineering track. Built 10+ batch and streaming ETL pipelines, designed 5+ Star Schema warehouses, and worked with Python, SQL, Spark, Kafka, Airflow, Hadoop, and Azure analytics services.",
-  },
-  {
-    title: "Huawei Big Data Associate",
-    period: "Aug 2026",
-    details:
-      "Completed practical training at Huawei ICT Academy-Egypt covering HDFS, MapReduce, YARN, Spark, Flink, Hive, HBase, Kafka, Flume, Python, SQL, and Linux.",
+      "Completed the Digital Egypt Pioneers Initiative (MCIT) Data Engineering track. Built 10+ batch and streaming ETL pipelines and designed 5+ Star Schema warehouses. The 30–40% analytical query improvement was measured in training exercises, not a production workload.",
   },
   {
     title: "NTI Machine Learning",
     period: "Aug–Sep 2025",
     details:
-      "Completed practical machine-learning training in Python, data preparation, feature engineering, model evaluation, and Streamlit deployment.",
+      "Completed practical machine-learning training in Python, data preparation, feature engineering, model evaluation, and Streamlit deployment, with a 92% score.",
   },
 ];
 
 const skills =
-  "Python, SQL, Java, Apache Spark, PySpark, Apache Kafka, Apache Airflow, Hadoop, HDFS, Hive, Flink, Azure Databricks, Azure Event Hubs, ADLS Gen2, Delta Lake, PostgreSQL, Docker, Kubernetes, MinIO, Streamlit, CatBoost, XGBoost, and scikit-learn";
+  "Python, SQL, Apache Spark, PySpark, Apache Kafka, Apache Airflow, ETL / ELT, dimensional data warehousing, Star Schema, PostgreSQL, SQL Server, Azure Data Factory, Azure Synapse, Azure Databricks, Docker, Kubernetes, and MinIO";
 
 function projectAnswer(project) {
   return [
@@ -35,7 +35,7 @@ function projectAnswer(project) {
     project.solution,
     "",
     "Architecture: " + project.architecture,
-    project.flow?.length ? "Pipeline flow: " + project.flow.join(" -> ") : "",
+    project.flow?.length ? "Pipeline flow: " + project.flow.join(" → ") : "",
     "",
     "Key outcomes: " + (project.highlights || []).join(" "),
     "",
@@ -48,10 +48,12 @@ function projectAnswer(project) {
 }
 
 export function answerPortfolioQuestion(question) {
-  const q = String(question || "").toLowerCase();
+  const q = String(question || "").toLowerCase().trim();
+  const englishGreeting = /(?:^|\s)(hi|hello|hey|salam)(?:\s|$)/i.test(q);
+  const arabicGreeting = /(السلام عليكم|سلام عليكم|السلام|مرحبا|مرحباً|اهلا|أهلا|ازيك|إزيك|صباح الخير|مساء الخير)/.test(q);
 
-  if (/\b(hi|hello|hey|salam|السلام|مرحبا)\b/.test(q)) {
-    return "Hello! I'm Mohamed's Portfolio Assistant. Ask me about his projects, Data Engineering skills, training, education, or availability.";
+  if (englishGreeting || arabicGreeting) {
+    return "Hello! I'm Muhammad's Portfolio Assistant. أهلاً بيك! Ask me about his projects, Data Engineering skills, training, education, or availability.";
   }
 
   const projectMatchers = [
@@ -68,7 +70,7 @@ export function answerPortfolioQuestion(question) {
   }
 
   if (/\b(skill|skills|tech stack|technology|technologies|tools)\b/.test(q)) {
-    return "Mohamed focuses primarily on Data Engineering and distributed data platforms.\n\nCore stack: " + skills + ".\n\nHis project work demonstrates these tools across cloud lakehouse, real-time streaming, distributed processing, data warehousing, and applied ML use cases.";
+    return "Muhammad focuses on Data Engineering and distributed data platforms.\n\nCore stack: " + skills + ".\n\nHis projects demonstrate these tools across lakehouse architecture, real-time streaming, distributed processing, data warehousing, and applied ML.";
   }
 
   if (/\b(experience|training|depi|huawei|nti|internship)\b/.test(q)) {
@@ -76,20 +78,20 @@ export function answerPortfolioQuestion(question) {
   }
 
   if (/\b(education|university|degree|graduation|study|college)\b/.test(q)) {
-    return "Mohamed is studying for a B.Sc. in Computer Science and Artificial Intelligence at Minya National University, Egypt. Expected graduation: 2027. Relevant areas include databases, data warehousing, distributed systems, data structures, algorithms, data mining, and machine learning.";
+    return "Muhammad is studying for a B.Sc. in Computers and Artificial Intelligence at Minia National University, Egypt, Faculty of Computers and Artificial Intelligence. Expected graduation: 2027.";
   }
 
   if (/\b(certificate|certification|credentials|achievement|top performer)\b/.test(q)) {
-    return "Featured credentials include the DEPI Microsoft Data Engineer Certificate of Achievement, Huawei Big Data Associate Certificate, NTI Machine Learning for Data Analysis Certificate, and DEPI Top Performer Recognition. The portfolio's Certifications section links to each credential and the complete certificate repository: https://github.com/Saadawy-AI/Certifications";
+    return "Featured credentials include Huawei Big Data Associate (95%), NTI Machine Learning for Data Analysis (92%), the DEPI Microsoft Data Engineer Certificate of Achievement, DEPI Top Performer Recognition, Business English Star, and Clean Code (ITI / Mahara-Tech). The portfolio's Certifications section links to the available credentials.";
   }
 
   if (/\b(contact|email|linkedin|hire|hiring|job|role|intern|opportunit)\b/.test(q)) {
-    return "Mohamed is open to Data Engineering internships and junior roles, with Big Data and analytics opportunities also of interest.\n\nEmail: " + EMAIL + "\nLinkedIn: " + LINKEDIN + "\nGitHub: https://github.com/Saadawy-AI";
+    return "Muhammad is open to Data Engineering internships and junior roles in Cairo, hybrid, or remote.\n\nEmail: " + EMAIL + "\nLinkedIn: " + LINKEDIN + "\nGitHub: https://github.com/Saadawy-AI";
   }
 
   if (/\b(about|who|yourself|mohamed|profile)\b/.test(q)) {
-    return "Mohamed Mostafa Saadawy is a Computer Science and Artificial Intelligence student at Minya National University, focused on Data Engineering. He builds end-to-end data workflows spanning ingestion, streaming, orchestration, dimensional warehouses, cloud lakehouses, and analytics. Big Data and practical Machine Learning complement his core focus.";
+    return "Muhammad Mostafa Saadawy is a Computers and Artificial Intelligence student at Minia National University, focused on building batch and streaming data pipelines, dimensional warehouses, and reliable data platforms. Big Data and practical Machine Learning complement his core Data Engineering work.";
   }
 
-  return "I can help with Mohamed's five featured projects, technical stack, DEPI / Huawei / NTI training, education, certifications, or career availability. Try asking: “Explain EAQI”, “What is his distributed cluster?”, “What technologies does he use?”, or “How can I contact him?”";
+  return "I can help with Muhammad's five featured projects, technical stack, Huawei / DEPI / NTI training, education, certifications, or career availability. Try asking: “Explain the air quality project”, “What is his distributed cluster?”, “What technologies does he use?”, or “How can I contact him?”";
 }

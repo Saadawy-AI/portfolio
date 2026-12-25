@@ -1,19 +1,18 @@
-import ikea from "../assets/ikea.webp";
-import smartcity from "../assets/smartcity.webp";
-import road from "../assets/road.webp";
 
 const projects = [
   {
       slug: "egypt-air-quality-intelligence-platform",
+      anchor: "air-quality",
+      result: "3 provider feeds · 27 governorates in platform scope",
       title: "Egypt Air Quality Intelligence Platform",
       category: "End-to-End Data Engineering & Cloud Lakehouse",
-      image: "https://raw.githubusercontent.com/Saadawy-AI/Egypt-Air-Quality-Intelligence-Platform/main/docs/assets/screenshots/00_System_Architecture.jpg",
+      image: "https://raw.githubusercontent.com/Saadawy-AI/Egypt-Air-Quality-Intelligence-Platform/main/docs/assets/screenshots/05_Streamlit_Analytics_and_Research.jpg",
       problem:
         "Air-quality and weather data for Egypt comes from independent providers with different schemas, timestamps, geographic coverage, and measurement semantics. The platform needs a traceable pipeline that can publish reliable products without confusing station observations, provider AQI, and research model outputs.",
       solution:
         "Implemented a source-to-consumption platform with Python ingestion and validation, Kafka-compatible transport, dimensional processing, Airflow orchestration, and Streamlit products. Its cloud target path is organized around Azure Event Hubs, ADLS Gen2, Azure Databricks, PySpark, and Delta Lake; local Kafka and Spark support development and diagnostics. Operational telemetry, notifications, and audit records remain isolated in a separate PostgreSQL OLTP boundary.",
       impact:
-        "Established a governed platform foundation for Egypt's 27 governorates, with source lineage, data-quality and publication gates, dimensional analytics, and clear boundaries between operational monitoring, published analytics, and research-only ML.",
+        "Established a governed data platform designed for all 27 Egyptian governorates; actual feed availability and observation coverage vary by provider and are not claimed as complete. The platform includes source lineage, publication gates, dimensional analytics, and clear separation between operational monitoring and research ML.",
       architecture:
         "Cloud target path: OpenAQ + Open-Meteo Air Quality / Weather -> Python ingestion, normalization & validation -> Azure Event Hubs (Kafka protocol) -> ADLS Gen2 Bronze -> Azure Databricks / PySpark + Delta Lake -> Silver dimensional warehouse -> Gold Analytics and gated ML outputs -> Streamlit. Airflow orchestrates workflows. Local Kafka / Spark are for development and diagnostics; PostgreSQL stores operational OLTP separately.",
       flow: [
@@ -65,6 +64,8 @@ const projects = [
     },
   {
       slug: "distributed-kubernetes-cluster-for-nyc-fhvhv-trip-duration-prediction",
+      anchor: "fhvhv",
+      result: "4 physical devices · 3 Spark workers",
       title: "Big Data Project — Distributed Kubernetes Cluster for NYC FHVHV Trip Duration Prediction",
       category: "Big Data & Distributed Data Engineering",
       image:
@@ -72,7 +73,7 @@ const projects = [
       problem:
         "A distributed Big Data platform was needed to handle the full lifecycle of NYC FHVHV trip data across multiple physical machines instead of a single local environment.",
       solution:
-        "Built a 4-device Kubernetes (K3s) cluster connected through a private Tailscale mesh network, then deployed Spark, MinIO, Airflow, Kafka, PostgreSQL, JupyterLab, and Streamlit as one integrated platform.",
+        "Worked on a 4-device Kubernetes (K3s) cluster connected through a private Tailscale mesh network, integrating Spark, MinIO, Airflow, Kafka, PostgreSQL, JupyterLab, and Streamlit as one platform.",
       impact:
         "Created a working end-to-end data platform that distributed processing across 3 Spark worker nodes and enabled ML-driven trip duration prediction with analytics dashboards.",
       architecture:
@@ -99,7 +100,7 @@ const projects = [
         "4-device K3s cluster with private Tailscale networking.",
         "3 Spark worker nodes with 32 cores and ~20 GiB RAM.",
         "MinIO Bronze / Silver / Gold layered data lake.",
-        "Airflow orchestration, Kafka streaming, and Streamlit analytics.",
+        "Airflow orchestration, Kafka for pipeline events (not trip-data streaming), and Streamlit analytics.",
       ],
       stack: [
         "Kubernetes",
@@ -118,9 +119,11 @@ const projects = [
     },
   {
       slug: "ikea-shopping-analytics-platform",
+      anchor: "ikea",
+      result: "18 months synthetic history · 14-day forecast",
       title: "IKEA Shopping Analytics Platform",
       category: "Data Engineering & Analytics",
-      image: ikea,
+      image: "https://raw.githubusercontent.com/Saadawy-AI/Ikea-Shopping-Data-ML-Platform/main/Images/7-%20streamlit-dashboard.png",
       problem:
         "An e-commerce admin workflow needed a cleaner way to move transactional sales data into analytics and forecasting.",
       solution:
@@ -158,9 +161,11 @@ const projects = [
     },
   {
       slug: "smart-city-real-time-pipeline",
+      anchor: "smart-city",
+      result: "5 Kafka topics · 2 Spark workers",
       title: "Smart City Real-Time Pipeline",
       category: "Streaming Data Engineering",
-      image: smartcity,
+      image: "https://raw.githubusercontent.com/Saadawy-AI/SmartCity/main/Images/Kafka%20topics%20%2B%20console%20consumer.png",
       problem:
         "Smart city sensor events need continuous ingestion, transformation, and storage without waiting for batch windows.",
       solution:
@@ -197,15 +202,17 @@ const projects = [
     },
   {
       slug: "road-collisions-prediction",
+      anchor: "road-collisions",
+      result: "46,707 records · leakage-free evaluation",
       title: "Road Collisions Prediction",
       category: "Machine Learning",
-      image: road,
+      image: "https://raw.githubusercontent.com/Saadawy-AI/Road-Collisions-ML/main/Images/Prediction%20Insights%20Dashboard.png",
       problem:
         "Road collision severity is hard to estimate from messy, imbalanced real-world accident data.",
       solution:
-        "Built a full ML pipeline with cleaning, EDA, feature engineering, CatBoost training, evaluation, and Streamlit deployment.",
+        "Rebuilt the CatBoost workflow for UK STATS19 severity labels, excluding the outcome-derived enhanced severity field and post-event information; used independent train, validation, and test partitions.",
       impact:
-        "Achieved 92.6% accuracy and packaged the model into a usable prediction application.",
+        "On a leakage-free held-out test split, CatBoost reached 51.78% accuracy and 0.369 Macro F1; the always-Slight baseline reached 75.17% accuracy and 0.286 Macro F1. The model is not suitable for safety-critical use.",
       architecture:
         "CSV dataset -> cleaning and EDA -> feature engineering -> CatBoost model -> evaluation -> Streamlit app.",
       flow: [
@@ -226,14 +233,12 @@ const projects = [
       learned:
         "Why CatBoost is useful for categorical-heavy data and how evaluation changes when classes are imbalanced.",
       highlights: [
-        "92.6% accuracy with CatBoost.",
-        "Weighted F1-score of 0.92.",
-        "14,013 test samples in the classification report.",
-        "Streamlit app with instant severity prediction.",
+        "CatBoost multi-class classifier (Fatal / Serious / Slight).",
+        "Leakage controls exclude target-derived and post-event features.",
+        "Held-out metrics and majority-class baseline are documented in the repository; no production claim.",
       ],
       stack: ["Python", "CatBoost", "Scikit-learn", "Pandas", "EDA", "Streamlit"],
       github: "https://github.com/Saadawy-AI/Road-Collisions-ML",
-      demo: "https://road-collision-severity-app.streamlit.app/",
     },
 
 ];

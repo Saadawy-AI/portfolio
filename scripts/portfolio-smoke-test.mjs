@@ -11,9 +11,16 @@ const assistant = read("src/utils/portfolioAssistant.js");
 const app = read("src/App.jsx");
 const nav = read("src/components/layout/Navbar.jsx");
 const html = read("index.html");
-const available = read("src/components/sections/AvailableFor.jsx");
 const skills = read("src/components/sections/Skills.jsx");
 const hero = read("src/components/sections/Hero.jsx");
+const about = read("src/components/sections/About.jsx");
+const experience = read("src/components/sections/Experience.jsx");
+const certifications = read("src/components/sections/Certifications.jsx");
+const contact = read("src/components/sections/Contact.jsx");
+const contactApi = read("api/contact.js");
+const readme = read("README.md");
+const queryExample = read("docs/query-optimization-example.md");
+
 const packageJson = JSON.parse(read("package.json"));
 
 const expectedTitles = [
@@ -27,32 +34,63 @@ const expectedTitles = [
 const titles = Array.from(projectData.matchAll(/title:\s*"([^"]+)"/g), (match) => match[1]);
 assert.deepEqual(titles, expectedTitles, "Featured projects must remain in the approved order.");
 const slugs = Array.from(projectData.matchAll(/slug:\s*"([^"]+)"/g), (match) => match[1]);
+const anchors = Array.from(projectData.matchAll(/anchor:\s*"([^"]+)"/g), (match) => match[1]);
 assert.equal(slugs.length, 5, "Exactly five featured project slugs are expected.");
 assert.equal(new Set(slugs).size, 5, "Project slugs must be unique.");
-for (const field of ["problem:", "solution:", "impact:", "architecture:", "flow:", "dataset:", "challenges:", "learned:", "highlights:", "stack:", "github:"]) {
-  assert.equal((projectData.match(new RegExp(field.replace(":", "\\:") , "g")) || []).length, 5, "Each project must provide " + field);
+assert.equal(anchors.length, 5, "Each project needs a short deep-link anchor.");
+assert.equal(new Set(anchors).size, 5, "Project anchors must be unique.");
+for (const field of ["problem:", "solution:", "impact:", "architecture:", "flow:", "dataset:", "challenges:", "learned:", "highlights:", "stack:", "github:", "result:"]) {
+  assert.equal((projectData.match(new RegExp(field.replace(":", "\\:"), "g")) || []).length, 5, "Each project must provide " + field);
 }
+assert.ok(!projectData.includes("92.6%"), "The invalid pre-leakage accuracy must not appear in project content.");
+assert.ok(!projectData.includes("road-collision-severity-app.streamlit.app"), "The unverified old Road demo must not be linked.");
+assert.ok(projectData.includes("Kafka for pipeline events"), "FHVHV must not be described as trip-data Kafka streaming.");
+assert.ok(projectData.includes("coverage vary by provider"), "Governorate platform scope must not be stated as full data coverage.");
 
 assert.ok(projectUi.includes('import projects from "../../data/projects"'), "Project cards must use canonical project data.");
 assert.ok(!projectUi.includes("const projects = ["), "Project descriptions must not be duplicated in the UI component.");
-assert.ok(projectUi.includes("selectedProject.flow?.length"), "Project details must render pipeline flow.");
-assert.ok(projectUi.includes("selectedProject.highlights?.length"), "Project details must render key highlights.");
+assert.ok(projectUi.includes("selectedProject.flow?.length") && projectUi.includes("selectedProject.flow.map"), "Project details must render the selected project pipeline flow.");
 assert.ok(projectUi.includes('aria-modal="true"'), "Project details must expose an accessible dialog.");
-assert.ok(projectUi.includes("getFocusableElements"), "Project modal must trap keyboard focus.");
+assert.ok(projectUi.includes("getFocusable"), "Project modal must trap keyboard focus.");
 assert.ok(projectUi.includes('event.key === "Escape"'), "Project modal must close with Escape.");
+assert.ok(projectUi.includes("project.github"), "GitHub links must appear on project cards.");
+assert.ok(projectUi.includes("project.demo &&"), "Available demos must appear on project cards.");
+assert.ok(projectUi.includes("projectAnchor"), "Projects must support short direct anchors.");
 
-assert.ok(assistant.includes('import projects from "../data/projects"'), "Portfolio assistant must use canonical project data.");
-assert.ok(!assistant.includes("VITE_GEMINI_API_KEY"), "Private AI keys must never be placed in client-side code.");
-assert.ok(!assistant.includes("generativelanguage.googleapis.com"), "No direct browser Gemini request is allowed.");
-assert.ok(!("react-router-dom" in packageJson.dependencies), "Unused routing dependencies should not ship with the portfolio.");
-assert.ok(!("@icons-pack/react-simple-icons" in packageJson.dependencies), "Unused icon packs should not ship with the portfolio.");
+assert.ok(hero.includes("Data engineer building batch and streaming pipelines."), "Hero headline must be static and accurate.");
+assert.ok(hero.includes("Sources") && hero.includes("Kafka") && hero.includes("Spark") && hero.includes("Delta") && hero.includes("Dashboard"), "Hero must include the interactive data pipeline.");
+assert.ok(hero.includes("setActiveStage"), "Each hero pipeline step must be interactive.");
+assert.ok(hero.includes("Cairo · Hybrid · Remote"), "Availability must name Cairo, hybrid, and remote.");
+assert.ok(!/27\s+governorates/i.test(hero), "Unverified governorate coverage must not appear as a Hero metric.");
+assert.ok(!hero.includes("10+") && !hero.includes("5+"), "Repeated training metrics must not be displayed in the Hero.");
+assert.ok(about.includes("../../assets/profile.webp"), "Hero and About must use the same portrait asset.");
+assert.ok(!about.includes("10+") && !about.includes("5+"), "Repeated training metrics must not appear in About.");
 
-const orderedSections = ["<Hero />", "<About />", "<Skills />", "<Projects />", "<Experience />", "<Certifications />", "<Contact />"];
+const orderedSections = ["<Hero />", "<Projects />", "<Experience />", "<Skills />", "<About />", "<Certifications />", "<Contact />"];
 const sectionPositions = orderedSections.map((section) => app.indexOf(section));
 assert.ok(sectionPositions.every((position) => position >= 0), "All required homepage sections must be present.");
 assert.ok(sectionPositions.every((position, index) => index === 0 || position > sectionPositions[index - 1]), "Homepage sections must keep the approved order.");
 assert.ok(nav.indexOf('{ name: "Projects", id: "projects" }') < nav.indexOf('{ name: "Experience", id: "experience" }'), "Navigation order must match homepage order.");
+assert.ok(nav.includes('href="#top"') && !nav.includes('{ name: "Home", id: "top" }'), "Home must be combined with the logo.");
+assert.ok(!nav.includes("animate={{ opacity: [0.3, 1, 0.3]"), "Navbar must not use a pulsing logo dot.");
 assert.ok(app.includes('href="#main-content"') && app.includes('id="main-content"'), "Keyboard users need a skip-to-content link.");
+assert.ok(!app.includes("ScrollProgress"), "The fixed scroll indicator must not overlap mobile content.");
+
+const coreSkills = skills.match(/const coreSkills = \[([\s\S]*?)\n\];/)?.[1] || "";
+assert.equal((coreSkills.match(/name:/g) || []).length, 15, "Show approximately 15 core skills.");
+assert.ok(skills.includes("Also familiar with"), "Secondary skills must remain available without dominating the page.");
+assert.ok(skills.includes("evidence:"), "Core skills must link to project or training evidence.");
+assert.ok(experience.indexOf("Huawei Big Data Associate Trainee") < experience.indexOf("Data Engineer Trainee"), "Experience must be newest first.");
+assert.ok(experience.includes("30–40% in training exercises"), "Query improvement must be contextualized as training only.");
+assert.ok(experience.includes("4–30 August 2026") && experience.includes("95%"), "Huawei dates and score must match the certificate.");
+assert.ok(certifications.includes("Business English Track") && certifications.includes("Clean Code"), "Business English and Clean Code credentials must be included.");
+assert.ok(!/badge:\s*"[^"]*[\u{1F300}-\u{1FAFF}]/u.test(certifications), "Certification cards must not use emoji badges.");
+
+assert.ok(assistant.includes('import projects from "../data/projects"'), "Portfolio assistant must use canonical project data.");
+assert.ok(assistant.includes("arabicGreeting") && assistant.includes("السلام عليكم"), "Arabic greetings must be recognized without relying on JavaScript word boundaries.");
+assert.ok(!assistant.includes("VITE_GEMINI_API_KEY"), "Private AI keys must never be placed in client-side code.");
+assert.ok(!assistant.includes("generativelanguage.googleapis.com"), "No direct browser Gemini request is allowed.");
+assert.ok(!("react-router-dom" in packageJson.dependencies), "Unused routing dependencies should not ship with the portfolio.");
 
 const jsonLd = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
 assert.ok(jsonLd, "Structured Person metadata must be present.");
@@ -60,48 +98,28 @@ const person = JSON.parse(jsonLd[1]);
 assert.equal(person.jobTitle, "Data Engineering Student", "Structured job title must be accurate.");
 assert.equal(new Set(person.knowsAbout).size, person.knowsAbout.length, "Structured skills must not contain duplicates.");
 assert.ok(html.includes('rel="canonical"'), "Canonical URL must be declared.");
-assert.ok(html.includes('property="og:image"'), "Open Graph image must be declared.");
+assert.ok(html.includes('property="og:image"') && html.includes("og-image.jpg"), "Open Graph image must use a PNG/JPG-compatible asset.");
 assert.ok(html.includes('name="twitter:card"'), "Twitter card metadata must be declared.");
+assert.ok(html.includes("window.vaq") && html.includes("/_vercel/insights/script.js"), "Vercel Analytics must queue events and load the tracking script.");
+assert.ok(!html.includes("muhammad-saadawy-b52b01226"), "Portfolio metadata must use one LinkedIn URL.");
+assert.ok(about.includes("Minia National University"), "Education name must be consistent in the About section.");
 
-assert.ok(available.includes("Egypt · Hybrid · Remote"), "Availability should not imply a Cairo-based location.");
-assert.ok(skills.includes('"CatBoost"') && skills.includes('"XGBoost"') && skills.includes('"SQL Server"'), "Skills should reflect the showcased project technologies.");
-
-const floatingSkillsStart = hero.indexOf("/* FLOATING SKILLS");
-assert.ok(floatingSkillsStart >= 0, "The Hero must define its floating skill labels.");
-const floatingSkillsEnd = hero.indexOf("\n\n          </motion.div>", floatingSkillsStart);
-assert.ok(floatingSkillsEnd > floatingSkillsStart, "The floating skill section must close before the scroll indicator.");
-const floatingSkills = hero.slice(floatingSkillsStart, floatingSkillsEnd);
-const expectedHeroSkills = [
-  "Data Engineering",
-  "Data Insights",
-  "Data Orchestration",
-  "Data Warehousing",
-  "Azure Cloud",
-  "ETL Pipelines",
-];
-assert.equal(floatingSkills.split("<motion.div").length - 1, 6, "The Hero must display exactly six floating skill labels.");
-for (const skill of expectedHeroSkills) {
-  assert.ok(floatingSkills.includes(skill), "Missing Hero skill label: " + skill);
-}
-assert.ok(floatingSkills.includes("top-[27%]") && floatingSkills.includes("bottom-[27%]"), "The side labels must be balanced around the portrait.");
-assert.ok(hero.includes("w-[190px]") && hero.includes("xl:w-[260px]"), "The portrait sizing must preserve side clearance for the skill labels.");
-assert.ok(hero.includes("Data Insights · Analytics") && !hero.includes("Big Data · Analytics"), "The mobile identity block must use the updated Data Insights label.");
+assert.ok(contact.includes('fetch("/api/contact"'), "Contact form must send to a server-side endpoint.");
+assert.ok(contactApi.includes("RESEND_API_KEY") && contactApi.includes("CONTACT_TO_EMAIL") && contactApi.includes("CONTACT_FROM_EMAIL"), "Resend must use server-side environment variables.");
+assert.ok(!contact.includes("mailto:elsameenm@gmail.com?subject"), "Contact form must not fall back to composing an email as its primary submit action.");
+assert.ok(readme.includes("RESEND_API_KEY") && readme.includes("Web Analytics"), "Deployment configuration for email and analytics must be documented.");
+assert.ok(queryExample.includes("SARGable") && queryExample.includes("STATISTICS IO"), "Interview query example must include a measurable optimization pattern.");
 
 const requiredAssets = [
   "public/cv.pdf",
   "public/favicon.svg",
-  "public/og-image.webp",
+  "public/og-image.jpg",
   "public/robots.txt",
   "public/sitemap.xml",
   "src/assets/profile.webp",
-  "src/assets/about.webp",
-  "src/assets/certificates/depi-achievement.png",
-  "src/assets/certificates/huawei-big-data-associate.png",
-  "src/assets/certificates/NTI Certification.jpg",
-  "src/assets/certificates/top-performer.png",
 ];
 for (const path of requiredAssets) {
-  assert.ok(exists(path), "Required public asset is missing: " + path);
+  assert.ok(exists(path), "Required asset is missing: " + path);
 }
 
-console.log("Portfolio smoke checks passed: project order, case-study contracts, modal accessibility, assistant safety, section order, SEO, skills, and public assets.");
+console.log("Portfolio smoke checks passed: verified project content, interactive pipeline, navigation, evidence-linked skills, contact API, analytics bootstrap, SEO, and assets.");

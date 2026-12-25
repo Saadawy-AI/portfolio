@@ -2,20 +2,26 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Download } from "lucide-react";
 import { trackEvent } from "../../utils/analytics";
+
+const links = [
+  { name: "Projects", id: "projects" },
+  { name: "Experience", id: "experience" },
+  { name: "Skills", id: "skills" },
+  { name: "About", id: "about" },
+  { name: "Certifications", id: "certifications" },
+  { name: "Contact", id: "contact" },
+];
+
 export default function Navbar() {
   const resumeUrl = `${import.meta.env.BASE_URL}cv.pdf`;
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("top");
   const [mobileOpen, setMobileOpen] = useState(false);
 
-
   useEffect(() => {
-    const sections = ["top", "about", "skills", "projects", "experience", "certifications", "contact"];
-
+    const sections = ["top", ...links.map((link) => link.id)];
     const handleScroll = () => {
-      const current = window.scrollY;
-      setScrolled(current > 24);
-
+      setScrolled(window.scrollY > 24);
       let currentSection = "top";
       for (const id of sections) {
         const element = document.getElementById(id);
@@ -23,171 +29,93 @@ export default function Navbar() {
       }
       setActive((previous) => previous === currentSection ? previous : currentSection);
     };
-
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const links = [
-    { name: "Home", id: "top" },
-    { name: "About", id: "about" },
-    { name: "Skills", id: "skills" },
-    { name: "Projects", id: "projects" },
-    { name: "Experience", id: "experience" },
-    { name: "Certifications", id: "certifications" },
-    { name: "Contact", id: "contact" },
-  ];
- 
   const scrollToSection = (id) => {
     trackEvent("nav_click", { section: id });
-
-    document.getElementById(id)?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
-
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
     setMobileOpen(false);
   };
 
   return (
     <motion.nav
-      initial={{ y: -24, opacity: 0 }}
+      initial={{ y: -12, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{
-        duration: 0.35,
-        ease: "easeInOut",
-      }}
-      className={`fixed inset-x-0 top-0 z-[99999] transition-all duration-500 ${
-        scrolled
-          ? "border-b border-cyan-400/10 bg-[#020817]/65 backdrop-blur-3xl shadow-[0_10px_50px_rgba(6,182,212,0.08)]"
-          : "bg-transparent"
-      }`}
+      transition={{ duration: 0.3 }}
+      className={`fixed inset-x-0 top-0 z-[99999] border-b transition-colors duration-200 ${scrolled ? "border-white/10 bg-[#0E1420]/95 backdrop-blur-md" : "border-transparent bg-[#0E1420]/70"}`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-6 lg:px-8">
-        {/* Logo */}
-
-        <motion.a
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+        <a
           href="#top"
-          whileHover={{ scale: 1.05 }}
-          className="group flex items-center gap-2 text-2xl font-bold tracking-tight sm:text-3xl"
+          onClick={() => trackEvent("nav_click", { section: "top" })}
+          className="text-lg font-semibold tracking-tight text-[#E8ECF4] transition hover:text-amber-300 sm:text-xl"
         >
-          <span className="transition group-hover:text-cyan-300">
-            Saadawy
-          </span>
+          Muhammad Saadawy<span className="text-amber-300">.</span>
+        </a>
 
-          <motion.span
-            animate={{
-              opacity: [0.3, 1, 0.3],
-              scale: [1, 1.3, 1],
-            }}
-            transition={{
-              repeat: Infinity,
-              duration: 2,
-            }}
-            className="text-cyan-400"
-          >
-            ●
-          </motion.span>
-        </motion.a>
-
-        {/* Desktop */}
-
-        <div className="hidden items-center gap-1 lg:flex xl:gap-2">
+        <div className="hidden items-center gap-1 lg:flex">
           {links.map((link) => (
             <button
               key={link.id}
+              type="button"
               onClick={() => scrollToSection(link.id)}
-              className="relative overflow-hidden rounded-full px-2.5 py-2 text-xs xl:px-3 xl:text-sm"
+              className={`rounded-lg px-3 py-2 text-xs transition xl:text-sm ${active === link.id ? "bg-[#172033] text-amber-300" : "text-slate-300 hover:text-[#E8ECF4]"}`}
             >
-              {active === link.id && (
-                <motion.div
-                  layoutId="activeLink"
-                  className="absolute inset-0 rounded-full border border-cyan-400/30 bg-cyan-400/15"
-                />
-              )}
-
-              <span
-                className={`relative z-10 ${
-                  active === link.id
-                    ? "text-cyan-300"
-                    : "text-gray-300 hover:text-white"
-                }`}
-              >
-                {link.name}
-              </span>
+              {link.name}
             </button>
           ))}
-
-          <motion.a
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
- 
+          <a
             href={resumeUrl}
             download
-            target="_blank"
-            rel="noopener noreferrer"
             onClick={() => trackEvent("resume_download", { source: "navbar" })}
-            className="ml-2 flex items-center gap-1.5 rounded-full bg-cyan-400 px-4 py-2.5 text-xs font-semibold text-black shadow-[0_0_24px_rgba(6,182,212,.24)] transition hover:bg-cyan-300"
+            className="ml-2 inline-flex items-center gap-2 rounded-lg bg-amber-300 px-3.5 py-2.5 text-xs font-semibold text-[#0E1420] transition hover:bg-amber-200"
           >
-            <Download size={18} />
-            Resume
-          </motion.a>
+            <Download size={15} /> CV
+          </a>
         </div>
-
-        {/* Mobile */}
 
         <button
           type="button"
-          onClick={() => setMobileOpen(!mobileOpen)}
+          onClick={() => setMobileOpen((open) => !open)}
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="rounded-xl border border-cyan-400/20 bg-white/5 p-2.5 lg:hidden"
+          className="rounded-lg border border-white/10 p-2 text-[#E8ECF4] lg:hidden"
         >
-          {mobileOpen ? (
-            <X className="text-cyan-300" />
-          ) : (
-            <Menu className="text-cyan-300" />
-          )}
+          {mobileOpen ? <X size={19} /> : <Menu size={19} />}
         </button>
       </div>
 
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
+            exit={{ opacity: 0, y: -8 }}
             id="mobile-navigation"
-            className="border-t border-cyan-400/10 bg-[#020817]/95 px-5 py-5 backdrop-blur-3xl lg:hidden"
+            className="border-t border-white/10 bg-[#0E1420] px-4 py-4 lg:hidden"
           >
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-1.5">
               {links.map((link) => (
                 <button
                   key={link.id}
+                  type="button"
                   onClick={() => scrollToSection(link.id)}
-                  className={`rounded-xl px-4 py-3 text-left ${
-                    active === link.id
-                      ? "border border-cyan-400/20 bg-cyan-400/10 text-cyan-300"
-                      : "text-gray-300 hover:bg-cyan-400/10"
-                  }`}
+                  className={`rounded-lg px-3 py-3 text-left text-sm ${active === link.id ? "bg-[#172033] text-amber-300" : "text-slate-300"}`}
                 >
                   {link.name}
                 </button>
               ))}
-
               <a
                 href={resumeUrl}
                 download
- 
-                target="_blank"
-                rel="noopener noreferrer"
                 onClick={() => trackEvent("resume_download", { source: "mobile_nav" })}
-                className="mt-2 flex items-center justify-center gap-2 rounded-full bg-cyan-400 py-2.5 text-sm font-semibold text-black"
+                className="mt-2 flex items-center justify-center gap-2 rounded-lg bg-amber-300 py-3 text-sm font-semibold text-[#0E1420]"
               >
-                <Download size={18} />
-                Resume
+                <Download size={16} /> Download CV
               </a>
             </div>
           </motion.div>
@@ -195,5 +123,4 @@ export default function Navbar() {
       </AnimatePresence>
     </motion.nav>
   );
- 
 }

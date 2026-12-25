@@ -8,7 +8,7 @@
   <a href="https://saadawy-portfolio.vercel.app"><img src="https://img.shields.io/badge/Live%20Portfolio-Visit-0A66C2?style=for-the-badge" alt="Live portfolio"></a>
   <a href="https://github.com/Saadawy-AI/portfolio/actions/workflows/ci.yml"><img src="https://github.com/Saadawy-AI/portfolio/actions/workflows/ci.yml/badge.svg?branch=main" alt="Portfolio CI"></a>
   <a href="public/cv.pdf"><img src="https://img.shields.io/badge/Resume-PDF-BD5D38?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Resume PDF"></a>
-  <a href="https://www.linkedin.com/in/muhammad-saadawy-b52b01226"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+  <a href="https://www.linkedin.com/in/muhammad-saadawy"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
   <a href="https://github.com/Saadawy-AI"><img src="https://img.shields.io/badge/GitHub-Projects-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"></a>
 </p>
 
@@ -29,7 +29,7 @@ It brings together selected projects, technical skills, training, certifications
 | Area | Focus |
 |---|---|
 | Data Engineering | ETL pipelines, orchestration, dimensional modelling, cloud lakehouse engineering, analytics |
-| Big Data | Apache Spark, distributed processing, Kafka streaming, Kubernetes, and data-lake architecture |
+| Big Data | Apache Spark, distributed processing, Kubernetes, and data-lake architecture |
 | Applied ML | Predictive modelling and deployed machine-learning applications |
 | Training and credentials | DEPI Data Engineering, Huawei Big Data Associate, NTI Machine Learning, and certificates |
 | Projects | Five selected case studies with architecture, challenges, technology stacks, repositories, and available live demos |
@@ -39,8 +39,8 @@ It brings together selected projects, technical skills, training, certifications
 
 | Project | Main focus | Technologies |
 |---|---|---|
-| [Egypt Air Quality Intelligence Platform](https://github.com/Saadawy-AI/Egypt-Air-Quality-Intelligence-Platform) | Governed air-quality data platform for Egypt's 27 governorates, with a documented Azure lakehouse target path | Python, Kafka, Airflow, Databricks, PySpark, ADLS Gen2, Delta Lake, PostgreSQL |
-| [FHVHV Distributed Kubernetes Cluster](https://github.com/Saadawy-AI/fhvhv-distributed-data-cluster) | Four-device distributed data platform for NYC trip-duration prediction | K3s, Spark, MinIO, Airflow, Kafka, PostgreSQL |
+| [Egypt Air Quality Intelligence Platform](https://github.com/Saadawy-AI/Egypt-Air-Quality-Intelligence-Platform) | Air-quality data platform designed for 27 Egyptian governorates; feed coverage varies by provider, with a documented Azure lakehouse target path | Python, Kafka, Airflow, Databricks, PySpark, ADLS Gen2, Delta Lake, PostgreSQL |
+| [FHVHV Distributed Kubernetes Cluster](https://github.com/Saadawy-AI/fhvhv-distributed-data-cluster) | Four-device distributed data platform for NYC trip-duration prediction | K3s, Spark, MinIO, Airflow, Kafka pipeline events, PostgreSQL |
 | [IKEA Shopping Analytics Platform](https://github.com/Saadawy-AI/Ikea-Shopping-Data-ML-Platform) | OLTP-to-warehouse analytics and sales forecasting | SQL Server, Python, Star Schema, XGBoost, Streamlit |
 | [Smart City Real-Time Pipeline](https://github.com/Saadawy-AI/SmartCity) | Real-time multi-topic streaming and distributed processing | Kafka, Spark Structured Streaming, Docker, Parquet |
 | [Road Collisions Prediction](https://github.com/Saadawy-AI/Road-Collisions-ML) | Road-collision severity classification | CatBoost, scikit-learn, Pandas, Streamlit |
@@ -69,6 +69,22 @@ flowchart TD
     C --> G[Project repositories]
     C --> H[Live demonstrations]
 ```
+
+## Contact form and analytics
+
+The contact form sends messages through the Vercel serverless endpoint at `/api/contact` using Resend. Add these environment variables to the Vercel project before using the form:
+
+- `RESEND_API_KEY`: Resend API key (keep it server-side; never expose it as a `VITE_*` variable).
+- `CONTACT_TO_EMAIL`: inbox that should receive enquiries.
+- `CONTACT_FROM_EMAIL`: sender address on a domain verified in Resend.
+
+Copy `.env.example` for local configuration. The form reports an unconfigured email service clearly and keeps direct email as a fallback.
+
+Vercel Web Analytics uses the HTML script integration. Enable **Web Analytics** for the production Vercel project, then deploy; the custom-event helper queues events until the script loads.
+
+## Interview preparation
+
+A representative before/after SQL Server query example for the DEPI query-tuning exercises is available in [docs/query-optimization-example.md](docs/query-optimization-example.md). The 30–40% improvement stated in the CV and site refers to training exercises, not a production workload.
 
 ## 🚀 Run locally
 
@@ -119,7 +135,7 @@ public/
 
 - **Live website:** [saadawy-portfolio.vercel.app](https://saadawy-portfolio.vercel.app/)
 - **Resume:** [public/cv.pdf](public/cv.pdf)
-- **LinkedIn:** [Muhammad Saadawy](https://www.linkedin.com/in/muhammad-saadawy-b52b01226)
+- **LinkedIn:** [Muhammad Saadawy](https://www.linkedin.com/in/muhammad-saadawy)
 - **GitHub:** [Saadawy-AI](https://github.com/Saadawy-AI)
 
 ---

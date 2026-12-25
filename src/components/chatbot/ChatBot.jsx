@@ -19,7 +19,7 @@ export default function ChatBot() {
         whileHover={{ y: -2 }}
         whileTap={{ scale: 0.97 }}
         onClick={toggle}
-        className="fixed bottom-4 right-4 z-[9999] inline-flex items-center gap-2 rounded-full border border-cyan-200/20 bg-cyan-500 px-3.5 py-3 text-xs font-bold text-slate-950 shadow-[0_8px_30px_rgba(6,182,212,0.24)] transition hover:bg-cyan-300 sm:bottom-6 sm:right-6 sm:px-4"
+        className="fixed bottom-4 right-4 z-[9999] inline-flex items-center gap-2 rounded-full border border-cyan-200/20 bg-cyan-500 px-3.5 py-3 text-xs font-bold text-slate-950 shadow-[0_8px_30px_rgba(242,184,75,0.24)] transition hover:bg-cyan-300 sm:bottom-6 sm:right-6 sm:px-4"
         aria-label={open ? "Close portfolio assistant" : "Open portfolio assistant"}
         aria-controls="portfolio-assistant-window"
         aria-expanded={open}
