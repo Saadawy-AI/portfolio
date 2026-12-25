@@ -76,9 +76,14 @@ The contact form sends messages through the Vercel serverless endpoint at `/api/
 
 - `RESEND_API_KEY`: Resend API key (keep it server-side; never expose it as a `VITE_*` variable).
 - `CONTACT_TO_EMAIL`: inbox that should receive enquiries.
-- `CONTACT_FROM_EMAIL`: sender address on a domain verified in Resend.
+- `CONTACT_FROM_EMAIL`: sender address permitted by your Resend account. For production delivery to arbitrary recipients, verify a domain in Resend and use an address on that domain.
+- `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` (optional but strongly recommended): Upstash Redis REST credentials for shared IP-based rate limiting. When configured, the endpoint allows up to five accepted contact submissions per IP per 10-minute window. If the configured rate-limit service is unavailable, the endpoint fails closed; without these two variables, rate limiting is not active.
 
-Copy `.env.example` for local configuration. The form reports an unconfigured email service clearly and keeps direct email as a fallback.
+Copy `.env.example` for local configuration. Keep all secrets server-side; never use a `VITE_*` prefix for them. The form reports an unconfigured email service clearly and keeps direct email as a fallback.
+
+### Resend sender and free hosting domain
+
+A Vercel `.vercel.app` address is a hosting URL, not a sending domain that you own or can verify in Resend. Resend's shared `onboarding@resend.dev` sender is intended for testing and may restrict recipients to the account owner or verified recipients. The current contact-form delivery test succeeded for the configured inbox, but that does not prove unrestricted delivery to every visitor. For public production enquiries, verify a domain you control in Resend and set `CONTACT_FROM_EMAIL` to an address on that verified domain. You do not need to purchase a domain just to keep the current portfolio online; until then, treat contact email as a limited test configuration.
 
 Vercel Web Analytics uses the HTML script integration. Enable **Web Analytics** for the production Vercel project, then deploy; the custom-event helper queues events until the script loads.
 
