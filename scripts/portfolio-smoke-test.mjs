@@ -73,10 +73,13 @@ assert.ok(sectionPositions.every((position) => position >= 0), "All required hom
 assert.ok(sectionPositions.every((position, index) => index === 0 || position > sectionPositions[index - 1]), "Homepage sections must keep the approved order.");
 assert.ok(nav.indexOf('{ name: "Projects", id: "projects" }') < nav.indexOf('{ name: "Experience", id: "experience" }'), "Navigation order must match homepage order.");
 assert.ok(nav.includes('"#top"') && nav.includes('startsWith("/projects/")') && !nav.includes('{ name: "Home", id: "top" }'), "Logo must return home from case studies and represent the homepage.");
+assert.ok(nav.includes('event.key === "Escape"') && nav.includes("menuButtonRef.current?.focus()"), "Mobile navigation must close with Escape and restore focus.");
 assert.ok(!nav.includes("animate={{ opacity: [0.3, 1, 0.3]"), "Navbar must not use a pulsing logo dot.");
 assert.ok(app.includes('href="#main-content"') && app.includes('id="main-content"'), "Keyboard users need a skip-to-content link.");
 assert.ok(!app.includes("ScrollProgress"), "The fixed scroll indicator must not overlap mobile content.");
 assert.ok(app.includes("ThemeProvider") && app.includes("ProjectDetails"), "Theme and project routes must be wired.");
+assert.ok(app.includes("IntersectionObserver") && app.includes("rootMargin: \"480px 0px\""), "Below-the-fold sections must wait for viewport proximity before importing their chunks.");
+assert.ok(app.includes("<NotFound />"), "Unknown routes must render a real not-found page.");
 assert.ok(exists("src/components/common/CustomCursor.jsx") && exists("src/components/common/ThemeProvider.jsx") && exists("src/pages/ProjectDetails.jsx"), "Theme and project files must exist.");
 
 const coreSkills = skills.match(/const coreSkills = \[([\s\S]*?)\n\];/)?.[1] || "";
@@ -105,9 +108,21 @@ assert.ok(html.includes('property="og:image"') && html.includes("og-image.jpg"),
 assert.ok(html.includes('name="twitter:card"'), "Twitter card metadata must be declared.");
 assert.ok(html.includes("window.vaq") && html.includes("/_vercel/insights/script.js"), "Vercel Analytics must queue events and load the tracking script.");
 assert.ok(html.includes("saadawy-theme"), "Theme pre-hydration must exist.");
-assert.ok(read("vercel.json").includes("/projects/:slug"), "Project rewrites must exist.");
+assert.ok(read("package.json").includes("prerender-project-pages.mjs"), "Production build must prerender project pages for search and social crawlers.");
+assert.ok(exists("scripts/prerender-project-pages.mjs"), "Project prerender script must exist.");
+assert.ok(read("vercel.json").includes('"trailingSlash": true'), "Project routes must resolve to generated static directories without SPA rewrites.");
+assert.ok(!read("vercel.json").includes("\"rewrites\""), "Static project HTML must not be shadowed by a root SPA rewrite.");
+const projectDetails = read("src/pages/ProjectDetails.jsx");
+assert.ok(projectDetails.includes("twitter:description") && projectDetails.includes("project-structured-data"), "Project details must keep social metadata and structured data in sync.");
+assert.ok(projectDetails.includes("Skip to project details"), "Project details need a keyboard skip link.");
 assert.ok(read("public/sitemap.xml").includes("/projects/egypt-air-quality-intelligence-platform/"), "Project page URLs must be in sitemap.");
-for(const n of ["egypt-air-quality","fhvhv-distributed-cluster","ikea-analytics","smart-city-streaming","road-collisions"])assert.ok(exists("public/images/projects/"+n+".webp"),"Missing optimized asset "+n);
+for (const name of ["egypt-air-quality","fhvhv-distributed-cluster","ikea-analytics","smart-city-streaming","road-collisions"]) {
+  assert.ok(exists("public/images/projects/"+name+".webp"), "Missing optimized project asset "+name);
+}
+for (const slug of ["egypt-air-quality-intelligence-platform","distributed-kubernetes-cluster-for-nyc-fhvhv-trip-duration-prediction","ikea-shopping-analytics-platform","smart-city-real-time-pipeline","road-collisions-prediction"]) {
+  assert.ok(exists("public/images/social/"+slug+".jpg"), "Missing social preview image "+slug);
+}
+assert.ok(exists("scripts/generate-social-images.py"), "Social preview image generation must be reproducible.");
 assert.ok(!html.includes("muhammad-saadawy-b52b01226"), "Portfolio metadata must use one LinkedIn URL.");
 assert.ok(about.includes("Minia National University"), "Education name must be consistent in the About section.");
 
@@ -129,4 +144,4 @@ for (const path of requiredAssets) {
   assert.ok(exists(path), "Required asset is missing: " + path);
 }
 
-console.log("Portfolio smoke checks passed: verified project content, interactive pipeline, navigation, evidence-linked skills, contact API, analytics bootstrap, SEO, and assets.");
+console.log("Portfolio smoke checks passed: verified project content, navigation and accessibility, viewport-based loading, contact API, analytics, static SEO prerender configuration, and assets.");

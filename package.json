@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender-project-pages.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "test:portfolio": "node scripts/contact-api-test.mjs && node scripts/portfolio-smoke-test.mjs"

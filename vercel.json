@@ -3,14 +3,5 @@
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "rewrites": [
-    {
-      "source": "/projects/:slug",
-      "destination": "/"
-    },
-    {
-      "source": "/projects/:slug/",
-      "destination": "/"
-    }
-  ]
+  "trailingSlash": true
 }

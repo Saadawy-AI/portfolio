@@ -1,0 +1,147 @@
+import assert from "node:assert/strict";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import projects from "../src/data/projects.js";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const DIST = path.join(ROOT, "dist");
+const SITE_URL = "https://saadawy-portfolio.vercel.app";
+
+function escapeHtml(value = "") {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function setMeta(html, attribute, key, content) {
+  const pattern = new RegExp("<meta\\s+[^>]*\\b" + attribute + "=['\"]" + key + "['\"][^>]*>", "i");
+  const tag = '<meta ' + attribute + '="' + escapeHtml(key) + '" content="' + escapeHtml(content) + '" />';
+  return pattern.test(html) ? html.replace(pattern, tag) : html.replace("</head>", "  " + tag + "\n</head>");
+}
+
+function setCanonical(html, url) {
+  const tag = '<link rel="canonical" href="' + escapeHtml(url) + '" />';
+  const pattern = /<link\s+[^>]*rel=["']canonical["'][^>]*>/i;
+  return pattern.test(html) ? html.replace(pattern, tag) : html.replace("</head>", "  " + tag + "\n</head>");
+}
+
+function projectStructuredData(project, url) {
+  const payload = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: project.title,
+    headline: project.title,
+    description: project.impact,
+    url,
+    image: SITE_URL + "/images/social/" + project.slug + ".jpg",
+    author: {
+      "@type": "Person",
+      name: "Muhammad Mostafa Saadawy",
+      url: SITE_URL,
+    },
+    keywords: project.stack.join(", "),
+    learningResourceType: "Engineering project case study",
+    codeRepository: project.github,
+  };
+  return JSON.stringify(payload).replaceAll("<", "\\u003c");
+}
+
+function projectFallback(project) {
+  const flow = (project.flow || []).map((step) => "<li>" + escapeHtml(step) + "</li>").join("");
+  const highlights = (project.highlights || []).map((item) => "<li>" + escapeHtml(item) + "</li>").join("");
+  const challenges = (project.challenges || []).map((item) => "<li>" + escapeHtml(item) + "</li>").join("");
+  return '<div id="root">' +
+    "<main><article>" +
+    '<a href="/">Muhammad Saadawy · Data Engineering</a>' +
+    "<p>" + escapeHtml(project.category) + "</p>" +
+    "<h1>" + escapeHtml(project.title) + "</h1>" +
+    "<p>" + escapeHtml(project.impact) + "</p>" +
+    '<img src="' + escapeHtml(project.image) + '" alt="' + escapeHtml(project.title) + ' project visual" width="1200" height="700" />' +
+    "<h2>Problem</h2><p>" + escapeHtml(project.problem) + "</p>" +
+    "<h2>Solution</h2><p>" + escapeHtml(project.solution) + "</p>" +
+    "<h2>Architecture</h2><p>" + escapeHtml(project.architecture) + "</p>" +
+    "<h2>Pipeline flow</h2><ol>" + flow + "</ol>" +
+    "<h2>Engineering challenges</h2><ul>" + challenges + "</ul>" +
+    "<h2>Key highlights</h2><ul>" + highlights + "</ul>" +
+    "<h2>Dataset and implementation</h2><p>" + escapeHtml(project.dataset) + "</p>" +
+    '<p><a href="' + escapeHtml(project.github) + '">View source code on GitHub</a></p>' +
+    (project.demo ? '<p><a href="' + escapeHtml(project.demo) + '">' + escapeHtml(project.demoLabel || "Open demo") + "</a></p>" : "") +
+    "</article></main></div>";
+}
+
+function notFoundFallback() {
+  return '<div id="root"><main><h1>Page not found</h1><p>The page you requested is unavailable.</p><a href="/">Return to the portfolio homepage</a></main></div>';
+}
+
+const template = await readFile(path.join(DIST, "index.html"), "utf8");
+assert.ok(template.includes('<div id="root"></div>'), "The built Vite entry point must contain the React root.");
+
+const slugs = new Set();
+for (const project of projects) {
+  assert.ok(project.slug && !slugs.has(project.slug), "Project slug must be present and unique: " + project.slug);
+  slugs.add(project.slug);
+  assert.ok(project.title && project.impact && project.image && project.github, "Project SEO fields are incomplete: " + project.slug);
+
+  const url = SITE_URL + "/projects/" + project.slug + "/";
+  const description = project.impact.slice(0, 300);
+  let html = template;
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>" + escapeHtml(project.title) + " | Muhammad Saadawy</title>");
+  html = setMeta(html, "name", "description", description);
+  html = setMeta(html, "name", "robots", "index, follow");
+  html = setMeta(html, "property", "og:type", "article");
+  html = setMeta(html, "property", "og:title", project.title + " | Muhammad Saadawy");
+  html = setMeta(html, "property", "og:description", description);
+  const socialImage = SITE_URL + "/images/social/" + project.slug + ".jpg";
+  html = setMeta(html, "property", "og:image", socialImage);
+  html = setMeta(html, "property", "og:image:type", "image/jpeg");
+  html = setMeta(html, "property", "og:image:width", "1200");
+  html = setMeta(html, "property", "og:image:height", "630");
+  html = setMeta(html, "property", "og:image:alt", project.title + " project visual");
+  html = setMeta(html, "property", "og:url", url);
+  html = setMeta(html, "name", "twitter:card", "summary_large_image");
+  html = setMeta(html, "name", "twitter:title", project.title + " | Muhammad Saadawy");
+  html = setMeta(html, "name", "twitter:description", description);
+  html = setMeta(html, "name", "twitter:image", socialImage);
+  html = setCanonical(html, url);
+  html = html.replace("</head>", '  <script type="application/ld+json" id="project-structured-data">' + projectStructuredData(project, url) + "</script>\n</head>");
+  html = html.replace('<div id="root"></div>', projectFallback(project));
+
+  const outputDirectory = path.join(DIST, "projects", project.slug);
+  await mkdir(outputDirectory, { recursive: true });
+  const output = path.join(outputDirectory, "index.html");
+  await writeFile(output, html);
+  const saved = await readFile(output, "utf8");
+  assert.ok(saved.includes("<title>" + escapeHtml(project.title) + " | Muhammad Saadawy</title>"), "Project title missing from prerender: " + project.slug);
+  assert.ok(saved.includes('<link rel="canonical" href="' + url + '" />'), "Canonical URL missing from prerender: " + project.slug);
+  assert.ok(saved.includes('id="project-structured-data"'), "Project structured data missing: " + project.slug);
+  assert.ok(saved.includes(escapeHtml(project.architecture)), "Project content missing from prerender: " + project.slug);
+  console.log("Prerendered " + project.slug);
+}
+
+const lastmod = new Date().toISOString().slice(0, 10);
+const sitemapEntries = [
+  { url: SITE_URL + "/", priority: "1.0" },
+  ...projects.map((project, index) => ({
+    url: SITE_URL + "/projects/" + project.slug + "/",
+    priority: index === 0 ? "0.9" : "0.8",
+  })),
+];
+const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  sitemapEntries.map((entry) => "  <url><loc>" + entry.url + "</loc><lastmod>" + lastmod + "</lastmod><priority>" + entry.priority + "</priority></url>").join("\n") +
+  "\n</urlset>\n";
+await writeFile(path.join(DIST, "sitemap.xml"), sitemap);
+
+let notFound = template.replace(/<title>[\s\S]*?<\/title>/i, "<title>Page not found | Muhammad Saadawy</title>");
+notFound = notFound.replace(/<link\s+[^>]*rel=["']canonical["'][^>]*>/i, "");
+notFound = setMeta(notFound, "name", "description", "The requested page could not be found. Return to Muhammad Saadawy's Data Engineering portfolio.");
+notFound = notFound.replace('<div id="root"></div>', notFoundFallback());
+notFound = setMeta(notFound, "name", "robots", "noindex, follow");
+assert.ok(!notFound.includes('rel="canonical"'), "The 404 page must not claim the homepage as its canonical URL.");
+await writeFile(path.join(DIST, "404.html"), notFound);
+
+console.log("SEO prerender complete: " + projects.length + " project pages, sitemap (" + lastmod + "), and 404 page.");

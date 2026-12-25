@@ -29,9 +29,37 @@ export default function ProjectDetails({ slug }) {
     setMeta("property", "og:type", "article");
     setMeta("property", "og:title", `${project.title} | Muhammad Saadawy`);
     setMeta("property", "og:description", project.impact);
-    setMeta("property", "og:image", project.image.startsWith("http") ? project.image : `https://saadawy-portfolio.vercel.app${project.image}`);
+    const socialImage = `https://saadawy-portfolio.vercel.app/images/social/${project.slug}.jpg`;
+    setMeta("property", "og:image", socialImage);
+    setMeta("property", "og:image:type", "image/jpeg");
+    setMeta("property", "og:image:width", "1200");
+    setMeta("property", "og:image:height", "630");
     setMeta("property", "og:url", pageUrl);
+    setMeta("property", "og:image:alt", `${project.title} project visual`);
     setMeta("name", "twitter:card", "summary_large_image");
+    setMeta("name", "twitter:title", `${project.title} | Muhammad Saadawy`);
+    setMeta("name", "twitter:description", project.impact);
+    setMeta("name", "twitter:image", socialImage);
+    const structuredData = {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      name: project.title,
+      headline: project.title,
+      description: project.impact,
+      url: pageUrl,
+      image: socialImage,
+      author: { "@type": "Person", name: "Muhammad Mostafa Saadawy", url: "https://saadawy-portfolio.vercel.app/" },
+      keywords: project.stack.join(", "),
+      codeRepository: project.github,
+    };
+    let structuredDataElement = document.getElementById("project-structured-data");
+    if (!structuredDataElement) {
+      structuredDataElement = document.createElement("script");
+      structuredDataElement.id = "project-structured-data";
+      structuredDataElement.type = "application/ld+json";
+      document.head.appendChild(structuredDataElement);
+    }
+    structuredDataElement.textContent = JSON.stringify(structuredData);
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement("link");
@@ -62,9 +90,10 @@ export default function ProjectDetails({ slug }) {
 
   return (
     <>
+      <a href="#project-content" className="sr-only z-[100002] rounded-lg bg-amber-300 px-4 py-2 font-semibold text-[#0E1420] focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to project details</a>
       <CustomCursor />
       <Navbar />
-      <main className="min-w-0 px-4 pb-16 pt-28 sm:px-6">
+      <main id="project-content" className="min-w-0 px-4 pb-16 pt-28 sm:px-6">
         <article className="mx-auto max-w-5xl">
           <a href="/#projects" className="inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-amber-300"><FiArrowLeft /> All projects</a>
           <header className="mt-8 max-w-4xl">

@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import Hero from "./components/sections/Hero";
@@ -30,9 +30,31 @@ function SectionFallback() {
 }
 
 function DeferredSection({ children }) {
+  const sectionRef = useRef(null);
+  const [shouldLoad, setShouldLoad] = useState(
+    () => typeof window !== "undefined" && !("IntersectionObserver" in window)
+  );
+
+  useEffect(() => {
+    const node = sectionRef.current;
+    if (!node || !("IntersectionObserver" in window)) return undefined;
+
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        setShouldLoad(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "480px 0px" });
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <SectionWrapper>
-      <Suspense fallback={<SectionFallback />}>{children}</Suspense>
+      <div ref={sectionRef} aria-busy={!shouldLoad}>
+        {shouldLoad ? <Suspense fallback={<SectionFallback />}>{children}</Suspense> : <SectionFallback />}
+      </div>
     </SectionWrapper>
   );
 }
@@ -63,10 +85,26 @@ function PortfolioHome() {
   );
 }
 
+function NotFound() {
+  return (
+    <>
+      <Navbar />
+      <main id="main-content" className="mx-auto flex min-h-[70vh] max-w-4xl flex-col items-start justify-center px-5 pt-24">
+        <p className="text-sm font-semibold text-amber-300">404 · PAGE NOT FOUND</p>
+        <h1 className="mt-3 text-3xl font-bold text-white">This page is unavailable.</h1>
+        <a href="/" className="mt-6 inline-flex items-center gap-2 rounded-lg bg-amber-300 px-4 py-3 text-sm font-semibold text-[#0E1420]">Back to portfolio</a>
+      </main>
+      <Footer />
+    </>
+  );
+}
+
 function RoutedContent() {
-  const match = window.location.pathname.match(/^\/projects\/([^/]+)\/?$/);
+  const pathname = window.location.pathname;
+  const match = pathname.match(/^\/projects\/([^/]+)\/?$/);
   if (match) return <ProjectDetails slug={decodeURIComponent(match[1])} />;
-  return <PortfolioHome />;
+  if (pathname === "/" || pathname === "/index.html") return <PortfolioHome />;
+  return <NotFound />;
 }
 
 export default function App() {

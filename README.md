@@ -53,8 +53,10 @@ It brings together selected projects, technical skills, training, certifications
 | Styling | Tailwind CSS |
 | Animation | Framer Motion |
 | Icons | Lucide React, React Icons |
-| Navigation | Responsive anchor navigation with active-section tracking |
-| Code quality | ESLint |
+| Navigation | Responsive anchor navigation, independent project URLs, and a dedicated not-found page |
+| Rendering and performance | Static HTML prerendering for project case studies, viewport-triggered section chunks, and optimized WebP screenshots |
+| SEO | Per-project canonical URLs, Open Graph / Twitter cards, CreativeWork structured data, sitemap, and robots.txt |
+| Code quality | ESLint and automated smoke tests |
 | Package manager | npm |
 
 ## 🗺️ Application structure
@@ -118,7 +120,7 @@ npm run build
 npm run preview
 ```
 
-The production-ready static site is generated in `dist/`.
+The production-ready static site is generated in `dist/`. The build also creates a crawlable HTML entry for each project at `dist/projects/<slug>/index.html`, project-specific social and canonical metadata, a `CreativeWork` JSON-LD block, a dated sitemap, and a custom 404 page. Below-the-fold sections are imported only when they approach the viewport.
 
 ## 📁 Source layout
 
