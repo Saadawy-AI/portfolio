@@ -49,7 +49,7 @@ assert.ok(projectData.includes("coverage vary by provider"), "Governorate platfo
 
 assert.ok(projectUi.includes('import projects from "../../data/projects"'), "Project cards must use canonical project data.");
 assert.ok(!projectUi.includes("const projects = ["), "Project descriptions must not be duplicated in the UI component.");
-assert.ok(projectUi.includes("project.flow?.length"), "Project details must render pipeline flow.");
+assert.ok(projectUi.includes("selectedProject.flow?.length") && projectUi.includes("selectedProject.flow.map"), "Project details must render the selected project pipeline flow.");
 assert.ok(projectUi.includes('aria-modal="true"'), "Project details must expose an accessible dialog.");
 assert.ok(projectUi.includes("getFocusable"), "Project modal must trap keyboard focus.");
 assert.ok(projectUi.includes('event.key === "Escape"'), "Project modal must close with Escape.");
