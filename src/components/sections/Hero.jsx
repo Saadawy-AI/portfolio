@@ -63,7 +63,7 @@ export default function Hero() {
 
           <div className="mt-7 flex items-center gap-4 text-gray-400">
             <a href="https://github.com/Saadawy-AI" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="transition hover:text-cyan-200"><FaGithub size={19} /></a>
-            <a href="https://www.linkedin.com/in/muhammad-saadawy/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className="transition hover:text-cyan-200"><FaLinkedin size={19} /></a>
+            <a href="https://www.linkedin.com/in/muhammad-saadawy" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className="transition hover:text-cyan-200"><FaLinkedin size={19} /></a>
             <a href="mailto:elsameenm@gmail.com" aria-label="Email Muhammad" className="transition hover:text-cyan-200"><MdEmail size={20} /></a>
           </div>
         </motion.div>
