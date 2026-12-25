@@ -1,6 +1,6 @@
 import projects from "../data/projects";
 
-const LINKEDIN = "https://www.linkedin.com/in/muhammad-saadawy/";
+const LINKEDIN = "https://www.linkedin.com/in/muhammad-saadawy";
 const EMAIL = "elsameenm@gmail.com";
 
 const experience = [
