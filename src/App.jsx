@@ -2,19 +2,18 @@ import { lazy, Suspense } from "react";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import Hero from "./components/sections/Hero";
-import ScrollProgress from "./components/common/ScrollProgress";
 import SectionWrapper from "./components/common/SectionWrapper";
 
-const About = lazy(() => import("./components/sections/About"));
-const Skills = lazy(() => import("./components/sections/Skills"));
-const Experience = lazy(() => import("./components/sections/Experience"));
 const Projects = lazy(() => import("./components/sections/Projects"));
+const Experience = lazy(() => import("./components/sections/Experience"));
+const Skills = lazy(() => import("./components/sections/Skills"));
+const About = lazy(() => import("./components/sections/About"));
 const Certifications = lazy(() => import("./components/sections/Certifications"));
 const Contact = lazy(() => import("./components/sections/Contact"));
 const ChatBot = lazy(() => import("./components/chatbot/ChatBot"));
 
 function SectionFallback() {
-  return <div aria-hidden="true" className="min-h-56" />;
+  return <div aria-hidden="true" className="min-h-40" />;
 }
 
 function DeferredSection({ children }) {
@@ -28,47 +27,24 @@ function DeferredSection({ children }) {
 export default function App() {
   return (
     <>
-      <ScrollProgress />
       <a
         href="#main-content"
-        className="sr-only z-[100002] rounded-lg bg-cyan-400 px-4 py-2 font-semibold text-black focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        className="sr-only z-[100002] rounded-lg bg-amber-300 px-4 py-2 font-semibold text-[#0E1420] focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
       >
         Skip to main content
       </a>
       <Navbar />
-
       <main id="main-content" className="relative">
         <Hero />
-
-        <DeferredSection>
-          <Projects />
-        </DeferredSection>
-
-        <DeferredSection>
-          <Experience />
-        </DeferredSection>
-
-        <DeferredSection>
-          <Skills />
-        </DeferredSection>
-
-        <DeferredSection>
-          <About />
-        </DeferredSection>
-
-        <DeferredSection>
-          <Certifications />
-        </DeferredSection>
-
-        <DeferredSection>
-          <Contact />
-        </DeferredSection>
+        <DeferredSection><Projects /></DeferredSection>
+        <DeferredSection><Experience /></DeferredSection>
+        <DeferredSection><Skills /></DeferredSection>
+        <DeferredSection><About /></DeferredSection>
+        <DeferredSection><Certifications /></DeferredSection>
+        <DeferredSection><Contact /></DeferredSection>
       </main>
-
       <Footer />
-      <Suspense fallback={null}>
-        <ChatBot />
-      </Suspense>
+      <Suspense fallback={null}><ChatBot /></Suspense>
     </>
   );
 }
