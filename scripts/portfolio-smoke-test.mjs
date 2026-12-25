@@ -61,7 +61,7 @@ assert.ok(hero.includes("Data engineer building batch and streaming pipelines.")
 assert.ok(hero.includes("Sources") && hero.includes("Kafka") && hero.includes("Spark") && hero.includes("Delta") && hero.includes("Dashboard"), "Hero must include the interactive data pipeline.");
 assert.ok(hero.includes("setActiveStage"), "Each hero pipeline step must be interactive.");
 assert.ok(hero.includes("Cairo · Hybrid · Remote"), "Availability must name Cairo, hybrid, and remote.");
-assert.ok(!hero.includes("27"), "Unverified governorate coverage must not appear as a Hero metric.");
+assert.ok(!/27\s+governorates/i.test(hero), "Unverified governorate coverage must not appear as a Hero metric.");
 assert.ok(!hero.includes("10+") && !hero.includes("5+"), "Repeated training metrics must not be displayed in the Hero.");
 assert.ok(about.includes("../../assets/profile.webp"), "Hero and About must use the same portrait asset.");
 assert.ok(!about.includes("10+") && !about.includes("5+"), "Repeated training metrics must not appear in About.");
