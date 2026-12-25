@@ -1,12 +1,11 @@
 @import "tailwindcss";
 
-/* amber accent: remaps the cyan utilities */
 @theme {
-  --color-cyan-100: #fdf0d5;
-  --color-cyan-200: #fadfa6;
-  --color-cyan-300: #f7cc75;
-  --color-cyan-400: #f2b84b;
-  --color-cyan-500: #e3a232;
+  --color-cyan-100: #FFF4D6;
+  --color-cyan-200: #FCE6B0;
+  --color-cyan-300: #F8D486;
+  --color-cyan-400: #F2B84B;
+  --color-cyan-500: #DDA43B;
 }
 
 :root {
@@ -17,10 +16,12 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+* { box-sizing: border-box; }
+
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
-  background: #050816;
+  scroll-padding-top: 5.2rem;
+  background: #0E1420;
 }
 
 body {
@@ -28,69 +29,38 @@ body {
   min-width: 320px;
   padding: 0;
   overflow-x: hidden;
-  background:
-    radial-gradient(ellipse at 12% 0%, rgba(8, 145, 178, 0.08), transparent 32rem),
-    #050816;
-  color: white;
-  font-family: "DM Sans", sans-serif;
+  background: #0E1420;
+  color: #E8ECF4;
+  font-family: "IBM Plex Sans", sans-serif;
   line-height: 1.6;
-  cursor: auto;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: "Space Grotesk", "Inter", sans-serif;
+h1, h2, h3, h4, h5, h6 {
+  font-family: "IBM Plex Sans", sans-serif;
   letter-spacing: -0.025em;
 }
 
-* {
-  box-sizing: border-box;
+code, pre, kbd, samp, .font-mono {
+  font-family: "IBM Plex Mono", monospace;
 }
 
-a,
-button {
-  -webkit-tap-highlight-color: transparent;
-}
+a, button { -webkit-tap-highlight-color: transparent; }
 
 :focus-visible {
-  outline: 2px solid #f7cc75;
-  outline-offset: 4px;
+  outline: 2px solid #F2B84B;
+  outline-offset: 3px;
 }
 
-::selection {
-  background: #f2b84b;
-  color: #000;
-}
+::selection { background: #F2B84B; color: #0E1420; }
 
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #0b1120;
-}
-
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(#f2b84b, #c08457);
-  border-radius: 999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(#f7cc75, #e3c15a);
-}
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0E1420; }
+::-webkit-scrollbar-thumb { background: #536174; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #F2B84B; }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
