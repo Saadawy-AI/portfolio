@@ -16,8 +16,11 @@ async function enforceRateLimit(req) {
   const redisUrl = process.env.UPSTASH_REDIS_REST_URL;
   const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN;
 
-  // Keep existing deployments functional until shared rate-limit storage is configured.
-  if (!redisUrl || !redisToken) return { configured: false, limited: false };
+  // Rate limiting is explicitly disabled only when neither credential is configured.
+  if (!redisUrl && !redisToken) return { configured: false, limited: false };
+  if (!redisUrl || !redisToken) {
+    throw new Error("Both Upstash Redis REST credentials must be configured.");
+  }
 
   let endpoint;
   try {
