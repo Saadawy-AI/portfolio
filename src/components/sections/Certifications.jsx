@@ -1,234 +1,91 @@
 import { motion } from "framer-motion";
-import depiImg from "../../assets/certificates/depi-achievement.png";
-import huaweiImg from "../../assets/certificates/huawei-big-data-associate.png";
-import ntiImg from "../../assets/certificates/NTI Certification.jpg";
-import topPerformerImg from "../../assets/certificates/top-performer.png";
+import { FaAward } from "react-icons/fa";
 
 const certifications = [
   {
-    title: "Microsoft Data Engineer",
-    issuer: "Digital Egypt Pioneers Program (DEPI) · MCIT",
-    date: "Jun – Dec 2025",
-    subtitle: "Certificate of Achievement",
-    description:
-      "Completed a six-month Data Engineering track covering data integration, ETL pipelines, dimensional modeling, data warehousing, distributed processing, and Microsoft Azure analytics services through practical projects.",
-    tech: [
-      "Data Engineering",
-      "ETL Pipelines",
-      "Star Schema",
-      "Apache Spark",
-      "Kafka",
-      "Airflow",
-      "Azure",
-    ],
-    badge: "🚀",
-    featured: true,
-    image: depiImg,
-    link: "https://github.com/Saadawy-AI/Certifications/blob/main/02_DEPI_Microsoft_Data_Engineer_Certificate_of_Achievement.pdf",
+    title: "Huawei Big Data Associate",
+    issuer: "Huawei ICT Academy / NTI",
+    date: "4–30 Aug 2026",
+    note: "80 training hours · 95% score",
+    href: "https://github.com/Saadawy-AI/Certifications/blob/main/09_Huawei_Big_Data_Associate_Certificate.pdf",
   },
   {
-    title: "Huawei Big Data Associate",
-    issuer: "Huawei ICT Academy-Egypt",
-    date: "August 2026",
-    subtitle: "Certificate of Completion",
-    status: "Completed",
-    description:
-      "Completed practical Big Data training covering distributed storage, batch and stream processing, querying, and core Hadoop ecosystem technologies, supported by hands-on exercises and a graduation project.",
-    tech: [
-      "Hadoop",
-      "HDFS",
-      "MapReduce",
-      "YARN",
-      "Spark",
-      "Flink",
-      "Kafka",
-      "Hive",
-      "HBase",
-    ],
-    badge: "🏆",
-    image: huaweiImg,
-    link: "https://github.com/Saadawy-AI/Certifications/blob/main/09_Huawei_Big_Data_Associate_Certificate.pdf",
+    title: "Microsoft Data Engineer",
+    issuer: "DEPI · MCIT",
+    date: "Jun–Dec 2025",
+    note: "Certificate of Achievement",
+    href: "https://github.com/Saadawy-AI/Certifications/blob/main/02_DEPI_Microsoft_Data_Engineer_Certificate_of_Achievement.pdf",
   },
   {
     title: "Machine Learning for Data Analysis",
-    issuer: "National Telecommunication Institute (NTI)",
-    date: "Aug – Sep 2025",
-    subtitle: "Certificate of Achievement",
-    description:
-      "Completed practical training in data analysis and applied machine learning, with work across data preparation, feature engineering, model development, and evaluation.",
-    tech: [
-      "Machine Learning",
-      "Data Analysis",
-      "Python",
-      "Scikit-learn",
-      "Predictive Modeling",
-    ],
-    badge: "📊",
-    image: ntiImg,
-    link: "https://github.com/Saadawy-AI/Certifications/blob/main/03_NTI_Machine_Learning_for_Data_Analysis_Certificate_of_Achievement.pdf",
+    issuer: "National Telecommunication Institute",
+    date: "Aug–Sep 2025",
+    note: "92% course score",
+    href: "https://github.com/Saadawy-AI/Certifications/blob/main/03_NTI_Machine_Learning_for_Data_Analysis_Certificate_of_Achievement.pdf",
   },
   {
     title: "DEPI Top Performer Recognition",
-    issuer: "Ministry of Communications and Information Technology (Egypt)",
+    issuer: "MCIT · Egypt",
     date: "2025",
-    subtitle: "Top-Performing Student Recognition",
-    description:
-      "Recognized among the top-performing students in the DEPI Microsoft Data Engineer track across my governorate for strong performance and commitment throughout the program.",
-    tech: ["Recognition", "DEPI", "Data Engineering", "Achievement"],
-    badge: "🏅",
-    image: topPerformerImg,
-    link: "https://github.com/Saadawy-AI/Certifications/blob/main/01_DEPI_Microsoft_Data_Engineer_Top_Performer_Recognition.pdf",
+    note: "Top-Performing Student Recognition",
+    href: "https://github.com/Saadawy-AI/Certifications/blob/main/01_DEPI_Microsoft_Data_Engineer_Top_Performer_Recognition.pdf",
+  },
+  {
+    title: "Business English Track",
+    issuer: "DEPI",
+    date: "2025",
+    note: "Certified",
+    href: "https://github.com/Saadawy-AI/Certifications/blob/main/04_DEPI_English_Business_Track_Certified.pdf",
+  },
+  {
+    title: "Clean Code",
+    issuer: "Mahara-Tech · ITI",
+    date: "2026",
+    note: "Course certificate",
+    href: "https://github.com/Saadawy-AI/Certifications/blob/main/06_Mahara_Tech_Clean_Code_Certificate.pdf",
   },
 ];
 
 export default function Certifications() {
   return (
-    <section
-      id="certifications"
-      className="relative overflow-hidden px-5 py-24 sm:px-6 sm:py-28"
-    >
-      <div className="pointer-events-none absolute right-0 top-20 h-[400px] w-[400px] rounded-full bg-cyan-500/10 blur-[140px]" />
-      <div className="pointer-events-none absolute bottom-0 left-0 h-[300px] w-[300px] rounded-full bg-blue-500/[0.07] blur-[130px]" />
+    <section id="certifications" className="px-4 py-16 sm:px-6 sm:py-20">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-8 max-w-2xl">
+          <p className="mb-2 text-xs font-semibold tracking-[0.12em] text-amber-300">CERTIFICATIONS</p>
+          <h2 className="text-3xl font-semibold tracking-tight text-[#E8ECF4] sm:text-4xl">Training backed by credentials.</h2>
+          <p className="mt-3 text-sm leading-6 text-slate-400">Selected professional and technical certificates, with links to the source documents.</p>
+        </div>
 
-      <div className="relative mx-auto max-w-6xl">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="mb-12 text-center"
-        >
-          <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.28em] text-cyan-400">
-            Certifications & Achievements
-          </p>
-          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Learning Backed by Credentials
-          </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-gray-400">
-            Focused first on Data Engineering, strengthened by Big Data
-            foundations, and complemented by applied Machine Learning.
-          </p>
-        </motion.div>
-
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {certifications.map((item, index) => (
             <motion.article
               key={item.title}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: index * 0.08 }}
               viewport={{ once: true }}
-              whileHover={{ y: -6 }}
-              className={`group overflow-hidden rounded-2xl border bg-[#08111f]/90 p-5 backdrop-blur-xl transition duration-300 hover:border-cyan-400/30 hover:shadow-[0_16px_48px_rgba(242,184,75,0.07)] sm:p-6 ${item.featured ? "border-cyan-400/25 ring-1 ring-cyan-400/10" : "border-white/10"}`}
+              transition={{ duration: 0.25, delay: Math.min(index * 0.025, 0.12) }}
+              className="flex min-h-[150px] flex-col rounded-xl border border-white/10 bg-[#172033] p-4 transition hover:border-amber-300/30"
             >
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-400/15 bg-cyan-400/[0.08] text-xl">
-                    {item.badge}
-                  </div>
-                  <div>
-                    <h3 className="text-base font-bold leading-snug text-white sm:text-lg">{item.title}</h3>
-                    <p className="mt-1 text-xs text-cyan-300">{item.subtitle}</p>
-                  </div>
+              <div className="flex items-start gap-3">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-amber-300/20 bg-amber-300/[0.08] text-amber-300">
+                  <FaAward />
                 </div>
-                {item.featured && (
-                  <span className="shrink-0 rounded-full border border-cyan-400/25 bg-cyan-400/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-cyan-200">
-                    Core Focus
-                  </span>
-                )}
-                {item.status && (
-                  <span className="shrink-0 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-200">
-                    {item.status}
-                  </span>
-                )}
+                <div className="min-w-0">
+                  <h3 className="text-sm font-semibold leading-5 text-[#E8ECF4]">{item.title}</h3>
+                  <p className="mt-1 text-xs text-slate-400">{item.issuer}</p>
+                </div>
               </div>
-
-              <div className="mt-5 overflow-hidden rounded-xl border border-white/10">
-                {item.image ? (
-                  <div className="bg-white/95">
-                    <img
-                      src={item.image}
-                      alt={`${item.title} certificate preview`}
-                      loading="lazy"
-                      className="h-48 w-full object-contain p-3 sm:h-56"
-                    />
-                  </div>
-                ) : (
-                  <div className="relative flex h-56 flex-col justify-between overflow-hidden bg-[radial-gradient(circle_at_85%_15%,rgba(239,68,68,0.24),transparent_35%),linear-gradient(135deg,#101827_0%,#1f2937_55%,#111827_100%)] p-6 sm:h-64 sm:p-8">
-                    <div className="absolute -right-12 -top-16 h-52 w-52 rounded-full border border-red-300/15" />
-                    <div className="absolute -right-5 -top-9 h-40 w-40 rounded-full border border-red-300/15" />
-                    <div className="relative flex items-center gap-2 text-sm font-black tracking-[0.28em] text-white">
-                      <span className="h-2 w-2 rounded-full bg-red-400" />
-                      {item.brand}
-                    </div>
-                    <div className="relative">
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-red-200">
-                        Big Data Certification
-                      </p>
-                      <p className="mt-2 max-w-sm text-3xl font-black leading-tight text-white sm:text-4xl">
-                        BIG DATA
-                        <span className="block text-red-300">ASSOCIATE</span>
-                      </p>
-                      <div className="mt-5 flex items-center justify-between border-t border-white/15 pt-4">
-                        <span className="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-300">
-                          Completed
-                        </span>
-                        <span className="text-xs font-medium text-gray-300">
-                          AUGUST 2026
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              <div className="mt-4 flex flex-wrap items-center gap-2 text-[11px]">
-                <span className="rounded-full border border-cyan-400/20 bg-cyan-400/[0.08] px-3 py-1.5 text-cyan-200">
-                  {item.date}
-                </span>
-                <span className="text-gray-400">{item.issuer}</span>
-              </div>
-
-              <p className="mt-4 text-xs leading-6 text-gray-400 sm:text-sm">
-                {item.description}
-              </p>
-
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {item.tech.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-1 text-[10px] text-gray-400"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-
-              <a
-                href={item.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center justify-center gap-2 rounded-full border border-cyan-400/25 px-4 py-2 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-400/10"
-              >
-                View credential <span aria-hidden="true">↗</span>
+              <p className="mt-4 text-xs text-slate-300">{item.date} · {item.note}</p>
+              <a href={item.href} target="_blank" rel="noopener noreferrer" className="mt-auto pt-4 text-xs font-semibold text-amber-300 hover:text-amber-200">
+                View credential ↗
               </a>
             </motion.article>
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-center gap-3 text-center">
-          <p className="text-sm text-gray-400">
-            Explore the complete collection of professional and technical credentials.
-          </p>
-          <a
-            href="https://github.com/Saadawy-AI/Certifications"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 transition hover:text-white"
-          >
-            Explore all certificates <span aria-hidden="true">→</span>
-          </a>
-        </div>
+        <a href="https://github.com/Saadawy-AI/Certifications" target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex text-sm font-semibold text-amber-300 hover:text-amber-200">
+          Explore all certificates →
+        </a>
       </div>
     </section>
   );
