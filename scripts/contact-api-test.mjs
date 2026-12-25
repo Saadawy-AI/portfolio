@@ -32,6 +32,8 @@ const originalEnv = {
   key: process.env.RESEND_API_KEY,
   to: process.env.CONTACT_TO_EMAIL,
   from: process.env.CONTACT_FROM_EMAIL,
+  redisUrl: process.env.UPSTASH_REDIS_REST_URL,
+  redisToken: process.env.UPSTASH_REDIS_REST_TOKEN,
 };
 const originalFetch = globalThis.fetch;
 
@@ -39,6 +41,8 @@ try {
   delete process.env.RESEND_API_KEY;
   delete process.env.CONTACT_TO_EMAIL;
   delete process.env.CONTACT_FROM_EMAIL;
+  delete process.env.UPSTASH_REDIS_REST_URL;
+  delete process.env.UPSTASH_REDIS_REST_TOKEN;
 
   const method = await invoke("GET");
   assert.equal(method.statusCode, 405);
@@ -100,13 +104,53 @@ try {
   });
   assert.equal(rejected.statusCode, 502);
 
-  console.log("Contact API tests passed: method, validation, honeypot, configuration, delivery, and provider failure.");
+  // Shared Upstash rate limit: five requests pass; the sixth is rejected before email delivery.
+  process.env.UPSTASH_REDIS_REST_URL = "https://example.upstash.io";
+  process.env.UPSTASH_REDIS_REST_TOKEN = "test-upstash-token";
+  let rateCount = 0;
+  let resendCount = 0;
+  globalThis.fetch = async (url, options) => {
+    if (url === "https://example.upstash.io/pipeline") {
+      assert.equal(options.headers.Authorization, "Bearer test-upstash-token");
+      rateCount += 1;
+      return {
+        ok: true,
+        json: async () => [{ result: [rateCount, 600000 - rateCount] }],
+      };
+    }
+    if (url === "https://api.resend.com/emails") {
+      resendCount += 1;
+      return { ok: true, status: 200 };
+    }
+    throw new Error("Unexpected URL in rate-limit test.");
+  };
+
+  for (let index = 0; index < 5; index += 1) {
+    const allowed = await invoke("POST", {
+      name: "Rate Test",
+      email: "test@example.com",
+      message: "Rate limit test",
+    });
+    assert.equal(allowed.statusCode, 200);
+  }
+  const limited = await invoke("POST", {
+    name: "Rate Test",
+    email: "test@example.com",
+    message: "Rate limit test",
+  });
+  assert.equal(limited.statusCode, 429);
+  assert.equal(limited.headers["Retry-After"], "600");
+  assert.equal(resendCount, 5);
+
+  console.log("Contact API tests passed: method, validation, honeypot, configuration, delivery, provider failure, and shared rate limiting.");
 } finally {
   globalThis.fetch = originalFetch;
   for (const [key, value] of Object.entries({
     RESEND_API_KEY: originalEnv.key,
     CONTACT_TO_EMAIL: originalEnv.to,
     CONTACT_FROM_EMAIL: originalEnv.from,
+    UPSTASH_REDIS_REST_URL: originalEnv.redisUrl,
+    UPSTASH_REDIS_REST_TOKEN: originalEnv.redisToken,
   })) {
     if (value === undefined) delete process.env[key];
     else process.env[key] = value;
