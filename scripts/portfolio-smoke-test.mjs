@@ -102,7 +102,7 @@ assert.ok(html.includes('property="og:image"') && html.includes("og-image.jpg"),
 assert.ok(html.includes('name="twitter:card"'), "Twitter card metadata must be declared.");
 assert.ok(html.includes("window.vaq") && html.includes("/_vercel/insights/script.js"), "Vercel Analytics must queue events and load the tracking script.");
 assert.ok(!html.includes("muhammad-saadawy-b52b01226"), "Portfolio metadata must use one LinkedIn URL.");
-assert.ok(html.includes("Minia National University"), "Education name must be consistent.");
+assert.ok(about.includes("Minia National University"), "Education name must be consistent in the About section.");
 
 assert.ok(contact.includes('fetch("/api/contact"'), "Contact form must send to a server-side endpoint.");
 assert.ok(contactApi.includes("RESEND_API_KEY") && contactApi.includes("CONTACT_TO_EMAIL") && contactApi.includes("CONTACT_FROM_EMAIL"), "Resend must use server-side environment variables.");
