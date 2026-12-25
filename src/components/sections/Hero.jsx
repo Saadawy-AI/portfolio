@@ -7,7 +7,7 @@ import profile from "../../assets/profile.webp";
 import { trackEvent } from "../../utils/analytics";
 
 const pipeline = [
-  { name: "Sources", detail: "OpenAQ station observations and Open-Meteo air-quality and weather feeds, normalized with source identity and event-time context." },
+  { name: "Sources", detail: "Three implemented adapters with distinct roles: optional OpenAQ station/sensor measurements, Open-Meteo CAMS Global air-quality model output, and Open-Meteo Best Match gridded weather forecasts." },
   { name: "Kafka", detail: "A message-broker boundary for local development and cloud-compatible ingestion. The production target uses Azure Event Hubs with the Kafka protocol." },
   { name: "Spark", detail: "PySpark transformations validate, standardize, and shape observations before publishing governed dimensional data." },
   { name: "Delta", detail: "Bronze, Silver, and Gold layers separate raw history, the dimensional warehouse, and consumer-ready outputs." },

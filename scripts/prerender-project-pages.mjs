@@ -71,6 +71,7 @@ function projectFallback(project) {
     '<p><a href="' + escapeHtml(project.github) + '">View source code on GitHub</a></p>' +
     (project.erdImage ? '<p><a href="' + escapeHtml(project.erdImage) + '">Open Operational OLTP ERD (PNG)</a></p>' : "") +
     (project.erdSource ? '<p><a href="' + escapeHtml(project.erdSource) + '">Open editable OLTP ERD source</a></p>' : "") +
+    (project.sourceAudit ? '<p><a href="' + escapeHtml(project.sourceAudit) + '">Open EAQI data-source audit</a></p>' : "") +
     (project.demo ? '<p><a href="' + escapeHtml(project.demo) + '">' + escapeHtml(project.demoLabel || "Open demo") + "</a></p>" : "") +
     "</article></main></div>";
 }

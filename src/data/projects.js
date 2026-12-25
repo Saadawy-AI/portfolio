@@ -3,18 +3,18 @@ const projects = [
   {
       slug: "egypt-air-quality-intelligence-platform",
       anchor: "air-quality",
-      result: "3 provider feeds · 27 governorates in platform scope",
+      result: "3 implemented API adapters · 27 governorates in platform scope",
       title: "Egypt Air Quality Intelligence Platform",
       category: "End-to-End Data Engineering & Cloud Lakehouse",
       image: "/images/projects/egypt-air-quality.webp",
       problem:
         "Air-quality and weather data for Egypt comes from independent providers with different schemas, timestamps, geographic coverage, and measurement semantics. The platform needs a traceable pipeline that can publish reliable products without confusing station observations, provider AQI, and research model outputs.",
       solution:
-        "Implemented a source-to-consumption platform with Python ingestion and validation, Kafka-compatible transport, dimensional processing, Airflow orchestration, and Streamlit products. Its cloud target path is organized around Azure Event Hubs, ADLS Gen2, Azure Databricks, PySpark, and Delta Lake; local Kafka and Spark support development and diagnostics. Operational telemetry, notifications, and audit records remain isolated in a separate PostgreSQL OLTP boundary. The canonical PostgreSQL 16 egypt_air_operations schema defines 10 public tables and 6 foreign-key relationships for service telemetry, control-action audit, stored anomaly-alert history, and notification lifecycle. Airflow metadata is kept in a separate PostgreSQL service.",
+        "Implemented a source-to-consumption platform with Python ingestion and validation, Kafka-compatible transport, dimensional processing, Airflow orchestration, and Streamlit products. Its cloud target path is organized around Azure Event Hubs, ADLS Gen2, Azure Databricks, PySpark, and Delta Lake; local Kafka and Spark support development and diagnostics. The three implemented API adapters have distinct semantics: OpenAQ v3 provides optional-key, per-sensor station measurement records; Open-Meteo Air Quality provides CAMS Global model output; and Open-Meteo Weather provides provider-selected gridded forecasts. Operational telemetry, notifications, and audit records remain isolated in a separate PostgreSQL OLTP boundary. The canonical PostgreSQL 16 egypt_air_operations schema defines 10 public tables and 6 foreign-key relationships. Airflow metadata is kept in a separate PostgreSQL service.",
       impact:
-        "Established a governed data platform designed for all 27 Egyptian governorates; actual feed availability and observation coverage vary by provider and are not claimed as complete. The platform includes source lineage, publication gates, dimensional analytics, and clear separation between operational monitoring and research ML. The 11 December 2026 local implementation closeout verified 10 public PostgreSQL OLTP tables, 6 foreign-key relationships, and a six-tab Operations dashboard; its Streamlit AppTest completed with zero exceptions.",
+        "Established a governed data platform with a 27-governorate reporting scope and source-specific coverage qualifications. OpenAQ is sparse station-point evidence and was not approved as ground truth in the latest qualified inventory; Open-Meteo Air Quality and Weather are model outputs, not station observations. The 11 December 2026 local implementation closeout verified 10 public PostgreSQL OLTP tables, 6 foreign-key relationships, and a six-tab Operations dashboard; its Streamlit AppTest completed with zero exceptions.",
       architecture:
-        "Cloud target path: OpenAQ + Open-Meteo Air Quality / Weather -> Python ingestion, normalization & validation -> Azure Event Hubs (Kafka protocol) -> ADLS Gen2 Bronze -> Azure Databricks / PySpark + Delta Lake -> Silver dimensional warehouse -> Gold Analytics and gated ML outputs -> Streamlit. Airflow orchestrates workflows. Local Kafka / Spark are for development and diagnostics; PostgreSQL stores operational OLTP separately. egypt_air_operations has 10 operational tables and 6 FKs; Airflow metadata PostgreSQL is a different service, while analytical dimensions/facts live in Databricks Delta Lake on ADLS Gen2.",
+        "Cloud target path: OpenAQ v3 station/sensor measurements (optional API-key source) + Open-Meteo Air Quality (CAMS Global model output) + Open-Meteo Weather (Best Match gridded forecast) -> Python ingestion, normalization & validation -> Azure Event Hubs (Kafka protocol) -> ADLS Gen2 Bronze -> Azure Databricks / PySpark + Delta Lake -> Silver dimensional warehouse -> Gold Analytics and separately gated ML outputs -> Streamlit. Open-Meteo and direct CAMS Global forecast access are correlated paths to one model family, not independent ensemble members. The platform reports against 27 governorates, but coverage is source/product-specific. Airflow orchestrates workflows. Local Kafka / Spark are for development and diagnostics; PostgreSQL stores operational OLTP separately. egypt_air_operations has 10 operational tables and 6 FKs; Airflow metadata PostgreSQL is a different service, while analytical dimensions/facts live in Databricks Delta Lake on ADLS Gen2.",
       flow: [
         "OpenAQ + Open-Meteo",
         "Python Ingestion",
@@ -26,7 +26,7 @@ const projects = [
         "Streamlit",
       ],
       dataset:
-        "Core feeds: OpenAQ station observations, Open-Meteo Air Quality, and Open-Meteo Weather. The data model preserves source identity, sensor and event-time lineage, multiple readings within an hour, and Africa/Cairo reporting context. CAMS historical and research data is handled as a separately qualified dataset.",
+        "Three implemented API adapters: OpenAQ API v3 station/sensor measurements (dynamic parameters and sensor-declared units; optional API key), Open-Meteo Air Quality (15 requested variables from CAMS Global, including U.S. AQI sub-indices), and Open-Meteo Weather (six hourly variables using provider-default Best Match selection). CAMS Global and CAMS EAC4 archive/reanalysis inputs remain separate model/research sources. The data model preserves source identity, sensor and event-time lineage, multiple readings within an hour, provider-returned units, and Africa/Cairo reporting context. OpenAQ /measurements records are not automatically hourly means; the /hours route is separate.",
       challenges: [
         "Preserving source, sensor, and batch lineage while preventing duplicate or conflicting records from collapsing into one hourly row.",
         "Designing Silver dimensional facts that retain multiple OpenAQ readings in the same hour and keep provider/model outputs separate from physical observations.",
@@ -36,7 +36,7 @@ const projects = [
       learned:
         "How to design cloud-ready lakehouse platforms with reliable ingestion, event-time governance, dimensional modeling, orchestration, independent consumer products, and explicit ML release controls.",
       highlights: [
-        "Three active provider feeds: OpenAQ, Open-Meteo Air Quality, and Open-Meteo Weather.",
+        "Three implemented external API adapters: OpenAQ (optional authenticated source), Open-Meteo Air Quality (CAMS Global model output), and Open-Meteo Weather (gridded forecast). Their runtime activation and data semantics differ.",
         "Bronze / Silver / Gold lakehouse architecture with PySpark and Delta Lake.",
         "Dimensional Silver warehouse with source and sensor lineage.",
         "Separate PostgreSQL OLTP boundary for operational telemetry and audit data.",
@@ -62,9 +62,10 @@ const projects = [
       github: "https://github.com/Saadawy-AI/Egypt-Air-Quality-Intelligence-Platform",
       erdImage: "https://github.com/Saadawy-AI/Egypt-Air-Quality-Intelligence-Platform/blob/main/docs/architecture/erd/OLTP_OPERATIONS_ERD.png",
       erdSource: "https://github.com/Saadawy-AI/Egypt-Air-Quality-Intelligence-Platform/blob/main/docs/architecture/erd/OLTP_OPERATIONS_ERD.drawio",
+      sourceAudit: "https://github.com/Saadawy-AI/Egypt-Air-Quality-Intelligence-Platform/blob/main/docs/reports/EAQI_SOURCE_CATALOG_CORRECTION_2026-12-25.md",
       demo: "https://egypt-air-quality-intelligence-platform-kzg4nyxhvzpkcgmgjqpzvg.streamlit.app/",
       demoLabel: "Open Dashboard",
-      operationalNote: "The hosted analytics dashboard is a consumer-facing view of versioned snapshots; it does not by itself prove that the Azure ingestion pipeline is currently running. Cloud execution is guarded by Event Hubs connectivity preflight. The separate Platform Operations Center is a local Docker Compose application (port 18502); the 11 December 2026 closeout recorded HTTP 200 and a six-tab AppTest with zero exceptions. The hourly pollutant anomaly detector is parked, so stored anomaly records are historical. The five-day PM2.5 / PM10 model is research-only, not an approved operational forecast.",
+      operationalNote: "The hosted analytics dashboard is a consumer-facing view of versioned snapshots; it does not by itself prove that the Azure ingestion pipeline is currently running. Cloud execution is guarded by Event Hubs connectivity preflight. The platform scope is 27 governorates, but provider coverage is product-specific. The last qualified OpenAQ inventory is dated 10 December 2026 and approved zero sensors as ground-truth labels; a fresh inventory was not obtained in the 25 December review. Open-Meteo CAMS Global is model output; its latest metadata is not bound to each response, and a seven-day request does not guarantee seven complete forecast days. The separate Platform Operations Center is a local Docker Compose application (port 18502); the 11 December 2026 closeout recorded HTTP 200 and a six-tab AppTest with zero exceptions. The hourly pollutant anomaly detector is parked, so stored anomaly records are historical. The five-day PM2.5 / PM10 model is research-only, not an approved operational forecast.",
     },
   {
       slug: "distributed-kubernetes-cluster-for-nyc-fhvhv-trip-duration-prediction",

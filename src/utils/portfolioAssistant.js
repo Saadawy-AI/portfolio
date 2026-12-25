@@ -45,6 +45,7 @@ function projectAnswer(project) {
     project.operationalNote ? "Implementation note: " + project.operationalNote : "",
     project.erdImage ? "Operational OLTP ERD (PNG): " + project.erdImage : "",
     project.erdSource ? "Editable OLTP ERD source: " + project.erdSource : "",
+    project.sourceAudit ? "EAQI data-source audit: " + project.sourceAudit : "",
     project.demo ? (project.demoLabel || "Live demo") + ": " + project.demo : "",
   ].filter(Boolean).join("\n");
 }

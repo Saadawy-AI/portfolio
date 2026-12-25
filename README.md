@@ -45,6 +45,16 @@ It brings together selected projects, technical skills, training, certifications
 | [Smart City Real-Time Pipeline](https://github.com/Saadawy-AI/SmartCity) | Real-time multi-topic streaming and distributed processing | Kafka, Spark Structured Streaming, Docker, Parquet |
 | [Road Collisions Prediction](https://github.com/Saadawy-AI/Road-Collisions-ML) | Road-collision severity classification | CatBoost, scikit-learn, Pandas, Streamlit |
 
+### EAQI source semantics and evidence limits
+
+The project has **three implemented external API adapters**, not three equivalent observation feeds:
+
+- **OpenAQ API v3:** station/sensor-reported measurements with dynamic sensor parameters and sensor-declared units. The main collector uses /measurements (original source measurement periods), while hourly means are a separate /hours resource. OpenAQ is optional and requires OPENAQ_API_KEY; the ingestion orchestrator skips it when the key is empty.
+- **Open-Meteo Air Quality:** CAMS Global model output, including 15 requested variables and U.S. AQI indices. us_aqi is not an Egyptian regulatory AQI. The API request can ask for seven days, but the documented CAMS Global forecast product is five days; the actual returned time range must be checked.
+- **Open-Meteo Weather:** hourly gridded weather forecasts using provider-default Best Match selection because the client sends no explicit models parameter. These are not weather-station observations.
+
+The 27 governorates are the platform reporting scope, not a promise of complete coverage from each source. The latest qualified OpenAQ inventory (10 December 2026) approved zero sensors for ground-truth labels and is historical; no fresh inventory was available in the 25 December review. CAMS Global and the Open-Meteo Air Quality CAMS Global route are correlated access paths, not independent model ensemble members. See the [source correction audit](https://github.com/Saadawy-AI/Egypt-Air-Quality-Intelligence-Platform/blob/main/docs/reports/EAQI_SOURCE_CATALOG_CORRECTION_2026-12-25.md).
+
 ## 🧰 Portfolio technology
 
 | Layer | Tools |
