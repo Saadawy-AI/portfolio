@@ -18,6 +18,10 @@ export function ThemeProvider({ children }) {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute(
+      "content",
+      theme === "light" ? "#F6F8FC" : "#0E1420"
+    );
     try {
       window.localStorage.setItem("saadawy-theme", theme);
     } catch {

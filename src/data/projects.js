@@ -170,7 +170,7 @@ const projects = [
       result: "5 Kafka topics · 2 Spark workers",
       title: "Smart City Real-Time Pipeline",
       category: "Streaming Data Engineering",
-      image: "/images/projects/smart-city-streaming.webp",
+      image: "/images/projects/smart-city-streaming-architecture.svg",
       problem:
         "Smart city sensor events need continuous ingestion, transformation, and storage without waiting for batch windows.",
       solution:

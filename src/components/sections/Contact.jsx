@@ -51,7 +51,7 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           onSubmit={handleSubmit}
-          className="grid gap-4 rounded-2xl border border-white/10 bg-[#172033] p-5 sm:p-7"
+          className="glass-surface grid gap-4 rounded-2xl p-5 sm:p-7"
         >
           <div className="absolute -left-[10000px] h-px w-px overflow-hidden" aria-hidden="true">
             <label htmlFor="contact-company">Leave this field empty</label>

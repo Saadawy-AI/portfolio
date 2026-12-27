@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import profile from "../../assets/profile.webp";
 
 export default function About() {
   return (
@@ -13,9 +12,14 @@ export default function About() {
           className="flex justify-center"
         >
           <img
-            src={profile}
+            src="/images/profile-360.webp"
+            srcSet="/images/profile-360.webp 360w, /images/profile-560.webp 560w, /images/profile.webp 760w"
+            sizes="280px"
             alt="Muhammad Saadawy"
+            width="560"
+            height="700"
             loading="lazy"
+            decoding="async"
             className="aspect-[4/5] w-full max-w-[280px] rounded-3xl border border-white/10 object-cover"
           />
         </motion.div>

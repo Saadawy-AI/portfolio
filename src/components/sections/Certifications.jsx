@@ -64,7 +64,7 @@ export default function Certifications() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.25, delay: Math.min(index * 0.025, 0.12) }}
-              className="flex min-h-[150px] flex-col rounded-xl border border-white/10 bg-[#172033] p-4 transition hover:border-amber-300/30"
+              className="glass-surface flex min-h-[150px] flex-col rounded-xl p-4 transition hover:-translate-y-0.5 hover:border-amber-300/30"
             >
               <div className="flex items-start gap-3">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-amber-300/20 bg-amber-300/[0.08] text-amber-300">

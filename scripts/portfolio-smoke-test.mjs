@@ -8,6 +8,12 @@ const exists = (path) => existsSync(new URL(path, ROOT));
 const projectData = read("src/data/projects.js");
 const projectUi = read("src/components/sections/Projects.jsx");
 const assistant = read("src/utils/portfolioAssistant.js");
+const chatBot = read("src/components/chatbot/ChatBot.jsx");
+const chatWindow = read("src/components/chatbot/ChatWindow.jsx");
+const imageUtils = read("src/utils/responsiveImages.js");
+const styles = read("src/index.css");
+const themeProvider = read("src/components/common/ThemeProvider.jsx");
+const footer = read("src/components/layout/Footer.jsx");
 const app = read("src/App.jsx");
 const nav = read("src/components/layout/Navbar.jsx");
 const html = read("index.html");
@@ -64,14 +70,16 @@ assert.ok(projectUi.includes("project.github"), "GitHub links must appear on pro
 assert.ok(projectUi.includes("project.demo &&"), "Available demos must appear on project cards.");
 assert.ok(projectUi.includes("projectAnchor"), "Projects must support short direct anchors.");
 
-assert.ok(hero.includes("Data engineer building batch and streaming pipelines."), "Hero headline must be static and accurate.");
+assert.ok(hero.includes("Building reliable batch and streaming data platforms."), "Hero headline must clearly position the data engineering focus.");
+assert.ok(hero.includes("/images/profile-560.webp") && hero.includes("fetchPriority=\"high\""), "Hero portrait must use the local responsive image and high fetch priority.");
+assert.ok(about.includes("/images/profile-360.webp") && about.includes("sizes=\"280px\""), "About portrait must use responsive local image variants.");
 assert.ok(hero.includes("Sources") && hero.includes("Kafka") && hero.includes("Spark") && hero.includes("Delta") && hero.includes("Dashboard"), "Hero must include the interactive data pipeline.");
 assert.ok(hero.includes("setActiveStage"), "Each hero pipeline step must be interactive.");
 assert.ok(hero.includes("href=\"#air-quality\""), "Hero project deep link must be valid.");
 assert.ok(hero.includes("Cairo") && hero.includes("Hybrid") && hero.includes("Remote"), "Availability must name Cairo, hybrid, and remote.");
 assert.ok(!/27\s+governorates/i.test(hero), "Unverified governorate coverage must not appear as a Hero metric.");
 assert.ok(!hero.includes("10+") && !hero.includes("5+"), "Repeated training metrics must not be displayed in the Hero.");
-assert.ok(about.includes("../../assets/profile.webp"), "Hero and About must use the same portrait asset.");
+assert.ok(about.includes("/images/profile-360.webp"), "Hero and About must use the same optimized public portrait family.");
 assert.ok(!about.includes("10+") && !about.includes("5+"), "Repeated training metrics must not appear in About.");
 
 const orderedSections = ["<Hero />", "<Projects />", "<Experience />", "<Skills />", "<About />", "<Certifications />", "<Contact />"];
@@ -86,6 +94,7 @@ assert.ok(app.includes('href="#main-content"') && app.includes('id="main-content
 assert.ok(!app.includes("ScrollProgress"), "The fixed scroll indicator must not overlap mobile content.");
 assert.ok(app.includes("ThemeProvider") && app.includes("ProjectDetails"), "Theme and project routes must be wired.");
 assert.ok(app.includes("IntersectionObserver") && app.includes("rootMargin: \"480px 0px\""), "Below-the-fold sections must wait for viewport proximity before importing their chunks.");
+assert.ok(app.includes('role="status" aria-live="polite" aria-label="Loading section"'), "Loading skeletons must expose a valid accessible status landmark.");
 assert.ok(app.includes("<NotFound />"), "Unknown routes must render a real not-found page.");
 assert.ok(exists("src/components/common/CustomCursor.jsx") && exists("src/components/common/ThemeProvider.jsx") && exists("src/pages/ProjectDetails.jsx"), "Theme and project files must exist.");
 
@@ -101,6 +110,18 @@ assert.ok(!/badge:\s*"[^"]*[\u{1F300}-\u{1FAFF}]/u.test(certifications), "Certif
 
 assert.ok(assistant.includes('import projects from "../data/projects"'), "Portfolio assistant must use canonical project data.");
 assert.ok(assistant.includes("arabicGreeting") && assistant.includes("السلام عليكم"), "Arabic greetings must be recognized without relying on JavaScript word boundaries.");
+assert.ok(assistant.includes("arabicProjectSummaries") && assistant.includes("منصة ذكاء جودة الهواء"), "Arabic project questions must return localized project explanations.");
+assert.ok(chatBot.includes('lazy(() => import("./ChatWindow"))'), "The assistant conversation window must load only when opened.");
+assert.ok(chatWindow.includes("voiceLanguage") && chatWindow.includes("ar-EG") && chatWindow.includes('dir="auto"'), "The assistant must support Arabic voice input and bidirectional message text.");
+assert.ok(imageUtils.includes("getResponsiveImageSrcSet") && imageUtils.includes("400, 640, 960, 1280"), "Project images must expose responsive WebP variants.");
+assert.ok(projectUi.includes("getResponsiveImageSrcSet(project.image)") && projectUi.includes("sizes="), "Project cards must request image sizes appropriate to their display area.");
+assert.ok(styles.includes("/fonts/ibm-plex-sans.woff2") && styles.includes("/fonts/ibm-plex-mono.woff2"), "Typography must use locally hosted IBM Plex fonts.");
+assert.ok(styles.includes(".text-amber-100") && styles.includes(".text-slate-200"), "Light theme must retain readable project result labels and secondary actions.");
+assert.ok(read("public/images/projects/smart-city-streaming-architecture.svg").includes("Replay &amp; recovery"), "Smart City architecture SVG must be XML-safe.");
+assert.ok(!html.includes("fonts.googleapis.com") && !html.includes("fonts.gstatic.com"), "Google Fonts must not block the initial render.");
+assert.ok(html.includes("/images/profile-560.webp") && html.includes("imagesrcset="), "The hero portrait must be discoverable through an image preload.");
+assert.ok(themeProvider.includes('meta[name="theme-color"]'), "The browser theme color must follow the selected theme.");
+assert.ok(footer.includes("text-slate-400"), "Footer secondary text must use accessible contrast colors.");
 assert.ok(!assistant.includes("VITE_GEMINI_API_KEY"), "Private AI keys must never be placed in client-side code.");
 assert.ok(!assistant.includes("generativelanguage.googleapis.com"), "No direct browser Gemini request is allowed.");
 assert.ok(!("react-router-dom" in packageJson.dependencies), "Unused routing dependencies should not ship with the portfolio.");
@@ -132,6 +153,11 @@ for (const slug of ["egypt-air-quality-intelligence-platform","distributed-kuber
   assert.ok(exists("public/images/social/"+slug+".jpg"), "Missing social preview image "+slug);
 }
 assert.ok(exists("scripts/generate-social-images.py"), "Social preview image generation must be reproducible.");
+assert.ok(exists("scripts/optimize-portfolio-assets.py"), "Responsive image and social banner generation must be reproducible.");
+assert.ok(exists("public/fonts/ibm-plex-sans.woff2") && exists("public/fonts/ibm-plex-mono.woff2"), "Local IBM Plex font files must ship with the site.");
+assert.ok(exists("public/images/profile-360.webp") && exists("public/images/profile-560.webp"), "Responsive profile image variants must ship with the site.");
+assert.ok(exists("public/images/projects/smart-city-streaming-architecture.svg"), "Smart City must use the readable custom architecture visual.");
+assert.ok(exists("public/images/projects/egypt-air-quality-640.webp") && exists("public/images/projects/road-collisions-1280.webp"), "Project responsive image sizes must be generated.");
 assert.ok(!html.includes("muhammad-saadawy-b52b01226"), "Portfolio metadata must use one LinkedIn URL.");
 assert.ok(about.includes("Minia National University"), "Education name must be consistent in the About section.");
 

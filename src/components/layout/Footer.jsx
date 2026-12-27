@@ -16,7 +16,7 @@ export default function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <div>
           <a href="#top" className="text-base font-semibold text-[#E8ECF4] hover:text-amber-300">Muhammad Saadawy<span className="text-amber-300">.</span></a>
-          <p className="mt-1 text-xs text-slate-500">Data Engineering · Batch and streaming data platforms</p>
+          <p className="mt-1 text-xs text-slate-400">Data Engineering · Batch and streaming data platforms</p>
         </div>
         <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-4 gap-y-2">
           {links.map((link) => <a key={link.href} href={link.href} className="text-xs text-slate-400 hover:text-amber-300">{link.label}</a>)}
@@ -27,7 +27,7 @@ export default function Footer() {
           <a href="mailto:elsameenm@gmail.com" aria-label="Send email" className="rounded-lg border border-white/10 p-2.5 text-slate-400 hover:border-amber-300/40 hover:text-amber-300"><MdEmail /></a>
         </div>
       </div>
-      <p className="mx-auto mt-6 max-w-6xl border-t border-white/10 pt-4 text-center text-[11px] text-slate-600">© {new Date().getFullYear()} Muhammad Mostafa Saadawy</p>
+      <p className="mx-auto mt-6 max-w-6xl border-t border-white/10 pt-4 text-center text-[11px] text-slate-400">© {new Date().getFullYear()} Muhammad Mostafa Saadawy</p>
     </footer>
   );
 }

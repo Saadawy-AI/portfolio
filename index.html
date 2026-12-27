@@ -4,14 +4,31 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="preload" href="/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      as="image"
+      href="/images/profile-560.webp"
+      imagesrcset="/images/profile-360.webp 360w, /images/profile-560.webp 560w, /images/profile.webp 760w"
+      imagesizes="280px"
+      fetchpriority="high"
+    />
     <meta name="description" content="Muhammad Saadawy builds batch and streaming data pipelines, dimensional warehouses, and distributed data platforms with Python, SQL, Spark, Kafka, and Airflow." />
     <meta name="keywords" content="Muhammad Saadawy, Data Engineer, Data Engineering, Apache Spark, Apache Kafka, Apache Airflow, Data Warehousing, Azure, Portfolio" />
     <meta name="author" content="Muhammad Mostafa Saadawy" />
     <meta name="theme-color" content="#0E1420" />
-    <script>try{const s=localStorage.getItem("saadawy-theme");const t=s==="light"||s==="dark"?s:"dark";document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;}catch{}</script>
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("saadawy-theme");
+        const theme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark";
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+        document.querySelector('meta[name="theme-color"]')?.setAttribute(
+          "content",
+          theme === "light" ? "#F6F8FC" : "#0E1420"
+        );
+      } catch {}
+    </script>
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://saadawy-portfolio.vercel.app/" />
     <meta property="og:type" content="website" />

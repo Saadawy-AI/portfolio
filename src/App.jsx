@@ -17,7 +17,7 @@ const ChatBot = lazy(() => import("./components/chatbot/ChatBot"));
 
 function SectionFallback() {
   return (
-    <div className="mx-auto my-8 min-h-40 max-w-6xl px-4" aria-label="Loading section">
+    <div role="status" aria-live="polite" aria-label="Loading section" className="mx-auto my-8 min-h-40 max-w-6xl px-4">
       <div className="skeleton-line mb-4 h-3 w-28 rounded-full" />
       <div className="skeleton-line mb-3 h-8 max-w-md rounded-lg" />
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

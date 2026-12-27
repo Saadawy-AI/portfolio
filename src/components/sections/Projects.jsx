@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { FiArrowRight, FiExternalLink, FiGithub, FiX } from "react-icons/fi";
 import { trackEvent } from "../../utils/analytics";
 import projects from "../../data/projects";
+import { getImageDimensions, getResponsiveImageSrcSet } from "../../utils/responsiveImages";
 
 const projectAnchor = (project) => project.anchor || project.slug;
 
@@ -105,9 +106,12 @@ export default function Projects() {
                 >
                   <img
                     src={project.image}
-                    alt={`${project.title} project screenshot`}
-                    width="1440"
-                    height="960"
+                    srcSet={getResponsiveImageSrcSet(project.image)}
+                    sizes={index === 0
+                      ? "(min-width: 1280px) 590px, (min-width: 768px) 50vw, 100vw"
+                      : "(min-width: 1280px) 568px, (min-width: 768px) 50vw, 100vw"}
+                    alt={`${project.title} project architecture or dashboard preview`}
+                    {...getImageDimensions(project.image)}
                     loading="lazy"
                     decoding="async"
                     className={`w-full object-cover transition duration-500 group-hover:scale-[1.015] ${index === 0 ? "h-full min-h-[240px] max-h-[360px]" : "h-44 sm:h-48"}`}
@@ -194,7 +198,16 @@ export default function Projects() {
                 </button>
               </div>
 
-              <img src={selectedProject.image} alt={`${selectedProject.title} screenshot`} loading="lazy" className="mt-5 max-h-64 w-full rounded-xl bg-[#0E1420] object-contain" />
+              <img
+                src={selectedProject.image}
+                srcSet={getResponsiveImageSrcSet(selectedProject.image)}
+                sizes="(min-width: 768px) 720px, calc(100vw - 3rem)"
+                alt={`${selectedProject.title} project visual`}
+                {...getImageDimensions(selectedProject.image)}
+                loading="lazy"
+                decoding="async"
+                className="mt-5 max-h-64 w-full rounded-xl bg-[#0E1420] object-contain"
+              />
 
               <div className="mt-5 grid gap-4 sm:grid-cols-3">
                 {[

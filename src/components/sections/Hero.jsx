@@ -3,7 +3,6 @@ import { motion } from "framer-motion";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
 import { FiArrowRight, FiDownload } from "react-icons/fi";
-import profile from "../../assets/profile.webp";
 import { trackEvent } from "../../utils/analytics";
 
 const pipeline = [
@@ -28,7 +27,7 @@ export default function Hero() {
             <span className="block sm:inline">Muhammad</span>{" "}<span className="block sm:inline">Saadawy</span>
           </h1>
           <h2 className="mt-4 w-full max-w-[25ch] whitespace-normal break-words text-lg font-semibold leading-snug text-gray-200 sm:text-xl lg:text-2xl">
-            Data engineer building batch and streaming pipelines.
+            Building reliable batch and streaming data platforms.
           </h2>
           <p className="mt-5 w-full max-w-2xl whitespace-normal break-words text-sm leading-7 text-gray-300 sm:text-base">
             I turn raw data into reliable, analytics-ready tables with Python, SQL, Spark, Kafka and Airflow. B.Sc. student in Computers and Artificial Intelligence at Minia National University, Egypt.
@@ -55,7 +54,17 @@ export default function Hero() {
 
         <motion.div className="grid min-w-0 w-full gap-4 sm:gap-5" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, delay: 0.08 }}>
           <div className="mx-auto w-full max-w-[min(100%,280px)] overflow-hidden rounded-2xl border border-white/10 bg-[#172033] shadow-[0_22px_60px_rgba(2,8,23,.18)] lg:max-w-[260px]">
-            <img src={profile} alt="Muhammad Mostafa Saadawy" width="560" height="700" className="aspect-[4/5] w-full object-cover" fetchPriority="high" decoding="async" />
+            <img
+              src="/images/profile-560.webp"
+              srcSet="/images/profile-360.webp 360w, /images/profile-560.webp 560w, /images/profile.webp 760w"
+              sizes="280px"
+              alt="Muhammad Mostafa Saadawy"
+              width="560"
+              height="700"
+              className="aspect-[4/5] w-full object-cover"
+              fetchPriority="high"
+              decoding="async"
+            />
           </div>
           <div className="glass-surface min-w-0 rounded-2xl p-4 sm:p-5">
             <div className="flex items-center justify-between gap-3">

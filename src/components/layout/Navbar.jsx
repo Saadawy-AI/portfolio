@@ -33,6 +33,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("top");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const menuButtonRef = useRef(null);
   const { theme, toggleTheme } = useTheme();
 
@@ -46,6 +47,9 @@ export default function Navbar() {
         if (element && element.getBoundingClientRect().top <= 150) currentSection = id;
       }
       setActive((previous) => previous === currentSection ? previous : currentSection);
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollableHeight > 0 ? (window.scrollY / scrollableHeight) * 100 : 0;
+      setScrollProgress(Math.min(100, Math.max(0, progress)));
     };
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -156,6 +160,13 @@ export default function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] overflow-hidden bg-transparent">
+        <motion.div
+          className="h-full w-full origin-left bg-gradient-to-r from-amber-300 via-amber-200 to-cyan-300"
+          style={{ scaleX: scrollProgress / 100 }}
+        />
+      </div>
     </motion.nav>
   );
 }

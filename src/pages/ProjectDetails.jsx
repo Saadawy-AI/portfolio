@@ -4,6 +4,7 @@ import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
 import CustomCursor from "../components/common/CustomCursor";
 import projects from "../data/projects";
+import { getImageDimensions, getResponsiveImageSrcSet } from "../utils/responsiveImages";
 
 function setMeta(attribute, key, value) {
   let element = document.head.querySelector(`meta[${attribute}="${key}"]`);
@@ -108,7 +109,16 @@ export default function ProjectDetails({ slug }) {
           </header>
 
           <figure className="glass-surface mt-10 overflow-hidden rounded-2xl p-2 sm:p-3">
-            <img src={project.image} alt={`${project.title} project visual`} width="1200" height="700" loading="eager" decoding="async" className="max-h-[560px] w-full rounded-xl bg-[#0E1420] object-contain" />
+            <img
+              src={project.image}
+              srcSet={getResponsiveImageSrcSet(project.image)}
+              sizes="(min-width: 1024px) 960px, calc(100vw - 2rem)"
+              alt={`${project.title} project visual`}
+              {...getImageDimensions(project.image)}
+              loading="eager"
+              decoding="async"
+              className="max-h-[560px] w-full rounded-xl bg-[#0E1420] object-contain"
+            />
             <figcaption className="px-2 pb-1 pt-3 text-xs text-slate-500">Project implementation visual</figcaption>
           </figure>
 

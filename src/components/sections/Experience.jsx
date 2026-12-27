@@ -80,7 +80,7 @@ export default function Experience() {
                 <div className="absolute left-0 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-amber-300/35 bg-[#172033] text-sm text-amber-300">
                   {item.icon}
                 </div>
-                <div className="rounded-2xl border border-white/10 bg-[#172033] p-4 sm:p-5">
+                <div className="glass-surface rounded-2xl p-4 sm:p-5">
                   <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
                     <div>
                       <h3 className="text-base font-semibold text-[#E8ECF4]">{item.title}</h3>
@@ -115,7 +115,7 @@ export default function Experience() {
           </div>
 
           <div className="space-y-4">
-            <article className="rounded-2xl border border-white/10 bg-[#172033] p-5">
+            <article className="glass-surface rounded-2xl p-5">
               <div className="flex items-center gap-3">
                 <FaGraduationCap className="text-xl text-amber-300" />
                 <div>
@@ -130,7 +130,7 @@ export default function Experience() {
               </div>
             </article>
 
-            <article className="rounded-2xl border border-white/10 bg-[#172033] p-5">
+            <article className="glass-surface rounded-2xl p-5">
               <p className="text-xs font-semibold text-amber-300">LEADERSHIP</p>
               <ul className="mt-3 space-y-2 text-sm text-slate-300">
                 <li>ICPC MNU Team Mentor</li>

@@ -49,7 +49,7 @@ export default function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.25, delay: Math.min(index * 0.02, 0.2) }}
-              className="rounded-xl border border-white/10 bg-[#172033] p-4 transition hover:border-amber-300/35"
+              className="glass-surface rounded-xl p-4 transition hover:-translate-y-0.5 hover:border-amber-300/35"
             >
               <span className="block text-sm font-semibold text-[#E8ECF4]">{skill.name}</span>
               <span className="mt-1 block text-xs leading-5 text-slate-400">{skill.evidence}</span>

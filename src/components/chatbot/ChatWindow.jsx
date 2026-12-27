@@ -19,8 +19,21 @@ export default function ChatWindow({ close }) {
   const [messages, setMessages] = useState([initialMessage]);
   const [input, setInput] = useState("");
   const [notice, setNotice] = useState("");
+  const [voiceLanguage, setVoiceLanguage] = useState(() =>
+    navigator.language?.toLowerCase().startsWith("ar") ? "ar-EG" : "en-US"
+  );
   const chatRef = useRef(null);
+  const inputRef = useRef(null);
   const recognitionRef = useRef(null);
+
+  useEffect(() => {
+    inputRef.current?.focus();
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") close();
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [close]);
 
   useEffect(() => {
     const element = chatRef.current;
@@ -54,7 +67,7 @@ export default function ChatWindow({ close }) {
     }
 
     const recognition = new SpeechRecognition();
-    recognition.lang = "en-US";
+    recognition.lang = voiceLanguage;
     recognition.interimResults = false;
     recognition.maxAlternatives = 1;
     recognition.onresult = (event) => {
@@ -86,7 +99,7 @@ export default function ChatWindow({ close }) {
       role="dialog"
       aria-modal="false"
       aria-label="Portfolio assistant"
-      className="fixed inset-x-3 bottom-20 z-[9999] flex h-[min(650px,calc(100dvh-6rem))] flex-col rounded-2xl border border-cyan-400/20 bg-[#08111f]/[0.98] p-3 shadow-[0_24px_80px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:inset-x-auto sm:bottom-28 sm:right-8 sm:w-[390px] sm:p-4"
+      className="glass-surface fixed inset-x-3 bottom-20 z-[9999] flex h-[min(650px,calc(100dvh-6rem))] flex-col rounded-2xl border border-amber-300/20 bg-[#08111f]/[0.98] p-3 shadow-[0_24px_80px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:inset-x-auto sm:bottom-28 sm:right-8 sm:w-[390px] sm:p-4"
     >
       <header className="mb-3 flex items-center justify-between gap-3 border-b border-white/[0.07] pb-3">
         <div>
@@ -122,6 +135,7 @@ export default function ChatWindow({ close }) {
         {messages.map((message, index) => (
           <div
             key={`${index}-${message.sender}`}
+            dir="auto"
             className={`max-w-[92%] whitespace-pre-wrap break-words rounded-xl px-3 py-2.5 text-xs leading-5 sm:text-[13px] ${message.sender === "bot"
               ? "border border-cyan-400/10 bg-cyan-500/[0.08] text-gray-200"
               : "ml-auto bg-slate-700/80 text-white"
@@ -156,7 +170,9 @@ export default function ChatWindow({ close }) {
       >
         <label className="sr-only" htmlFor="portfolio-assistant-input">Ask about Muhammad's portfolio</label>
         <input
+          ref={inputRef}
           id="portfolio-assistant-input"
+          dir="auto"
           value={input}
           onChange={(event) => setInput(event.target.value)}
           placeholder="Ask about a project or skill…"
@@ -165,9 +181,18 @@ export default function ChatWindow({ close }) {
         />
         <button
           type="button"
+          onClick={() => setVoiceLanguage((current) => current === "ar-EG" ? "en-US" : "ar-EG")}
+          className="rounded-xl border border-white/10 bg-black/30 px-2 py-2.5 text-[10px] font-bold text-gray-300 transition hover:border-amber-300/40 hover:text-amber-200"
+          aria-label={`Switch voice language to ${voiceLanguage === "ar-EG" ? "English" : "Arabic"}`}
+          title={`Voice language: ${voiceLanguage === "ar-EG" ? "Arabic" : "English"}`}
+        >
+          {voiceLanguage === "ar-EG" ? "AR" : "EN"}
+        </button>
+        <button
+          type="button"
           onClick={startVoice}
           className="rounded-xl border border-white/10 bg-black/30 p-2.5 text-gray-300 transition hover:border-cyan-400/40 hover:text-cyan-200"
-          aria-label="Use voice input"
+          aria-label={`Use ${voiceLanguage === "ar-EG" ? "Arabic" : "English"} voice input`}
         >
           <Mic size={16} />
         </button>
