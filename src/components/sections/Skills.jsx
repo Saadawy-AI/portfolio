@@ -26,7 +26,7 @@ const familiar = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="px-4 py-16 sm:px-6 sm:py-20">
+    <section aria-labelledby="skills-title" className="px-4 py-16 sm:px-6 sm:py-20">
       <div className="mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 10 }}
@@ -36,7 +36,7 @@ export default function Skills() {
           className="mb-8 max-w-2xl"
         >
           <p className="mb-2 text-xs font-semibold tracking-[0.12em] text-amber-300">TECHNICAL SKILLS</p>
-          <h2 className="text-3xl font-semibold tracking-tight text-[#E8ECF4] sm:text-4xl">Tools I use to build data systems.</h2>
+          <h2 id="skills-title" className="text-3xl font-semibold tracking-tight text-[#E8ECF4] sm:text-4xl">Tools I use to build data systems.</h2>
           <p className="mt-3 text-sm leading-6 text-slate-400">Each core skill links to a project or training experience that demonstrates how I have used it.</p>
         </motion.div>
 

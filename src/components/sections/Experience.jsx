@@ -59,11 +59,11 @@ const coursework = [
 
 export default function Experience() {
   return (
-    <section id="experience" className="px-4 py-16 sm:px-6 sm:py-20">
+    <section aria-labelledby="experience-title" className="px-4 py-16 sm:px-6 sm:py-20">
       <div className="mx-auto max-w-6xl">
         <div className="mb-8 max-w-2xl">
           <p className="mb-2 text-xs font-semibold tracking-[0.12em] text-amber-300">EXPERIENCE & EDUCATION</p>
-          <h2 className="text-3xl font-semibold tracking-tight text-[#E8ECF4] sm:text-4xl">Training, practice and learning.</h2>
+          <h2 id="experience-title" className="text-3xl font-semibold tracking-tight text-[#E8ECF4] sm:text-4xl">Training, practice and learning.</h2>
         </div>
 
         <div className="grid items-start gap-8 lg:grid-cols-[1.25fr_0.75fr]">

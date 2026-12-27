@@ -29,7 +29,7 @@ function SectionFallback() {
   );
 }
 
-function DeferredSection({ children }) {
+function DeferredSection({ children, sectionId }) {
   const sectionRef = useRef(null);
   const [shouldLoad, setShouldLoad] = useState(
     () => typeof window !== "undefined" && !("IntersectionObserver" in window)
@@ -51,7 +51,7 @@ function DeferredSection({ children }) {
   }, []);
 
   return (
-    <SectionWrapper>
+    <SectionWrapper id={sectionId}>
       <div ref={sectionRef} aria-busy={!shouldLoad}>
         {shouldLoad ? <Suspense fallback={<SectionFallback />}>{children}</Suspense> : <SectionFallback />}
       </div>
@@ -72,12 +72,12 @@ function PortfolioHome() {
       <Navbar />
       <main id="main-content" className="relative min-w-0">
         <Hero />
-        <DeferredSection><Projects /></DeferredSection>
-        <DeferredSection><Experience /></DeferredSection>
-        <DeferredSection><Skills /></DeferredSection>
-        <DeferredSection><About /></DeferredSection>
-        <DeferredSection><Certifications /></DeferredSection>
-        <DeferredSection><Contact /></DeferredSection>
+        <DeferredSection sectionId="projects"><Projects /></DeferredSection>
+        <DeferredSection sectionId="experience"><Experience /></DeferredSection>
+        <DeferredSection sectionId="skills"><Skills /></DeferredSection>
+        <DeferredSection sectionId="about"><About /></DeferredSection>
+        <DeferredSection sectionId="certifications"><Certifications /></DeferredSection>
+        <DeferredSection sectionId="contact"><Contact /></DeferredSection>
       </main>
       <Footer />
       <Suspense fallback={null}><ChatBot /></Suspense>

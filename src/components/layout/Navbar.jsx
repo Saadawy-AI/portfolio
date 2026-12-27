@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Download, Sun, Moon } from "lucide-react";
 import { trackEvent } from "../../utils/analytics";
 import useTheme from "../common/useTheme";
@@ -76,11 +75,8 @@ export default function Navbar() {
   };
 
   return (
-    <motion.nav
-      initial={{ y: -12, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.3 }}
-      className={`glass-nav fixed inset-x-0 top-0 z-[99999] transition-colors duration-200 ${scrolled ? "shadow-[0_12px_40px_rgba(2,8,23,0.10)]" : ""}`}
+    <nav
+      className={`glass-nav navbar-enter fixed inset-x-0 top-0 z-[99999] transition-colors duration-200 ${scrolled ? "shadow-[0_12px_40px_rgba(2,8,23,0.10)]" : ""}`}
     >
       <div className="mx-auto flex w-full min-w-0 max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
         <a
@@ -128,14 +124,10 @@ export default function Navbar() {
         </div>
       </div>
 
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
+      {mobileOpen && (
+          <div
             id="mobile-navigation"
-            className="glass-surface border-x-0 border-b-0 px-4 py-4 lg:hidden"
+            className="glass-surface navbar-menu-enter border-x-0 border-b-0 px-4 py-4 lg:hidden"
           >
             <div className="flex flex-col gap-1.5">
               {links.map((link) => (
@@ -157,16 +149,15 @@ export default function Navbar() {
                 <Download size={16} /> Download CV
               </a>
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
 
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] overflow-hidden bg-transparent">
-        <motion.div
+        <div
           className="h-full w-full origin-left bg-gradient-to-r from-amber-300 via-amber-200 to-cyan-300"
-          style={{ scaleX: scrollProgress / 100 }}
+          style={{ transform: `scaleX(${scrollProgress / 100})` }}
         />
       </div>
-    </motion.nav>
+    </nav>
   );
 }

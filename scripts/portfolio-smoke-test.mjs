@@ -14,6 +14,8 @@ const imageUtils = read("src/utils/responsiveImages.js");
 const styles = read("src/index.css");
 const themeProvider = read("src/components/common/ThemeProvider.jsx");
 const footer = read("src/components/layout/Footer.jsx");
+const sectionWrapper = read("src/components/common/SectionWrapper.jsx");
+const customCursor = read("src/components/common/CustomCursor.jsx");
 const app = read("src/App.jsx");
 const nav = read("src/components/layout/Navbar.jsx");
 const html = read("index.html");
@@ -86,10 +88,21 @@ const orderedSections = ["<Hero />", "<Projects />", "<Experience />", "<Skills 
 const sectionPositions = orderedSections.map((section) => app.indexOf(section));
 assert.ok(sectionPositions.every((position) => position >= 0), "All required homepage sections must be present.");
 assert.ok(sectionPositions.every((position, index) => index === 0 || position > sectionPositions[index - 1]), "Homepage sections must keep the approved order.");
+for (const id of ["projects", "experience", "skills", "about", "certifications", "contact"]) {
+  assert.ok(app.includes(`sectionId="${id}"`), `The ${id} navigation anchor must exist before its lazy section loads.`);
+  assert.ok(!read(`src/components/sections/${{projects:"Projects",experience:"Experience",skills:"Skills",about:"About",certifications:"Certifications",contact:"Contact"}[id]}.jsx`).includes(`id="${id}"`), `The ${id} section must not duplicate its persistent wrapper anchor.`);
+}
+assert.ok(sectionWrapper.includes("<div id={id}"), "Lazy section wrappers must expose stable anchor IDs before content is loaded.");
 assert.ok(nav.indexOf('{ name: "Projects", id: "projects" }') < nav.indexOf('{ name: "Experience", id: "experience" }'), "Navigation order must match homepage order.");
 assert.ok(nav.includes('"#top"') && nav.includes('startsWith("/projects/")') && !nav.includes('{ name: "Home", id: "top" }'), "Logo must return home from case studies and represent the homepage.");
 assert.ok(nav.includes('event.key === "Escape"') && nav.includes("menuButtonRef.current?.focus()"), "Mobile navigation must close with Escape and restore focus.");
 assert.ok(!nav.includes("animate={{ opacity: [0.3, 1, 0.3]"), "Navbar must not use a pulsing logo dot.");
+assert.ok(!nav.includes("framer-motion") && !hero.includes("framer-motion"), "The initial navigation and Hero must not pull the animation runtime into the entry bundle.");
+assert.ok(!sectionWrapper.includes("framer-motion") && !customCursor.includes("framer-motion"), "Scroll reveals and the custom cursor must use lightweight native browser APIs.");
+assert.ok(nav.includes("navbar-enter") && nav.includes("navbar-menu-enter") && hero.includes("hero-enter-left") && hero.includes("hero-enter-right"), "Native CSS motion must preserve the Hero and navigation entrance animations.");
+assert.ok(sectionWrapper.includes("IntersectionObserver") && sectionWrapper.includes("section-reveal"), "Section reveal animations must remain viewport-triggered.");
+assert.ok(customCursor.includes("matchMedia") && customCursor.includes("pointer: fine") && customCursor.includes("prefers-reduced-motion"), "The custom cursor must only activate for precise pointers when reduced motion is not requested.");
+assert.ok(html.includes('classList.add("motion-ready")') && styles.includes("html.motion-ready .section-reveal"), "Scroll animations must be enabled before first paint without hiding content for reduced-motion users.");
 assert.ok(app.includes('href="#main-content"') && app.includes('id="main-content"'), "Keyboard users need a skip-to-content link.");
 assert.ok(!app.includes("ScrollProgress"), "The fixed scroll indicator must not overlap mobile content.");
 assert.ok(app.includes("ThemeProvider") && app.includes("ProjectDetails"), "Theme and project routes must be wired.");
@@ -112,6 +125,8 @@ assert.ok(assistant.includes('import projects from "../data/projects"'), "Portfo
 assert.ok(assistant.includes("arabicGreeting") && assistant.includes("السلام عليكم"), "Arabic greetings must be recognized without relying on JavaScript word boundaries.");
 assert.ok(assistant.includes("arabicProjectSummaries") && assistant.includes("منصة ذكاء جودة الهواء"), "Arabic project questions must return localized project explanations.");
 assert.ok(chatBot.includes('lazy(() => import("./ChatWindow"))'), "The assistant conversation window must load only when opened.");
+assert.ok(!chatBot.includes("framer-motion") && chatBot.includes("assistant-trigger"), "The floating assistant must not pull the animation runtime into the entry bundle.");
+assert.ok(chatWindow.includes("assistant-window-enter"), "The assistant window must keep a lightweight native entrance animation.");
 assert.ok(chatWindow.includes("voiceLanguage") && chatWindow.includes("ar-EG") && chatWindow.includes('dir="auto"'), "The assistant must support Arabic voice input and bidirectional message text.");
 assert.ok(imageUtils.includes("getResponsiveImageSrcSet") && imageUtils.includes("400, 640, 960, 1280"), "Project images must expose responsive WebP variants.");
 assert.ok(projectUi.includes("getResponsiveImageSrcSet(project.image)") && projectUi.includes("sizes="), "Project cards must request image sizes appropriate to their display area.");
@@ -143,6 +158,7 @@ assert.ok(!read("vercel.json").includes("\"rewrites\""), "Static project HTML mu
 const projectDetails = read("src/pages/ProjectDetails.jsx");
 assert.ok(projectDetails.includes("twitter:description") && projectDetails.includes("project-structured-data"), "Project details must keep social metadata and structured data in sync.");
 assert.ok(projectDetails.includes("Skip to project details"), "Project details need a keyboard skip link.");
+assert.ok(projectDetails.includes("text-slate-400") && !projectDetails.includes("text-slate-500"), "Project case-study secondary labels must meet dark-theme contrast.");
 assert.ok(projectDetails.includes("project.erdImage") && projectDetails.includes("project.erdSource") && projectDetails.includes("project.sourceAudit"), "Case studies must render ERD and source-audit links.");
 assert.ok(read("scripts/prerender-project-pages.mjs").includes("editable OLTP ERD source") && read("scripts/prerender-project-pages.mjs").includes("EAQI data-source audit"), "Static project HTML must expose ERD and source-audit links to crawlers.");
 assert.ok(read("public/sitemap.xml").includes("/projects/egypt-air-quality-intelligence-platform/"), "Project page URLs must be in sitemap.");

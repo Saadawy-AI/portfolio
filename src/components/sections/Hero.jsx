@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
 import { FiArrowRight, FiDownload } from "react-icons/fi";
@@ -21,7 +20,7 @@ export default function Hero() {
     <section id="top" aria-labelledby="hero-title" className="relative min-w-0 overflow-hidden px-4 pb-12 pt-28 sm:px-6 sm:pt-32 lg:pb-10 lg:pt-28">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_18%,rgba(242,184,75,0.09),transparent_34rem)]" />
       <div className="relative mx-auto grid w-full min-w-0 grid-cols-1 max-w-6xl items-center gap-9 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
-        <motion.div className="w-full min-w-0" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>
+        <div className="hero-enter hero-enter-left w-full min-w-0">
           <p className="mb-4 text-xs font-semibold tracking-[0.12em] text-amber-300 sm:text-sm">DATA ENGINEERING · BIG DATA</p>
           <h1 id="hero-title" className="w-full max-w-full whitespace-normal break-words text-[clamp(1.85rem,7vw,3.65rem)] font-bold leading-[1.08] tracking-tight text-white">
             <span className="block sm:inline">Muhammad</span>{" "}<span className="block sm:inline">Saadawy</span>
@@ -50,9 +49,9 @@ export default function Hero() {
             <a href="https://www.linkedin.com/in/muhammad-saadawy" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className="transition hover:text-amber-300"><FaLinkedin size={19} /></a>
             <a href="mailto:elsameenm@gmail.com" aria-label="Email Muhammad" className="transition hover:text-amber-300"><MdEmail size={20} /></a>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div className="grid min-w-0 w-full gap-4 sm:gap-5" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, delay: 0.08 }}>
+        <div className="hero-enter hero-enter-right grid min-w-0 w-full gap-4 sm:gap-5">
           <div className="mx-auto w-full max-w-[min(100%,280px)] overflow-hidden rounded-2xl border border-white/10 bg-[#172033] shadow-[0_22px_60px_rgba(2,8,23,.18)] lg:max-w-[260px]">
             <img
               src="/images/profile-560.webp"
@@ -85,7 +84,7 @@ export default function Hero() {
               Explore the project <FiArrowRight aria-hidden="true" />
             </a>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

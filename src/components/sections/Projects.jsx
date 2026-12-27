@@ -75,12 +75,12 @@ export default function Projects() {
   };
 
   return (
-    <section id="projects" className="px-4 py-16 sm:px-6 sm:py-20">
+    <section aria-labelledby="projects-title" className="px-4 py-16 sm:px-6 sm:py-20">
       <div className="mx-auto max-w-6xl">
         <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="mb-2 text-xs font-semibold tracking-[0.12em] text-amber-300">SELECTED WORK</p>
-            <h2 className="text-3xl font-semibold tracking-tight text-[#E8ECF4] sm:text-4xl">Projects built around the data pipeline.</h2>
+            <h2 id="projects-title" className="text-3xl font-semibold tracking-tight text-[#E8ECF4] sm:text-4xl">Projects built around the data pipeline.</h2>
           </div>
           <p className="max-w-md text-sm leading-6 text-slate-400">From source ingestion and distributed processing to analytical products and applied ML.</p>
         </div>

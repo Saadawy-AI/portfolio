@@ -111,6 +111,44 @@ a, button { -webkit-tap-highlight-color: transparent; }
   to { background-position-x: -220%; }
 }
 
+@keyframes hero-enter-left {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes hero-enter-right {
+  from { opacity: 0; transform: translate3d(16px, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes navbar-enter {
+  from { opacity: 0; transform: translate3d(0, -12px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes navbar-menu-enter {
+  from { opacity: 0; transform: translate3d(0, -8px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes assistant-window-enter {
+  from { opacity: 0; transform: translate3d(0, 12px, 0) scale(.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.hero-enter-left { animation: hero-enter-left 450ms ease-out both; }
+.hero-enter-right { animation: hero-enter-right 500ms 80ms ease-out both; }
+.navbar-enter { animation: navbar-enter 300ms ease-out both; }
+.navbar-menu-enter { animation: navbar-menu-enter 180ms ease-out both; }
+.assistant-window-enter { animation: assistant-window-enter 180ms ease-out both; }
+.assistant-trigger:hover { transform: translateY(-2px); }
+.assistant-trigger:active { transform: scale(.97); }
+.section-reveal { opacity: 1; transform: none; }
+html.motion-ready .section-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 550ms ease-out, transform 550ms ease-out;
+}
+html.motion-ready .section-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
 :root[data-theme="light"] body { background: var(--page-bg); color: var(--text-primary); }
 :root[data-theme="light"] [class*="bg-[#0E1420]"],
 :root[data-theme="light"] [class*="bg-[#080D16]"] { background-color: var(--page-bg) !important; }
@@ -155,6 +193,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   margin: -3px 0 0 -3px;
   background: #F2B84B;
   box-shadow: 0 0 12px rgba(242,184,75,.5);
+  transition: opacity 120ms ease;
 }
 .custom-cursor-ring {
   width: 34px;
@@ -162,7 +201,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   margin: -17px 0 0 -17px;
   border: 1px solid rgba(242,184,75,.62);
   background: rgba(242,184,75,.035);
-  transition: width 180ms ease, height 180ms ease, margin 180ms ease, background 180ms ease;
+  transition: transform 95ms ease-out, opacity 120ms ease, width 180ms ease, height 180ms ease, margin 180ms ease, background 180ms ease;
 }
 .custom-cursor-ring.is-interactive {
   width: 48px;
@@ -179,6 +218,8 @@ body.has-custom-cursor, body.has-custom-cursor a, body.has-custom-cursor button,
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  html.motion-ready .section-reveal,
+  html.motion-ready .section-reveal.is-visible { opacity: 1 !important; transform: none !important; }
   *, *::before, *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;

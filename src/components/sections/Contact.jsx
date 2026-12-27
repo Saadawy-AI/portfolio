@@ -38,11 +38,11 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="px-5 py-20 sm:px-6 sm:py-24">
+    <section aria-labelledby="contact-title" className="px-5 py-20 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-3xl">
         <div className="mb-8">
           <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-cyan-300">Get in touch</p>
-          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">Hiring for a data role?</h2>
+          <h2 id="contact-title" className="text-3xl font-bold tracking-tight text-white sm:text-4xl">Hiring for a data role?</h2>
           <p className="mt-3 text-sm leading-6 text-gray-400">Send me a message. I’m open to Data Engineering internships and junior opportunities.</p>
         </div>
 

@@ -119,7 +119,7 @@ export default function ProjectDetails({ slug }) {
               decoding="async"
               className="max-h-[560px] w-full rounded-xl bg-[#0E1420] object-contain"
             />
-            <figcaption className="px-2 pb-1 pt-3 text-xs text-slate-500">Project implementation visual</figcaption>
+            <figcaption className="px-2 pb-1 pt-3 text-xs text-slate-400">Project implementation visual</figcaption>
           </figure>
 
           <section className="mt-10 grid gap-4 md:grid-cols-3">
@@ -178,11 +178,11 @@ export default function ProjectDetails({ slug }) {
 
           <nav aria-label="Other project case studies" className="mt-8 grid gap-3 sm:grid-cols-2">
             <a href={`/projects/${previous.slug}/`} className="glass-surface rounded-xl p-4 transition hover:border-amber-300/40">
-              <span className="text-xs text-slate-500">Previous case study</span>
+              <span className="text-xs text-slate-400">Previous case study</span>
               <span className="mt-1 block text-sm font-semibold text-[#E8ECF4]">{previous.title}</span>
             </a>
             <a href={`/projects/${next.slug}/`} className="glass-surface rounded-xl p-4 text-right transition hover:border-amber-300/40">
-              <span className="text-xs text-slate-500">Next case study</span>
+              <span className="text-xs text-slate-400">Next case study</span>
               <span className="mt-1 block text-sm font-semibold text-[#E8ECF4]">{next.title}</span>
             </a>
           </nav>

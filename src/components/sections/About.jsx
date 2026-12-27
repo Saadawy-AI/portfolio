@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 
 export default function About() {
   return (
-    <section id="about" className="px-4 py-16 sm:px-6 sm:py-20">
+    <section aria-labelledby="about-title" className="px-4 py-16 sm:px-6 sm:py-20">
       <div className="mx-auto grid max-w-6xl items-center gap-9 lg:grid-cols-[0.72fr_1.28fr]">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
@@ -31,7 +31,7 @@ export default function About() {
           className="max-w-2xl"
         >
           <p className="mb-2 text-xs font-semibold tracking-[0.12em] text-amber-300">ABOUT</p>
-          <h2 className="text-3xl font-semibold tracking-tight text-[#E8ECF4] sm:text-4xl">I care about the work before the dashboard.</h2>
+          <h2 id="about-title" className="text-3xl font-semibold tracking-tight text-[#E8ECF4] sm:text-4xl">I care about the work before the dashboard.</h2>
           <p className="mt-5 text-sm leading-7 text-slate-300 sm:text-base">
             I like the part of data work that happens before the dashboard: getting messy sources to arrive on time, in the right shape, with a clear history.
           </p>

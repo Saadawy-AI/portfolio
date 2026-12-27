@@ -27,6 +27,12 @@
           "content",
           theme === "light" ? "#F6F8FC" : "#0E1420"
         );
+        if (
+          "IntersectionObserver" in window &&
+          !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          document.documentElement.classList.add("motion-ready");
+        }
       } catch {}
     </script>
     <meta name="robots" content="index, follow" />

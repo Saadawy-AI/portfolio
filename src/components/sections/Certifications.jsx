@@ -48,11 +48,11 @@ const certifications = [
 
 export default function Certifications() {
   return (
-    <section id="certifications" className="px-4 py-16 sm:px-6 sm:py-20">
+    <section aria-labelledby="certifications-title" className="px-4 py-16 sm:px-6 sm:py-20">
       <div className="mx-auto max-w-6xl">
         <div className="mb-8 max-w-2xl">
           <p className="mb-2 text-xs font-semibold tracking-[0.12em] text-amber-300">CERTIFICATIONS</p>
-          <h2 className="text-3xl font-semibold tracking-tight text-[#E8ECF4] sm:text-4xl">Training backed by credentials.</h2>
+          <h2 id="certifications-title" className="text-3xl font-semibold tracking-tight text-[#E8ECF4] sm:text-4xl">Training backed by credentials.</h2>
           <p className="mt-3 text-sm leading-6 text-slate-400">Selected professional and technical certificates, with links to the source documents.</p>
         </div>
 

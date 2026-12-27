@@ -99,7 +99,7 @@ export default function ChatWindow({ close }) {
       role="dialog"
       aria-modal="false"
       aria-label="Portfolio assistant"
-      className="glass-surface fixed inset-x-3 bottom-20 z-[9999] flex h-[min(650px,calc(100dvh-6rem))] flex-col rounded-2xl border border-amber-300/20 bg-[#08111f]/[0.98] p-3 shadow-[0_24px_80px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:inset-x-auto sm:bottom-28 sm:right-8 sm:w-[390px] sm:p-4"
+      className="glass-surface assistant-window-enter fixed inset-x-3 bottom-20 z-[9999] flex h-[min(650px,calc(100dvh-6rem))] flex-col rounded-2xl border border-amber-300/20 bg-[#08111f]/[0.98] p-3 shadow-[0_24px_80px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:inset-x-auto sm:bottom-28 sm:right-8 sm:w-[390px] sm:p-4"
     >
       <header className="mb-3 flex items-center justify-between gap-3 border-b border-white/[0.07] pb-3">
         <div>

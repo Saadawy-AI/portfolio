@@ -1,14 +1,31 @@
-import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
 
-export default function SectionWrapper({ children }) {
+export default function SectionWrapper({ children, id }) {
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const element = sectionRef.current;
+    if (!element) return undefined;
+
+    if (!("IntersectionObserver" in window)) {
+      element.classList.add("is-visible");
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        element.classList.add("is-visible");
+        observer.unobserve(element);
+      }
+    }, { threshold: 0.08 });
+
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 22 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.55, ease: "easeOut" }}
-    >
+    <div id={id} ref={sectionRef} className="section-reveal">
       {children}
-    </motion.div>
+    </div>
   );
 }
