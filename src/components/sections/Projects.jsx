@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+
 import { FiArrowRight, FiExternalLink, FiGithub, FiX } from "react-icons/fi";
 import { trackEvent } from "../../utils/analytics";
 import projects from "../../data/projects";
@@ -87,13 +87,9 @@ export default function Projects() {
 
         <div className="grid gap-4 md:grid-cols-2">
           {projects.map((project, index) => (
-            <motion.article
+            <article
               key={project.slug}
               id={projectAnchor(project)}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.3, delay: Math.min(index * 0.035, 0.12) }}
               className={`glass-surface overflow-hidden rounded-2xl ${index === 0 ? "md:col-span-2" : ""}`}
             >
               <div className={index === 0 ? "grid lg:grid-cols-[1.02fr_0.98fr]" : ""}>
@@ -112,8 +108,9 @@ export default function Projects() {
                       : "(min-width: 1280px) 568px, (min-width: 768px) 50vw, 100vw"}
                     alt={`${project.title} project architecture or dashboard preview`}
                     {...getImageDimensions(project.image)}
-                    loading="lazy"
-                    decoding="async"
+                    loading={index === 0 ? "eager" : "lazy"}
+                    fetchPriority={index === 0 ? "high" : "auto"}
+                    decoding={index === 0 ? "sync" : "async"}
                     className={`w-full object-cover transition duration-500 group-hover:scale-[1.015] ${index === 0 ? "h-full min-h-[240px] max-h-[360px]" : "h-44 sm:h-48"}`}
                   />
                 </button>
@@ -161,33 +158,26 @@ export default function Projects() {
                   </div>
                 </div>
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
       </div>
 
-      <AnimatePresence>
-        {selectedProject && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedProject(null)}
-            role="presentation"
-            className="fixed inset-0 z-[99999] flex items-center justify-center bg-[#080D16]/85 p-3 backdrop-blur-sm sm:p-5"
+      {selectedProject && (
+        <div
+          onClick={() => setSelectedProject(null)}
+          role="presentation"
+          className="project-modal-backdrop fixed inset-0 z-[99999] flex items-center justify-center bg-[#080D16]/85 p-3 backdrop-blur-sm sm:p-5"
+        >
+          <div
+            ref={modalRef}
+            onClick={(event) => event.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="project-modal-title"
+            tabIndex={-1}
+            className="project-modal-panel max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl overflow-y-auto rounded-2xl border border-white/10 bg-[#172033] p-5 outline-none sm:max-h-[90svh] sm:p-7"
           >
-            <motion.div
-              ref={modalRef}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 10 }}
-              onClick={(event) => event.stopPropagation()}
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="project-modal-title"
-              tabIndex={-1}
-              className="max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl overflow-y-auto rounded-2xl border border-white/10 bg-[#172033] p-5 outline-none sm:max-h-[90svh] sm:p-7"
-            >
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="text-xs text-amber-300">{selectedProject.category}</p>
@@ -258,10 +248,9 @@ export default function Projects() {
                 <a href={selectedProject.github} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("project_github_click", { project: selectedProject.title })} className="inline-flex items-center gap-2 rounded-lg bg-amber-300 px-4 py-2.5 text-xs font-semibold text-[#0E1420] hover:bg-amber-200"><FiGithub /> GitHub</a>
                 {selectedProject.demo && <a href={selectedProject.demo} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("project_demo_click", { project: selectedProject.title })} className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-4 py-2.5 text-xs font-semibold text-slate-200 hover:border-amber-300/40 hover:text-amber-200"><FiExternalLink /> {selectedProject.demoLabel || "Demo"}</a>}
               </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

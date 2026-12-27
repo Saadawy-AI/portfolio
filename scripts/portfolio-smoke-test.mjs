@@ -16,7 +16,9 @@ const themeProvider = read("src/components/common/ThemeProvider.jsx");
 const footer = read("src/components/layout/Footer.jsx");
 const sectionWrapper = read("src/components/common/SectionWrapper.jsx");
 const customCursor = read("src/components/common/CustomCursor.jsx");
+const projectDetailsSource = read("src/pages/ProjectDetails.jsx");
 const app = read("src/App.jsx");
+const entry = read("src/main.jsx");
 const nav = read("src/components/layout/Navbar.jsx");
 const html = read("index.html");
 const skills = read("src/components/sections/Skills.jsx");
@@ -101,12 +103,23 @@ assert.ok(!nav.includes("framer-motion") && !hero.includes("framer-motion"), "Th
 assert.ok(!sectionWrapper.includes("framer-motion") && !customCursor.includes("framer-motion"), "Scroll reveals and the custom cursor must use lightweight native browser APIs.");
 assert.ok(nav.includes("navbar-enter") && nav.includes("navbar-menu-enter") && hero.includes("hero-enter-left") && hero.includes("hero-enter-right"), "Native CSS motion must preserve the Hero and navigation entrance animations.");
 assert.ok(sectionWrapper.includes("IntersectionObserver") && sectionWrapper.includes("section-reveal"), "Section reveal animations must remain viewport-triggered.");
+assert.ok(sectionWrapper.includes('getBoundingClientRect().top < window.innerHeight') && sectionWrapper.includes('classList.add("will-reveal")') && styles.includes(".section-reveal.will-reveal"), "Only below-the-fold sections should receive scroll-reveal hiding and transitions.");
+const firstProjectCard = projectUi.slice(
+  projectUi.indexOf("projects.map((project, index) => ("),
+  projectUi.indexOf("</article>")
+);
+assert.ok(firstProjectCard && !firstProjectCard.includes("whileInView") && !firstProjectCard.includes("initial="), "The initially visible first project card must not delay the page LCP with an entrance animation.");
+assert.ok(!projectUi.includes("framer-motion") && !projectUi.includes("<motion.") && styles.includes(".project-modal-backdrop") && styles.includes(".project-modal-panel"), "Project cards and their details modal must use lightweight CSS transitions without pulling Framer Motion into the initial project chunk.");
 assert.ok(customCursor.includes("matchMedia") && customCursor.includes("pointer: fine") && customCursor.includes("prefers-reduced-motion"), "The custom cursor must only activate for precise pointers when reduced motion is not requested.");
 assert.ok(html.includes('classList.add("motion-ready")') && styles.includes("html.motion-ready .section-reveal"), "Scroll animations must be enabled before first paint without hiding content for reduced-motion users.");
+assert.ok(projectDetailsSource.includes('figcaption className="px-2 pb-1 pt-3 text-xs text-slate-400"') && projectDetailsSource.includes('Previous case study</span>') && projectDetailsSource.includes('Next case study</span>'), "Project case study captions and navigation labels must meet text contrast requirements.");
 assert.ok(app.includes('href="#main-content"') && app.includes('id="main-content"'), "Keyboard users need a skip-to-content link.");
 assert.ok(!app.includes("ScrollProgress"), "The fixed scroll indicator must not overlap mobile content.");
 assert.ok(app.includes("ThemeProvider") && app.includes("ProjectDetails"), "Theme and project routes must be wired.");
 assert.ok(app.includes("IntersectionObserver") && app.includes("rootMargin: \"480px 0px\""), "Below-the-fold sections must wait for viewport proximity before importing their chunks.");
+assert.ok(app.includes("eagerProjectsOnDesktop") && app.includes("eagerProjectsModule") && app.includes('sectionId="projects" eager={eagerProjectsOnDesktop}'), "Desktop viewports must preload the above-the-fold projects section while mobile keeps it deferred.");
+assert.ok(entry.includes("desktopProjectsVisible") && entry.includes('await import("./components/sections/Projects")') && entry.includes("bootstrapPortfolio();"), "Desktop entry must wait for the first visible projects chunk before initial render, without delaying mobile startup.");
+assert.ok(app.includes('className={eager ? "min-h-[1772px] xl:min-h-[1694px]" : undefined}'), "Desktop project skeletons must reserve responsive measured section heights to prevent layout shifts.");
 assert.ok(app.includes('role="status" aria-live="polite" aria-label="Loading section"'), "Loading skeletons must expose a valid accessible status landmark.");
 assert.ok(app.includes("<NotFound />"), "Unknown routes must render a real not-found page.");
 assert.ok(exists("src/components/common/CustomCursor.jsx") && exists("src/components/common/ThemeProvider.jsx") && exists("src/pages/ProjectDetails.jsx"), "Theme and project files must exist.");
@@ -130,11 +143,13 @@ assert.ok(chatWindow.includes("assistant-window-enter"), "The assistant window m
 assert.ok(chatWindow.includes("voiceLanguage") && chatWindow.includes("ar-EG") && chatWindow.includes('dir="auto"'), "The assistant must support Arabic voice input and bidirectional message text.");
 assert.ok(imageUtils.includes("getResponsiveImageSrcSet") && imageUtils.includes("400, 640, 960, 1280"), "Project images must expose responsive WebP variants.");
 assert.ok(projectUi.includes("getResponsiveImageSrcSet(project.image)") && projectUi.includes("sizes="), "Project cards must request image sizes appropriate to their display area.");
+assert.ok(projectUi.includes('loading={index === 0 ? "eager" : "lazy"}') && projectUi.includes('fetchPriority={index === 0 ? "high" : "auto"}') && projectUi.includes('decoding={index === 0 ? "sync" : "async"}'), "The first visible project image must receive eager high-priority decoding while lower cards remain lazy.");
 assert.ok(styles.includes("/fonts/ibm-plex-sans.woff2") && styles.includes("/fonts/ibm-plex-mono.woff2"), "Typography must use locally hosted IBM Plex fonts.");
 assert.ok(styles.includes(".text-amber-100") && styles.includes(".text-slate-200"), "Light theme must retain readable project result labels and secondary actions.");
 assert.ok(read("public/images/projects/smart-city-streaming-architecture.svg").includes("Replay &amp; recovery"), "Smart City architecture SVG must be XML-safe.");
 assert.ok(!html.includes("fonts.googleapis.com") && !html.includes("fonts.gstatic.com"), "Google Fonts must not block the initial render.");
 assert.ok(html.includes("/images/profile-560.webp") && html.includes("imagesrcset="), "The hero portrait must be discoverable through an image preload.");
+assert.ok(html.includes("/images/projects/egypt-air-quality-640.webp") && html.includes('media="(min-width: 1024px) and (min-height: 900px)"'), "The first project image must be preloaded only when it can enter a tall desktop viewport.");
 assert.ok(themeProvider.includes('meta[name="theme-color"]'), "The browser theme color must follow the selected theme.");
 assert.ok(footer.includes("text-slate-400"), "Footer secondary text must use accessible contrast colors.");
 assert.ok(!assistant.includes("VITE_GEMINI_API_KEY"), "Private AI keys must never be placed in client-side code.");

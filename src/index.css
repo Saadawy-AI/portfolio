@@ -131,20 +131,30 @@ a, button { -webkit-tap-highlight-color: transparent; }
   from { opacity: 0; transform: translate3d(0, 12px, 0) scale(.985); }
   to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
+@keyframes project-modal-backdrop-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes project-modal-panel-enter {
+  from { opacity: 0; transform: translate3d(0, 10px, 0) scale(.99); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
 .hero-enter-left { animation: hero-enter-left 450ms ease-out both; }
 .hero-enter-right { animation: hero-enter-right 500ms 80ms ease-out both; }
 .navbar-enter { animation: navbar-enter 300ms ease-out both; }
 .navbar-menu-enter { animation: navbar-menu-enter 180ms ease-out both; }
 .assistant-window-enter { animation: assistant-window-enter 180ms ease-out both; }
+.project-modal-backdrop { animation: project-modal-backdrop-enter 150ms ease-out both; }
+.project-modal-panel { animation: project-modal-panel-enter 180ms ease-out both; }
 .assistant-trigger:hover { transform: translateY(-2px); }
 .assistant-trigger:active { transform: scale(.97); }
 .section-reveal { opacity: 1; transform: none; }
-html.motion-ready .section-reveal {
+html.motion-ready .section-reveal.will-reveal {
   opacity: 0;
   transform: translate3d(0, 22px, 0);
   transition: opacity 550ms ease-out, transform 550ms ease-out;
 }
-html.motion-ready .section-reveal.is-visible {
+html.motion-ready .section-reveal.will-reveal.is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0);
 }

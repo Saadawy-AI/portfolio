@@ -7,11 +7,11 @@ export default function SectionWrapper({ children, id }) {
     const element = sectionRef.current;
     if (!element) return undefined;
 
-    if (!("IntersectionObserver" in window)) {
-      element.classList.add("is-visible");
-      return undefined;
-    }
+    if (!("IntersectionObserver" in window)) return undefined;
 
+    if (element.getBoundingClientRect().top < window.innerHeight) return undefined;
+
+    element.classList.add("will-reveal");
     const observer = new IntersectionObserver((entries) => {
       if (entries.some((entry) => entry.isIntersecting)) {
         element.classList.add("is-visible");

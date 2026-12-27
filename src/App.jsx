@@ -7,7 +7,12 @@ import CustomCursor from "./components/common/CustomCursor";
 import { ThemeProvider } from "./components/common/ThemeProvider";
 import ProjectDetails from "./pages/ProjectDetails";
 
-const Projects = lazy(() => import("./components/sections/Projects"));
+const eagerProjectsOnDesktop = typeof window !== "undefined"
+  && window.matchMedia("(min-width: 1024px) and (min-height: 900px)").matches;
+const eagerProjectsModule = eagerProjectsOnDesktop
+  ? import("./components/sections/Projects")
+  : null;
+const Projects = lazy(() => eagerProjectsModule || import("./components/sections/Projects"));
 const Experience = lazy(() => import("./components/sections/Experience"));
 const Skills = lazy(() => import("./components/sections/Skills"));
 const About = lazy(() => import("./components/sections/About"));
@@ -29,15 +34,15 @@ function SectionFallback() {
   );
 }
 
-function DeferredSection({ children, sectionId }) {
+function DeferredSection({ children, sectionId, eager = false }) {
   const sectionRef = useRef(null);
   const [shouldLoad, setShouldLoad] = useState(
-    () => typeof window !== "undefined" && !("IntersectionObserver" in window)
+    () => eager || (typeof window !== "undefined" && !("IntersectionObserver" in window))
   );
 
   useEffect(() => {
     const node = sectionRef.current;
-    if (!node || !("IntersectionObserver" in window)) return undefined;
+    if (shouldLoad || !node || !("IntersectionObserver" in window)) return undefined;
 
     const observer = new IntersectionObserver((entries) => {
       if (entries.some((entry) => entry.isIntersecting)) {
@@ -48,11 +53,15 @@ function DeferredSection({ children, sectionId }) {
 
     observer.observe(node);
     return () => observer.disconnect();
-  }, []);
+  }, [shouldLoad]);
 
   return (
     <SectionWrapper id={sectionId}>
-      <div ref={sectionRef} aria-busy={!shouldLoad}>
+      <div
+        ref={sectionRef}
+        aria-busy={!shouldLoad}
+        className={eager ? "min-h-[1772px] xl:min-h-[1694px]" : undefined}
+      >
         {shouldLoad ? <Suspense fallback={<SectionFallback />}>{children}</Suspense> : <SectionFallback />}
       </div>
     </SectionWrapper>
@@ -72,7 +81,7 @@ function PortfolioHome() {
       <Navbar />
       <main id="main-content" className="relative min-w-0">
         <Hero />
-        <DeferredSection sectionId="projects"><Projects /></DeferredSection>
+        <DeferredSection sectionId="projects" eager={eagerProjectsOnDesktop}><Projects /></DeferredSection>
         <DeferredSection sectionId="experience"><Experience /></DeferredSection>
         <DeferredSection sectionId="skills"><Skills /></DeferredSection>
         <DeferredSection sectionId="about"><About /></DeferredSection>
