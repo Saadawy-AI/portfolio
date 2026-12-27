@@ -170,6 +170,9 @@ assert.ok(read("package.json").includes("prerender-project-pages.mjs"), "Product
 assert.ok(exists("scripts/prerender-project-pages.mjs"), "Project prerender script must exist.");
 assert.ok(read("vercel.json").includes('"trailingSlash": true'), "Project routes must resolve to generated static directories without SPA rewrites.");
 assert.ok(!read("vercel.json").includes("\"rewrites\""), "Static project HTML must not be shadowed by a root SPA rewrite.");
+for (const header of ["X-Content-Type-Options", "X-Frame-Options", "Referrer-Policy", "Permissions-Policy"]) {
+  assert.ok(read("vercel.json").includes(header), "Missing security response header: " + header);
+}
 const projectDetails = read("src/pages/ProjectDetails.jsx");
 assert.ok(projectDetails.includes("twitter:description") && projectDetails.includes("project-structured-data"), "Project details must keep social metadata and structured data in sync.");
 assert.ok(projectDetails.includes("Skip to project details"), "Project details need a keyboard skip link.");

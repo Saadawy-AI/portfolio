@@ -12,6 +12,22 @@ local ttl = redis.call("PTTL", KEYS[1])
 return {current, ttl}
 `;
 
+function isAllowedContactOrigin(req) {
+  const origin = req.headers?.origin;
+  if (origin === undefined || origin === null || origin === "") return true;
+  if (typeof origin !== "string") return false;
+
+  const configuredOrigins = (process.env.CONTACT_ALLOWED_ORIGINS || "")
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean);
+  const allowedOrigins = configuredOrigins.length
+    ? configuredOrigins
+    : ["https://saadawy-portfolio.vercel.app"];
+
+  return allowedOrigins.includes(origin);
+}
+
 async function enforceRateLimit(req) {
   const redisUrl = process.env.UPSTASH_REDIS_REST_URL;
   const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN;
@@ -74,6 +90,10 @@ export default async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return res.status(405).json({ error: "Method not allowed" });
+  }
+
+  if (!isAllowedContactOrigin(req)) {
+    return res.status(403).json({ error: "Requests from this origin are not allowed." });
   }
 
   const { name, email, message, company } = req.body || {};

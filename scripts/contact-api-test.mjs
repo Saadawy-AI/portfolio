@@ -21,8 +21,8 @@ function responseMock() {
   };
 }
 
-async function invoke(method, body) {
-  const req = { method, body };
+async function invoke(method, body, headers = {}) {
+  const req = { method, body, headers };
   const res = responseMock();
   await handler(req, res);
   return res;
@@ -34,6 +34,7 @@ const originalEnv = {
   from: process.env.CONTACT_FROM_EMAIL,
   redisUrl: process.env.UPSTASH_REDIS_REST_URL,
   redisToken: process.env.UPSTASH_REDIS_REST_TOKEN,
+  allowedOrigins: process.env.CONTACT_ALLOWED_ORIGINS,
 };
 const originalFetch = globalThis.fetch;
 
@@ -43,6 +44,19 @@ try {
   delete process.env.CONTACT_FROM_EMAIL;
   delete process.env.UPSTASH_REDIS_REST_URL;
   delete process.env.UPSTASH_REDIS_REST_TOKEN;
+  delete process.env.CONTACT_ALLOWED_ORIGINS;
+
+  const blockedOrigin = await invoke("POST", {
+    name: "Test User",
+    email: "test@example.com",
+    message: "Cross-origin submission",
+  }, { origin: "https://attacker.example" });
+  assert.equal(blockedOrigin.statusCode, 403);
+
+  process.env.CONTACT_ALLOWED_ORIGINS = "https://preview.example";
+  const configuredOrigin = await invoke("POST", {}, { origin: "https://preview.example" });
+  assert.equal(configuredOrigin.statusCode, 400, "A configured preview origin should pass the origin gate and reach payload validation.");
+  delete process.env.CONTACT_ALLOWED_ORIGINS;
 
   const method = await invoke("GET");
   assert.equal(method.statusCode, 405);
@@ -100,7 +114,7 @@ try {
     email: "test@example.com",
     message: "A genuine enquiry",
     company: "",
-  });
+  }, { origin: "https://saadawy-portfolio.vercel.app" });
   assert.equal(sent.statusCode, 200);
   assert.deepEqual(sent.payload, { ok: true });
   assert.equal(sentPayload.to[0], "owner@example.com");
@@ -162,6 +176,7 @@ try {
     CONTACT_FROM_EMAIL: originalEnv.from,
     UPSTASH_REDIS_REST_URL: originalEnv.redisUrl,
     UPSTASH_REDIS_REST_TOKEN: originalEnv.redisToken,
+    CONTACT_ALLOWED_ORIGINS: originalEnv.allowedOrigins,
   })) {
     if (value === undefined) delete process.env[key];
     else process.env[key] = value;
