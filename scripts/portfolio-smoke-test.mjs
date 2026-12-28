@@ -99,6 +99,9 @@ assert.ok(hero.includes("aria-haspopup=\"dialog\"") && hero.includes("Open full-
 assert.ok(hero.includes("createPortal(") && hero.includes("document.body"), "The enlarged portrait dialog must render at document level above the page layout.");
 assert.ok(hero.includes("role=\"dialog\"") && hero.includes("aria-modal=\"true\"") && hero.includes("/images/profile-nti-1120.webp"), "The enlarged portrait must open in an accessible full-screen dialog using the high-resolution image.");
 assert.ok(hero.includes("event.key === \"Escape\"") && hero.includes("portraitCloseRef.current?.focus()") && hero.includes("portraitTrigger?.focus()"), "The portrait dialog must support Escape and restore keyboard focus.");
+assert.ok(hero.includes("window.history.pushState") && hero.includes("PORTRAIT_HISTORY_KEY"), "Opening the portrait must add a temporary same-page history entry.");
+assert.ok(hero.includes("window.addEventListener(\"popstate\"") && hero.includes("event.state?.[PORTRAIT_HISTORY_KEY]"), "The browser Back and Forward buttons must synchronize the portrait dialog state.");
+assert.ok(hero.includes("window.history.back()") && hero.includes("onClick={closePortrait}"), "Closing the portrait manually must consume its temporary history entry.");
 assert.ok(hero.includes("event.target === event.currentTarget") && hero.includes("document.body.style.overflow = \"hidden\"") && hero.includes("document.documentElement.style.overflow = \"hidden\""), "The portrait dialog must close on backdrop click and prevent background scrolling on mobile and desktop.");
 assert.ok(!about.includes("<img") && about.includes("Looking for"), "About shows a facts panel instead of repeating the Hero portrait.");
 assert.ok(hero.includes("Sources") && hero.includes("Kafka") && hero.includes("Spark") && hero.includes("Delta") && hero.includes("Dashboard"), "Hero must include the interactive data pipeline.");
