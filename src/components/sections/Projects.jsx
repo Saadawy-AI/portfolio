@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { FiArrowRight, FiChevronLeft, FiChevronRight, FiExternalLink, FiGithub, FiSearch, FiX } from "react-icons/fi";
+import { FiArrowRight, FiChevronLeft, FiChevronRight, FiExternalLink, FiGithub, FiMaximize2, FiSearch, FiX } from "react-icons/fi";
 import { trackEvent } from "../../utils/analytics";
 import projects from "../../data/projects";
 import { getImageDimensions, getResponsiveImageSrcSet } from "../../utils/responsiveImages";
@@ -14,9 +14,13 @@ export default function Projects() {
     () => projects.find((project) => `#${projectAnchor(project)}` === window.location.hash) || null
   );
   const [modalScrollProgress, setModalScrollProgress] = useState(0);
+  const [lightboxProject, setLightboxProject] = useState(null);
+  const isProjectImageOpenRef = useRef(false);
   const modalRef = useRef(null);
   const modalContentRef = useRef(null);
   const triggerRef = useRef(null);
+  const projectImageTriggerRef = useRef(null);
+  const projectImageCloseRef = useRef(null);
   const touchStartRef = useRef(null);
   const isNavigatingRef = useRef(false);
 
@@ -49,6 +53,10 @@ export default function Projects() {
   }, []);
 
   useEffect(() => {
+    isProjectImageOpenRef.current = Boolean(lightboxProject);
+  }, [lightboxProject]);
+
+  useEffect(() => {
     if (!selectedProject) return undefined;
 
     window.history.replaceState(window.history.state, "", `#${projectAnchor(selectedProject)}`);
@@ -70,6 +78,7 @@ export default function Projects() {
     getFocusable()[0]?.focus();
 
     const onKeyDown = (event) => {
+      if (isProjectImageOpenRef.current) return;
       if (event.key === "Escape") {
         setSelectedProject(null);
         return;
@@ -122,6 +131,57 @@ export default function Projects() {
       focusTarget?.focus({ preventScroll: true });
     };
   }, [selectedProject, goToAdjacentProject]);
+
+  useEffect(() => {
+    if (!lightboxProject) return undefined;
+
+    const content = modalContentRef.current;
+    const previousContentOverflow = content?.style.overflow || "";
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousRootOverflow = document.documentElement.style.overflow;
+    if (content) content.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+
+    const closeButton = projectImageCloseRef.current;
+    const imageTrigger = projectImageTriggerRef.current;
+    closeButton?.focus();
+
+    const handleImageKeyDown = (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        setLightboxProject(null);
+        trackEvent("project_image_close", { project: lightboxProject.title });
+        return;
+      }
+      if (event.key === "Tab") {
+        event.preventDefault();
+        closeButton?.focus();
+      }
+    };
+
+    window.addEventListener("keydown", handleImageKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleImageKeyDown);
+      if (content) content.style.overflow = previousContentOverflow;
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousRootOverflow;
+      imageTrigger?.focus({ preventScroll: true });
+    };
+  }, [lightboxProject]);
+
+  const openProjectImage = (project, element) => {
+    projectImageTriggerRef.current = element;
+    trackEvent("project_image_open", { project: project.title });
+    setLightboxProject(project);
+  };
+
+  const closeProjectImage = () => {
+    if (!lightboxProject) return;
+    trackEvent("project_image_close", { project: lightboxProject.title });
+    setLightboxProject(null);
+  };
 
   const openProject = (project, element) => {
     triggerRef.current = element;
@@ -227,10 +287,10 @@ export default function Projects() {
               <div>
                 <button
                   type="button"
-                  onClick={(event) => openProject(project, event.currentTarget)}
+                  onClick={(event) => openProjectImage(project, event.currentTarget)}
                   aria-haspopup="dialog"
-                  aria-label={`Open case study: ${project.title}`}
-                  className="group block w-full overflow-hidden bg-[#101827] text-left"
+                  aria-label={`Open full-size image: ${project.title}`}
+                  className="project-image-trigger group relative block w-full overflow-hidden bg-[#101827] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-300"
                 >
                   <img
                     src={project.image}
@@ -245,6 +305,10 @@ export default function Projects() {
                       ? "h-auto w-full object-contain transition duration-500 group-hover:scale-[1.01]"
                       : "h-44 w-full object-cover object-left-top transition duration-500 group-hover:scale-[1.015] sm:h-48"}
                   />
+                  <span className="project-image-expand absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-[#101827]/90 px-3 py-2 text-[10px] font-semibold text-white shadow-lg backdrop-blur-sm transition sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
+                    <FiMaximize2 size={13} aria-hidden="true" />
+                    View full image
+                  </span>
                 </button>
                 <div className="flex min-w-0 flex-col p-5 sm:p-6">
                   <div className="flex items-center justify-between gap-3">
@@ -383,16 +447,29 @@ export default function Projects() {
               onScroll={handleModalScroll}
               className="project-modal-content min-h-0 flex-1 touch-pan-y overscroll-contain overflow-y-auto px-4 py-4 [scrollbar-color:rgba(148,163,184,.4)_transparent] [scrollbar-width:thin] sm:px-7 sm:py-6"
             >
-              <img
-                src={selectedProject.image}
-                srcSet={getResponsiveImageSrcSet(selectedProject.image)}
-                sizes="(min-width: 768px) 720px, calc(100vw - 2rem)"
-                alt={selectedProject.imageAlt || selectedProject.title + " project visual"}
-                {...getImageDimensions(selectedProject.image)}
-                loading="eager"
-                decoding="async"
-                className="max-h-44 w-full rounded-xl border border-white/10 bg-[#0E1420] object-contain sm:max-h-64"
-              />
+              <button
+                ref={projectImageTriggerRef}
+                type="button"
+                onClick={(event) => openProjectImage(selectedProject, event.currentTarget)}
+                aria-haspopup="dialog"
+                aria-label={`Open full-size image for ${selectedProject.title}`}
+                className="project-image-trigger group relative flex w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#0E1420] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+              >
+                <img
+                  src={selectedProject.image}
+                  srcSet={getResponsiveImageSrcSet(selectedProject.image)}
+                  sizes="(min-width: 768px) 720px, calc(100vw - 2rem)"
+                  alt={selectedProject.imageAlt || selectedProject.title + " project visual"}
+                  {...getImageDimensions(selectedProject.image)}
+                  loading="eager"
+                  decoding="async"
+                  className="max-h-44 w-full object-contain transition duration-300 group-hover:scale-[1.01] sm:max-h-64"
+                />
+                <span className="project-image-expand absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-[#101827]/90 px-3 py-2 text-[10px] font-semibold text-white shadow-lg backdrop-blur-sm transition sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
+                  <FiMaximize2 size={13} aria-hidden="true" />
+                  View full image
+                </span>
+              </button>
 
               <div className="mt-4 grid gap-3 sm:mt-5 sm:grid-cols-3 sm:gap-4">
                 {[
@@ -491,6 +568,39 @@ export default function Projects() {
               <p className="text-[10px] text-slate-400">{Math.round(modalScrollProgress)}% read</p>
             </div>
           </div>
+        </div>,
+        document.body
+      )}
+      {lightboxProject && createPortal(
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="project-image-dialog-title"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) closeProjectImage();
+          }}
+          className="fixed inset-0 z-[100001] flex items-center justify-center bg-[#050914]/95 px-3 pb-[max(1rem,env(safe-area-inset-bottom))] pt-[max(6rem,calc(env(safe-area-inset-top)+6.5rem))] backdrop-blur-md sm:px-6 sm:pb-6 sm:pt-28"
+        >
+          <h2 id="project-image-dialog-title" className="sr-only">Full-size project image: {lightboxProject.title}</h2>
+          <button
+            ref={projectImageCloseRef}
+            type="button"
+            aria-label="Close enlarged project image"
+            onClick={closeProjectImage}
+            className="fixed right-[max(1rem,env(safe-area-inset-right))] top-[calc(env(safe-area-inset-top)+5.25rem)] lg:top-[calc(env(safe-area-inset-top)+5.75rem)] z-[100002] inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/35 bg-[#101827] px-4 py-2 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(0,0,0,.55)] backdrop-blur-md transition hover:border-amber-300 hover:bg-[#1C2940] hover:text-amber-100 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-amber-300"
+          >
+            <FiX size={22} strokeWidth={2.8} aria-hidden="true" />
+            <span>Close</span>
+          </button>
+          <img
+            src={lightboxProject.image}
+            srcSet={getResponsiveImageSrcSet(lightboxProject.image)}
+            sizes="100vw"
+            alt={lightboxProject.imageAlt || lightboxProject.title + " project visual"}
+            {...getImageDimensions(lightboxProject.image)}
+            decoding="async"
+            className="max-h-[calc(100dvh-8rem)] max-w-full rounded-xl object-contain shadow-2xl sm:max-h-[calc(100dvh-9rem)]"
+          />
         </div>,
         document.body
       )}
