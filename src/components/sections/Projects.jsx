@@ -325,35 +325,37 @@ export default function Projects() {
                       <span key={tech} className="rounded-md border border-white/10 px-2 py-1 font-mono text-[10px] text-slate-400">{tech}</span>
                     ))}
                   </div>
-                  <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
+                  <div className="mt-auto flex flex-col items-center gap-2 pt-5">
                     <button
                       type="button"
                       onClick={(event) => openProject(project, event.currentTarget)}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-amber-300 px-3 py-2 text-xs font-semibold text-[#0E1420] transition hover:bg-amber-200"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-amber-300 px-3 py-2 text-xs font-semibold text-[#0E1420] transition hover:bg-amber-200"
                     >
                       Case study <FiArrowRight />
                     </button>
-                    <a href={"/projects/" + project.slug + "/"} onClick={() => trackEvent("project_case_study_page", { project: project.title })} className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-300/40 hover:text-amber-200">Full page <FiExternalLink /></a>
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => trackEvent("project_github_click", { project: project.title })}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-300/40 hover:text-amber-200"
-                    >
-                      <FiGithub /> GitHub
-                    </a>
-                    {project.demo && (
+                    <div className="flex flex-wrap items-center justify-center gap-2">
+                      <a href={"/projects/" + project.slug + "/"} onClick={() => trackEvent("project_case_study_page", { project: project.title })} className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-300/40 hover:text-amber-200">Full page <FiExternalLink /></a>
                       <a
-                        href={project.demo}
+                        href={project.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        onClick={() => trackEvent("project_demo_click", { project: project.title })}
+                        onClick={() => trackEvent("project_github_click", { project: project.title })}
                         className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-300/40 hover:text-amber-200"
                       >
-                        <FiExternalLink /> {project.demoLabel || "Demo"}
+                        <FiGithub /> GitHub
                       </a>
-                    )}
+                      {project.demo && (
+                        <a
+                          href={project.demo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => trackEvent("project_demo_click", { project: project.title })}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-300/40 hover:text-amber-200"
+                        >
+                          <FiExternalLink /> {project.demoLabel || "Demo"}
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
