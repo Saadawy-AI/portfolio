@@ -1,21 +1,21 @@
 import { useState } from "react";
 
 const coreSkills = [
-  { name: "Python", evidence: "EAQI · Smart City · IKEA", href: "#air-quality" },
-  { name: "SQL", evidence: "IKEA · DEPI training", href: "#ikea" },
-  { name: "Apache Spark", evidence: "EAQI · FHVHV · Smart City", href: "#fhvhv" },
-  { name: "PySpark", evidence: "EAQI · FHVHV", href: "#fhvhv" },
-  { name: "Apache Kafka", evidence: "Smart City streaming", href: "#smart-city" },
-  { name: "Apache Airflow", evidence: "EAQI · FHVHV orchestration", href: "#fhvhv" },
-  { name: "ETL / ELT", evidence: "EAQI · IKEA", href: "#ikea" },
-  { name: "Dimensional Modeling", evidence: "EAQI Silver DWH · IKEA Star Schema", href: "#air-quality" },
-  { name: "PostgreSQL", evidence: "EAQI OLTP · FHVHV metadata", href: "#air-quality" },
-  { name: "SQL Server", evidence: "IKEA transactional system", href: "#ikea" },
-  { name: "Azure Data Factory", evidence: "DEPI training exercises", href: "#experience" },
-  { name: "Azure Synapse", evidence: "DEPI training exercises", href: "#experience" },
-  { name: "Azure Databricks / ADLS", evidence: "EAQI cloud target architecture", href: "#air-quality" },
-  { name: "Docker / Kubernetes", evidence: "FHVHV · Smart City", href: "#fhvhv" },
-  { name: "MinIO / Parquet", evidence: "FHVHV distributed lake", href: "#fhvhv" },
+  { name: "Python", evidence: "EAQI · Smart City · IKEA · ML workflows", href: "#air-quality", proficiency: 92 },
+  { name: "SQL", evidence: "IKEA warehouse · OLTP · DEPI query tuning", href: "#ikea", proficiency: 89 },
+  { name: "Apache Spark", evidence: "FHVHV · Smart City · EAQI processing design", href: "#fhvhv", proficiency: 86 },
+  { name: "PySpark", evidence: "FHVHV distributed processing · EAQI transformations", href: "#fhvhv", proficiency: 85 },
+  { name: "Apache Kafka", evidence: "Smart City · multi-topic streaming pipeline", href: "#smart-city", proficiency: 83 },
+  { name: "Apache Airflow", evidence: "EAQI · FHVHV DAG orchestration", href: "#fhvhv", proficiency: 80 },
+  { name: "ETL / ELT", evidence: "EAQI ingestion · IKEA data integration", href: "#ikea", proficiency: 88 },
+  { name: "Dimensional Modeling", evidence: "IKEA Star Schema · EAQI Silver warehouse design", href: "#air-quality", proficiency: 84 },
+  { name: "PostgreSQL", evidence: "EAQI operations OLTP · FHVHV metadata", href: "#air-quality", proficiency: 80 },
+  { name: "SQL Server", evidence: "IKEA transactional source · DEPI query tuning", href: "#ikea", proficiency: 78 },
+  { name: "Azure Data Factory", evidence: "DEPI training exercises", href: "#experience", proficiency: 65 },
+  { name: "Azure Synapse", evidence: "DEPI training exercises", href: "#experience", proficiency: 62 },
+  { name: "Azure Databricks / ADLS", evidence: "EAQI target architecture · limited verified cloud execution", href: "#air-quality", proficiency: 58 },
+  { name: "Docker / Kubernetes", evidence: "FHVHV four-device K3s cluster · Smart City services", href: "#fhvhv", proficiency: 76 },
+  { name: "MinIO / Parquet", evidence: "FHVHV distributed object storage and data lake", href: "#fhvhv", proficiency: 78 },
 ];
 
 const familiar = [
@@ -62,7 +62,8 @@ export default function Skills() {
             <div className="mb-8 max-w-2xl">
               <p className="technical-skills-eyebrow mb-3 inline-flex items-center rounded-full border px-3 py-1.5 text-[10px] font-bold tracking-[0.18em]">TECHNICAL SKILLS</p>
               <h2 id="skills-title" className="technical-skills-heading text-3xl font-semibold tracking-tight sm:text-4xl">Tools I use to build data systems.</h2>
-              <p className="technical-skills-copy mt-3 text-sm leading-6">Each core skill links to a project or training experience that demonstrates how I have used it.</p>
+              <p className="technical-skills-copy mt-3 text-sm leading-6">Estimated proficiency based on demonstrated project work, implementation depth, and training evidence.</p>
+              <p className="technical-skills-scale mt-2 text-[11px] leading-5">Evidence-based self-assessment · Percentages are indicative, not formal test scores.</p>
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -72,8 +73,21 @@ export default function Skills() {
                   href={skill.href}
                   className="technical-skill-card group rounded-xl p-4"
                 >
-                  <span className="technical-skill-name block text-sm font-semibold">{skill.name}</span>
+                  <span className="flex items-center justify-between gap-3">
+                    <span className="technical-skill-name text-sm font-semibold">{skill.name}</span>
+                    <span className="technical-skill-percent shrink-0 text-xs font-bold tabular-nums">{skill.proficiency}%</span>
+                  </span>
                   <span className="technical-skill-evidence mt-1 block text-xs leading-5">{skill.evidence}</span>
+                  <span
+                    className="technical-skill-meter mt-3 block"
+                    role="meter"
+                    aria-label={`${skill.name} estimated proficiency`}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={skill.proficiency}
+                  >
+                    <span className="technical-skill-meter-fill block" style={{ width: `${skill.proficiency}%` }} />
+                  </span>
                 </a>
               ))}
             </div>
