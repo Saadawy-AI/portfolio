@@ -184,7 +184,7 @@ export default function Hero() {
             type="button"
             aria-label="Close enlarged profile photo"
             onClick={closePortrait}
-            className="fixed right-[max(1rem,env(safe-area-inset-right))] top-[calc(env(safe-area-inset-top)+5.25rem)] z-[130] inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/35 bg-[#101827] px-4 py-2 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(0,0,0,.55)] backdrop-blur-md transition hover:border-amber-300 hover:bg-[#1C2940] hover:text-amber-100 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-amber-300"
+            className="fixed right-[max(1rem,env(safe-area-inset-right))] top-[calc(env(safe-area-inset-top)+5.25rem)] lg:top-[calc(env(safe-area-inset-top)+5.75rem)] z-[130] inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/35 bg-[#101827] px-4 py-2 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(0,0,0,.55)] backdrop-blur-md transition hover:border-amber-300 hover:bg-[#1C2940] hover:text-amber-100 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-amber-300"
           >
             <FiX size={22} strokeWidth={2.8} aria-hidden="true" />
             <span>Close</span>
