@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
-import { FiArrowRight, FiDownload } from "react-icons/fi";
+import { FiArrowRight, FiDownload, FiX } from "react-icons/fi";
 import { trackEvent } from "../../utils/analytics";
 
 const pipeline = [
@@ -15,6 +16,41 @@ const pipeline = [
 export default function Hero() {
   const resumeUrl = `${import.meta.env.BASE_URL}cv.pdf`;
   const [activeStage, setActiveStage] = useState(0);
+  const [isPortraitOpen, setIsPortraitOpen] = useState(false);
+  const portraitTriggerRef = useRef(null);
+  const portraitCloseRef = useRef(null);
+
+  useEffect(() => {
+    if (!isPortraitOpen) return undefined;
+
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousDocumentOverflow = document.documentElement.style.overflow;
+    const portraitTrigger = portraitTriggerRef.current;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    portraitCloseRef.current?.focus();
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setIsPortraitOpen(false);
+      }
+
+      if (event.key === "Tab") {
+        event.preventDefault();
+        portraitCloseRef.current?.focus();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousDocumentOverflow;
+      portraitTrigger?.focus();
+    };
+  }, [isPortraitOpen]);
 
   return (
     <section id="top" aria-labelledby="hero-title" className="relative min-w-0 overflow-hidden px-4 pb-12 pt-28 sm:px-6 sm:pt-32 lg:pb-10 lg:pt-28">
@@ -54,7 +90,17 @@ export default function Hero() {
         </div>
 
         <div className="hero-enter hero-enter-right grid min-w-0 w-full gap-4 sm:gap-5">
-          <div className="mx-auto w-full max-w-[min(100%,280px)] overflow-hidden rounded-2xl border border-white/10 bg-[#172033] shadow-[0_22px_60px_rgba(2,8,23,.18)] lg:max-w-[260px]">
+          <button
+            ref={portraitTriggerRef}
+            type="button"
+            aria-label="Open full-size profile photo"
+            aria-haspopup="dialog"
+            onClick={() => {
+              trackEvent("hero_portrait_open");
+              setIsPortraitOpen(true);
+            }}
+            className="group relative mx-auto block w-full max-w-[min(100%,280px)] cursor-zoom-in overflow-hidden rounded-2xl border border-white/10 bg-[#172033] text-left shadow-[0_22px_60px_rgba(2,8,23,.18)] transition hover:border-amber-300/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300 lg:max-w-[260px]"
+          >
             <img
               src="/images/profile-nti-560.webp"
               srcSet="/images/profile-nti-360.webp 360w, /images/profile-nti-560.webp 560w, /images/profile-nti-1120.webp 1120w"
@@ -62,11 +108,14 @@ export default function Hero() {
               alt="Muhammad Mostafa Saadawy standing in front of the National Telecommunication Institute"
               width="560"
               height="840"
-              className="aspect-[2/3] w-full object-cover"
+              className="aspect-[2/3] w-full object-cover transition duration-300 group-hover:scale-[1.015]"
               fetchPriority="high"
               decoding="async"
             />
-          </div>
+            <span className="absolute inset-x-0 bottom-0 flex justify-center bg-gradient-to-t from-black/75 to-transparent px-3 pb-3 pt-10 text-xs font-semibold text-white sm:opacity-0 sm:transition-opacity sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
+              View full photo <span className="ml-1" aria-hidden="true">↗</span>
+            </span>
+          </button>
           <div className="glass-surface min-w-0 rounded-2xl p-4 sm:p-5">
             <div className="flex items-center justify-between gap-3">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gray-300">Air Quality pipeline</p>
@@ -88,6 +137,38 @@ export default function Hero() {
           </div>
         </div>
       </div>
+
+      {isPortraitOpen && createPortal(
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="portrait-dialog-title"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setIsPortraitOpen(false);
+          }}
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-[#050914]/95 p-3 backdrop-blur-md sm:p-6"
+        >
+          <h2 id="portrait-dialog-title" className="sr-only">Full-size profile photo</h2>
+          <button
+            ref={portraitCloseRef}
+            type="button"
+            aria-label="Close enlarged profile photo"
+            onClick={() => setIsPortraitOpen(false)}
+            className="absolute right-3 top-3 z-10 inline-flex size-11 items-center justify-center rounded-full border border-white/20 bg-[#172033]/90 text-white shadow-lg transition hover:border-amber-300/60 hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 sm:right-5 sm:top-5"
+          >
+            <FiX size={22} aria-hidden="true" />
+          </button>
+          <img
+            src="/images/profile-nti-1120.webp"
+            alt="Muhammad Mostafa Saadawy standing in front of the National Telecommunication Institute"
+            width="1120"
+            height="1680"
+            className="max-h-[calc(100dvh-1.5rem)] max-w-[calc(100vw-1.5rem)] rounded-xl object-contain shadow-2xl sm:max-h-[calc(100dvh-3rem)] sm:max-w-[calc(100vw-3rem)]"
+            decoding="async"
+          />
+        </div>,
+        document.body
+      )}
     </section>
   );
 }
