@@ -150,6 +150,19 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .assistant-window-enter { animation: assistant-window-enter 180ms ease-out both; }
 .project-modal-backdrop { animation: project-modal-backdrop-enter 150ms ease-out both; }
 .project-modal-panel { animation: project-modal-panel-enter 180ms ease-out both; }
+
+/* Mobile project viewer: keep its scroll area independent from the page. */
+.project-modal-backdrop {
+  overscroll-behavior: none;
+}
+.project-modal-panel {
+  overscroll-behavior: contain;
+}
+.project-modal-content {
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+
 .assistant-trigger:hover { transform: translateY(-2px); }
 .assistant-trigger:active { transform: scale(.97); }
 .section-reveal { opacity: 1; transform: none; }

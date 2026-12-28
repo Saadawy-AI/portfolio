@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
-
-import { FiArrowRight, FiExternalLink, FiGithub, FiX } from "react-icons/fi";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { FiArrowRight, FiChevronLeft, FiChevronRight, FiExternalLink, FiGithub, FiSearch, FiX } from "react-icons/fi";
 import { trackEvent } from "../../utils/analytics";
 import projects from "../../data/projects";
 import { getImageDimensions, getResponsiveImageSrcSet } from "../../utils/responsiveImages";
@@ -9,11 +9,35 @@ const projectAnchor = (project) => project.anchor || project.slug;
 
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState("All");
+  const [searchQuery, setSearchQuery] = useState("");
   const [selectedProject, setSelectedProject] = useState(
     () => projects.find((project) => `#${projectAnchor(project)}` === window.location.hash) || null
   );
+  const [modalScrollProgress, setModalScrollProgress] = useState(0);
   const modalRef = useRef(null);
+  const modalContentRef = useRef(null);
   const triggerRef = useRef(null);
+  const touchStartRef = useRef(null);
+  const isNavigatingRef = useRef(false);
+
+  const goToAdjacentProject = useCallback((direction) => {
+    if (!selectedProject) return;
+    const currentIndex = projects.findIndex((project) => project.slug === selectedProject.slug);
+    if (currentIndex < 0) return;
+    const nextIndex = (currentIndex + direction + projects.length) % projects.length;
+    const nextProject = projects[nextIndex];
+    isNavigatingRef.current = true;
+    setModalScrollProgress(0);
+    trackEvent("project_modal_navigate", { project: nextProject.title });
+    setSelectedProject(nextProject);
+  }, [selectedProject]);
+
+  const handleModalScroll = (event) => {
+    const element = event.currentTarget;
+    const scrollableHeight = element.scrollHeight - element.clientHeight;
+    const progress = scrollableHeight > 0 ? (element.scrollTop / scrollableHeight) * 100 : 0;
+    setModalScrollProgress(Math.min(100, Math.max(0, progress)));
+  };
 
   useEffect(() => {
     const openFromHash = () => {
@@ -26,13 +50,19 @@ export default function Projects() {
 
   useEffect(() => {
     if (!selectedProject) return undefined;
-    window.history.replaceState(null, "", `#${projectAnchor(selectedProject)}`);
-    const previousOverflow = document.body.style.overflow;
+
+    window.history.replaceState(window.history.state, "", `#${projectAnchor(selectedProject)}`);
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousRootOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     if (!triggerRef.current) {
       triggerRef.current = document.getElementById(projectAnchor(selectedProject))
         ?.querySelector("button[aria-haspopup='dialog']") || null;
     }
+
+    const content = modalContentRef.current;
+    if (content) content.scrollTop = 0;
     const dialog = modalRef.current;
     const getFocusable = () => Array.from(
       dialog?.querySelectorAll('a[href], button:not([disabled]), summary, [tabindex]:not([tabindex="-1"])') || []
@@ -42,6 +72,16 @@ export default function Projects() {
     const onKeyDown = (event) => {
       if (event.key === "Escape") {
         setSelectedProject(null);
+        return;
+      }
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        goToAdjacentProject(1);
+        return;
+      }
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        goToAdjacentProject(-1);
         return;
       }
       if (event.key !== "Tab") return;
@@ -64,10 +104,16 @@ export default function Projects() {
 
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousRootOverflow;
       window.removeEventListener("keydown", onKeyDown);
+
+      if (isNavigatingRef.current) {
+        isNavigatingRef.current = false;
+        return;
+      }
       if (window.location.hash === `#${projectAnchor(selectedProject)}`) {
-        window.history.replaceState(null, "", "#projects");
+        window.history.replaceState(window.history.state, "", "#projects");
       }
       const focusTarget = triggerRef.current?.isConnected
         ? triggerRef.current
@@ -75,7 +121,7 @@ export default function Projects() {
           ?.querySelector("button[aria-haspopup='dialog']");
       focusTarget?.focus({ preventScroll: true });
     };
-  }, [selectedProject]);
+  }, [selectedProject, goToAdjacentProject]);
 
   const openProject = (project, element) => {
     triggerRef.current = element;
@@ -83,9 +129,24 @@ export default function Projects() {
     setSelectedProject(project);
   };
   const filters = ["All", "Data Engineering", "Distributed Systems", "Streaming", "Analytics", "Machine Learning"];
-  const visibleProjects = activeFilter === "All"
-    ? projects
-    : projects.filter((project) => project.filter === activeFilter);
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const visibleProjects = projects.filter((project) => {
+    const matchesFilter = activeFilter === "All" || project.filter === activeFilter;
+    if (!matchesFilter) return false;
+    if (!normalizedQuery) return true;
+    const searchableText = [
+      project.title,
+      project.shortTitle,
+      project.category,
+      project.impact,
+      project.result,
+      ...(project.stack || []),
+    ].filter(Boolean).join(" ").toLowerCase();
+    return searchableText.includes(normalizedQuery);
+  });
+  const selectedProjectIndex = selectedProject
+    ? projects.findIndex((project) => project.slug === selectedProject.slug)
+    : -1;
 
   return (
     <section aria-labelledby="projects-title" className="px-4 py-16 sm:px-6 sm:py-20">
@@ -96,6 +157,33 @@ export default function Projects() {
             <h2 id="projects-title" className="text-3xl font-semibold tracking-tight text-[#E8ECF4] sm:text-4xl">Projects built around the data pipeline.</h2>
           </div>
           <p className="max-w-md text-sm leading-6 text-slate-400">From source ingestion and distributed processing to analytical products and applied ML.</p>
+        </div>
+
+        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <label className="relative block w-full sm:max-w-md">
+            <FiSearch aria-hidden="true" className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+              placeholder="Search projects, tools, or technologies..."
+              aria-label="Search projects by name, description, or technology"
+              className="w-full rounded-xl border border-white/10 bg-[#101827] py-3 pl-10 pr-10 text-sm text-[#E8ECF4] outline-none transition placeholder:text-slate-500 focus:border-amber-300/60 focus:ring-2 focus:ring-amber-300/15"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                aria-label="Clear project search"
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-slate-400 transition hover:bg-white/10 hover:text-white"
+              >
+                <FiX size={15} />
+              </button>
+            )}
+          </label>
+          <p className="text-xs text-slate-400" role="status" aria-live="polite">
+            Showing <span className="font-semibold text-[#E8ECF4]">{visibleProjects.length}</span> of {projects.length} projects
+          </p>
         </div>
 
         <div className="mb-5 flex flex-wrap gap-2" aria-label="Filter projects">
@@ -114,8 +202,9 @@ export default function Projects() {
           ))}
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2">
-          {visibleProjects.map((project, index) => (
+        {visibleProjects.length > 0 ? (
+          <div className="grid gap-4 md:grid-cols-2">
+            {visibleProjects.map((project, index) => (
             <article
               key={project.slug}
               id={projectAnchor(project)}
@@ -191,53 +280,113 @@ export default function Projects() {
                 </div>
               </div>
             </article>
-          ))}
-        </div>
+            ))}
+          </div>
+        ) : (
+          <div className="rounded-2xl border border-dashed border-white/15 bg-[#101827]/70 px-5 py-12 text-center">
+            <p className="text-sm font-semibold text-[#E8ECF4]">No projects found</p>
+            <p className="mt-2 text-xs text-slate-400">Try another keyword or clear the selected filters.</p>
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery("");
+                setActiveFilter("All");
+              }}
+              className="mt-4 inline-flex items-center gap-2 rounded-lg bg-amber-300 px-4 py-2.5 text-xs font-semibold text-[#0E1420] transition hover:bg-amber-200"
+            >
+              Reset search and filters
+            </button>
+          </div>
+        )}
       </div>
 
-      {selectedProject && (
+      {selectedProject && createPortal(
         <div
           onClick={() => setSelectedProject(null)}
           role="presentation"
-          className="project-modal-backdrop fixed inset-0 z-[99999] flex items-center justify-center bg-[#080D16]/85 p-3 backdrop-blur-sm sm:p-5"
+          className="project-modal-backdrop fixed inset-0 z-[99999] flex items-start justify-center overflow-hidden bg-[#080D16]/88 px-2 pt-[max(0.5rem,env(safe-area-inset-top))] pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:items-center sm:p-5"
         >
           <div
             ref={modalRef}
             onClick={(event) => event.stopPropagation()}
+            onTouchStart={(event) => {
+              const touch = event.touches[0];
+              touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+            }}
+            onTouchEnd={(event) => {
+              if (!touchStartRef.current) return;
+              const touch = event.changedTouches[0];
+              const deltaX = touch.clientX - touchStartRef.current.x;
+              const deltaY = touch.clientY - touchStartRef.current.y;
+              touchStartRef.current = null;
+              if (Math.abs(deltaX) > 65 && Math.abs(deltaY) < 85) {
+                goToAdjacentProject(deltaX < 0 ? 1 : -1);
+              }
+            }}
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
+            aria-describedby="project-modal-hint"
             tabIndex={-1}
-            className="project-modal-panel max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl overflow-y-auto rounded-2xl border border-white/10 bg-[#172033] p-5 outline-none sm:max-h-[90svh] sm:p-7"
+            className="project-modal-panel relative flex h-[76dvh] min-h-[65dvh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#172033] shadow-2xl outline-none sm:h-auto sm:min-h-0 sm:max-h-[90svh]"
           >
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className="text-xs text-amber-300">{selectedProject.category}</p>
-                  <h2 id="project-modal-title" className="mt-2 text-xl font-semibold text-[#E8ECF4] sm:text-2xl">{selectedProject.title}</h2>
+            <div className="relative shrink-0 border-b border-white/10 bg-[#172033]/95 px-4 pb-3 pt-3 backdrop-blur-xl sm:px-7 sm:pt-5">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-amber-300">{selectedProject.category}</p>
+                    <span className="rounded-full border border-white/10 px-2 py-0.5 text-[9px] font-medium text-slate-400">
+                      Project {selectedProjectIndex + 1} / {projects.length}
+                    </span>
+                  </div>
+                  <h2 id="project-modal-title" className="mt-1.5 text-base font-semibold leading-snug text-[#E8ECF4] sm:text-2xl">{selectedProject.title}</h2>
+                  <p id="project-modal-hint" className="mt-1 text-[10px] text-slate-400 sm:text-xs">Swipe to explore other projects · Scroll for full details</p>
                 </div>
-                <button type="button" onClick={() => setSelectedProject(null)} aria-label="Close project details" className="rounded-lg border border-white/10 p-2 text-slate-300 hover:border-amber-300/50 hover:text-amber-200">
-                  <FiX />
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(null)}
+                  aria-label="Close project details"
+                  className="shrink-0 rounded-xl border border-white/10 bg-white/[0.04] p-2.5 text-slate-300 transition hover:border-amber-300/50 hover:bg-amber-300/10 hover:text-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+                >
+                  <FiX size={19} />
                 </button>
               </div>
+              <div className="mt-3 flex items-center gap-2" aria-label="Project navigation">
+                <button type="button" onClick={() => goToAdjacentProject(-1)} aria-label="Previous project" className="inline-flex items-center gap-1 rounded-lg border border-white/10 px-2.5 py-1.5 text-[10px] font-semibold text-slate-300 transition hover:border-amber-300/40 hover:text-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">
+                  <FiChevronLeft size={14} /> Previous
+                </button>
+                <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-label="Project reading progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(modalScrollProgress)}>
+                  <div className="h-full rounded-full bg-gradient-to-r from-amber-300 to-cyan-300 transition-[width] duration-150" style={{ width: modalScrollProgress + "%" }} />
+                </div>
+                <button type="button" onClick={() => goToAdjacentProject(1)} aria-label="Next project" className="inline-flex items-center gap-1 rounded-lg border border-white/10 px-2.5 py-1.5 text-[10px] font-semibold text-slate-300 transition hover:border-amber-300/40 hover:text-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">
+                  Next <FiChevronRight size={14} />
+                </button>
+              </div>
+            </div>
 
+            <div
+              ref={modalContentRef}
+              onScroll={handleModalScroll}
+              className="project-modal-content min-h-0 flex-1 touch-pan-y overscroll-contain overflow-y-auto px-4 py-4 [scrollbar-color:rgba(148,163,184,.4)_transparent] [scrollbar-width:thin] sm:px-7 sm:py-6"
+            >
               <img
                 src={selectedProject.image}
                 srcSet={getResponsiveImageSrcSet(selectedProject.image)}
-                sizes="(min-width: 768px) 720px, calc(100vw - 3rem)"
-                alt={selectedProject.imageAlt || `${selectedProject.title} project visual`}
+                sizes="(min-width: 768px) 720px, calc(100vw - 2rem)"
+                alt={selectedProject.imageAlt || selectedProject.title + " project visual"}
                 {...getImageDimensions(selectedProject.image)}
-                loading="lazy"
+                loading="eager"
                 decoding="async"
-                className="mt-5 max-h-64 w-full rounded-xl bg-[#0E1420] object-contain"
+                className="max-h-44 w-full rounded-xl border border-white/10 bg-[#0E1420] object-contain sm:max-h-64"
               />
 
-              <div className="mt-5 grid gap-4 sm:grid-cols-3">
+              <div className="mt-4 grid gap-3 sm:mt-5 sm:grid-cols-3 sm:gap-4">
                 {[
                   ["Problem", selectedProject.problem],
                   ["Solution", selectedProject.solution],
                   ["Impact", selectedProject.impact],
                 ].map(([label, text]) => (
-                  <div key={label} className="rounded-xl border border-white/10 bg-[#0E1420] p-4">
+                  <div key={label} className="rounded-xl border border-white/10 bg-[#0E1420] p-3.5 sm:p-4">
                     <h3 className="text-xs font-semibold text-amber-300">{label}</h3>
                     <p className="mt-2 text-xs leading-6 text-slate-300">{text}</p>
                   </div>
@@ -312,13 +461,24 @@ export default function Projects() {
                 )}
                 <p className="mt-3 text-xs leading-5 text-slate-400">{selectedProject.stack.join(" · ")}</p>
               </details>
+            </div>
 
-              <div className="mt-5 flex flex-wrap gap-2">
-                <a href={selectedProject.github} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("project_github_click", { project: selectedProject.title })} className="inline-flex items-center gap-2 rounded-lg bg-amber-300 px-4 py-2.5 text-xs font-semibold text-[#0E1420] hover:bg-amber-200"><FiGithub /> GitHub</a>
-                {selectedProject.demo && <a href={selectedProject.demo} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("project_demo_click", { project: selectedProject.title })} className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-4 py-2.5 text-xs font-semibold text-slate-200 hover:border-amber-300/40 hover:text-amber-200"><FiExternalLink /> {selectedProject.demoLabel || "Demo"}</a>}
+            <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#172033]/95 px-4 py-3 backdrop-blur-xl sm:px-7">
+              <div className="flex flex-wrap gap-2">
+                <a href={selectedProject.github} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("project_github_click", { project: selectedProject.title })} className="inline-flex items-center gap-2 rounded-lg bg-amber-300 px-3.5 py-2.5 text-xs font-semibold text-[#0E1420] transition hover:bg-amber-200">
+                  <FiGithub /> GitHub
+                </a>
+                {selectedProject.demo && (
+                  <a href={selectedProject.demo} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("project_demo_click", { project: selectedProject.title })} className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-3.5 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-amber-300/40 hover:text-amber-200">
+                    <FiExternalLink /> {selectedProject.demoLabel || "Demo"}
+                  </a>
+                )}
               </div>
+              <p className="text-[10px] text-slate-400">{Math.round(modalScrollProgress)}% read</p>
+            </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </section>
   );
