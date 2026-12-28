@@ -92,6 +92,12 @@ assert.ok(projectUi.includes('event.key === "Escape"'), "Project modal must clos
 assert.ok(projectUi.includes("project.github"), "GitHub links must appear on project cards.");
 assert.ok(projectUi.includes("project.demo &&"), "Available demos must appear on project cards.");
 assert.ok(projectUi.includes("projectAnchor"), "Projects must support short direct anchors.");
+assert.ok(projectUi.includes('import { createPortal } from "react-dom"') && projectUi.includes("document.body"), "Project dialogs must render in a document-level portal so transformed sections cannot offset fixed positioning.");
+assert.ok(projectUi.includes("h-[76dvh]") && projectUi.includes("items-start justify-center") && projectUi.includes("safe-area-inset-top"), "The mobile project viewer must open from the top and occupy approximately three quarters of the viewport.");
+assert.ok(projectUi.includes("project-modal-content") && projectUi.includes("overscroll-contain") && projectUi.includes("overflow-y-auto"), "The mobile project viewer must keep its content in a dedicated, touch-friendly scroll area.");
+assert.ok(projectUi.includes("searchQuery") && projectUi.includes("matchesFilter") && projectUi.includes("No projects found"), "Projects must support interactive search, category filtering, and a useful empty state.");
+assert.ok(projectUi.includes("onTouchStart") && projectUi.includes("onTouchEnd") && projectUi.includes("goToAdjacentProject") && projectUi.includes("ArrowRight") && projectUi.includes("ArrowLeft"), "Project details must support swipe and keyboard navigation between projects.");
+assert.ok(projectUi.includes("modalScrollProgress") && projectUi.includes('role="progressbar"') && projectUi.includes('aria-label="Project reading progress"'), "The project viewer must show accessible reading progress.");
 
 assert.ok(hero.includes("Building reliable batch and streaming data platforms."), "Hero headline must clearly position the data engineering focus.");
 assert.ok(hero.includes("/images/profile-nti-560.webp") && hero.includes("/images/profile-nti-360.webp 360w") && hero.includes("/images/profile-nti-1120.webp 1120w") && hero.includes("fetchPriority=\"high\""), "Hero portrait must use the versioned local responsive image set and high fetch priority.");
