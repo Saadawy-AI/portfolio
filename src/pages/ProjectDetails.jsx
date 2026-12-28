@@ -144,13 +144,13 @@ export default function ProjectDetails({ slug }) {
               src={project.image}
               srcSet={getResponsiveImageSrcSet(project.image)}
               sizes="(min-width: 1024px) 960px, calc(100vw - 2rem)"
-              alt={`${project.title} project visual`}
+              alt={project.imageAlt || `${project.title} project visual`}
               {...getImageDimensions(project.image)}
               loading="eager"
               decoding="async"
               className="max-h-[560px] w-full rounded-xl bg-[#0E1420] object-contain"
             />
-            <figcaption className="px-2 pb-1 pt-3 text-xs text-slate-400">Project implementation visual</figcaption>
+            <figcaption className="px-2 pb-1 pt-3 text-xs text-slate-400">{project.imageCaption || "Project implementation visual"}</figcaption>
           </figure>
 
           <section className="mt-10 grid gap-4 md:grid-cols-3">

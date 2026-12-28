@@ -133,12 +133,14 @@ export default function Projects() {
                     src={project.image}
                     srcSet={getResponsiveImageSrcSet(project.image)}
                     sizes="(min-width: 1280px) 568px, (min-width: 768px) 50vw, 100vw"
-                    alt={`${project.title} project architecture or dashboard preview`}
+                    alt={project.imageAlt || `${project.title} project architecture or dashboard preview`}
                     {...getImageDimensions(project.image)}
                     loading={index === 0 ? "eager" : "lazy"}
                     fetchPriority={index === 0 ? "high" : "auto"}
                     decoding={index === 0 ? "sync" : "async"}
-                    className="h-44 w-full object-cover object-left-top transition duration-500 group-hover:scale-[1.015] sm:h-48"
+                    className={project.imageFit === "contain"
+                      ? "h-auto w-full object-contain transition duration-500 group-hover:scale-[1.01]"
+                      : "h-44 w-full object-cover object-left-top transition duration-500 group-hover:scale-[1.015] sm:h-48"}
                   />
                 </button>
                 <div className="flex min-w-0 flex-col p-5 sm:p-6">
@@ -222,7 +224,7 @@ export default function Projects() {
                 src={selectedProject.image}
                 srcSet={getResponsiveImageSrcSet(selectedProject.image)}
                 sizes="(min-width: 768px) 720px, calc(100vw - 3rem)"
-                alt={`${selectedProject.title} project visual`}
+                alt={selectedProject.imageAlt || `${selectedProject.title} project visual`}
                 {...getImageDimensions(selectedProject.image)}
                 loading="lazy"
                 decoding="async"
