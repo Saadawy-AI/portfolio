@@ -56,8 +56,8 @@ export default function Hero() {
         <div className="hero-enter hero-enter-right grid min-w-0 w-full gap-4 sm:gap-5">
           <div className="mx-auto w-full max-w-[min(100%,280px)] overflow-hidden rounded-2xl border border-white/10 bg-[#172033] shadow-[0_22px_60px_rgba(2,8,23,.18)] lg:max-w-[260px]">
             <img
-              src="/images/profile-560.webp"
-              srcSet="/images/profile-360.webp 360w, /images/profile-560.webp 560w, /images/profile.webp 760w"
+              src="/images/profile-professional-560.webp"
+              srcSet="/images/profile-professional-360.webp 360w, /images/profile-professional-560.webp 560w, /images/profile-professional-1120.webp 1120w"
               sizes="280px"
               alt="Muhammad Mostafa Saadawy"
               width="560"
