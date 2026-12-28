@@ -95,6 +95,11 @@ assert.ok(projectUi.includes("projectAnchor"), "Projects must support short dire
 
 assert.ok(hero.includes("Building reliable batch and streaming data platforms."), "Hero headline must clearly position the data engineering focus.");
 assert.ok(hero.includes("/images/profile-nti-560.webp") && hero.includes("/images/profile-nti-360.webp 360w") && hero.includes("/images/profile-nti-1120.webp 1120w") && hero.includes("fetchPriority=\"high\""), "Hero portrait must use the versioned local responsive image set and high fetch priority.");
+assert.ok(hero.includes("aria-haspopup=\"dialog\"") && hero.includes("Open full-size profile photo"), "The Hero portrait must be an accessible button that opens the full-size image.");
+assert.ok(hero.includes("createPortal(") && hero.includes("document.body"), "The enlarged portrait dialog must render at document level above the page layout.");
+assert.ok(hero.includes("role=\"dialog\"") && hero.includes("aria-modal=\"true\"") && hero.includes("/images/profile-nti-1120.webp"), "The enlarged portrait must open in an accessible full-screen dialog using the high-resolution image.");
+assert.ok(hero.includes("event.key === \"Escape\"") && hero.includes("portraitCloseRef.current?.focus()") && hero.includes("portraitTrigger?.focus()"), "The portrait dialog must support Escape and restore keyboard focus.");
+assert.ok(hero.includes("event.target === event.currentTarget") && hero.includes("document.body.style.overflow = \"hidden\"") && hero.includes("document.documentElement.style.overflow = \"hidden\""), "The portrait dialog must close on backdrop click and prevent background scrolling on mobile and desktop.");
 assert.ok(!about.includes("<img") && about.includes("Looking for"), "About shows a facts panel instead of repeating the Hero portrait.");
 assert.ok(hero.includes("Sources") && hero.includes("Kafka") && hero.includes("Spark") && hero.includes("Delta") && hero.includes("Dashboard"), "Hero must include the interactive data pipeline.");
 assert.ok(hero.includes("setActiveStage"), "Each hero pipeline step must be interactive.");
