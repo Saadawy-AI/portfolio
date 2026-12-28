@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
+import projectsForCategoryTests, { filterProjectsByCategory, projectFilters } from "../src/data/projects.js";
 
 const ROOT = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, ROOT), "utf8");
@@ -53,6 +54,18 @@ assert.equal(slugs.length, 5, "Exactly five featured project slugs are expected.
 assert.equal(new Set(slugs).size, 5, "Project slugs must be unique.");
 assert.equal(anchors.length, 5, "Each project needs a short deep-link anchor.");
 assert.equal(new Set(anchors).size, 5, "Project anchors must be unique.");
+assert.deepEqual(projectFilters, ["All", "Data Engineering", "Distributed Systems", "Streaming", "Big Data", "ETL", "Cloud", "Analytics", "Machine Learning"], "Project category filters must include all approved categories.");
+assert.ok(projectsForCategoryTests.every((project) => Array.isArray(project.filters)), "Every project must support multiple category assignments.");
+const categoryCount = (category) => filterProjectsByCategory(projectsForCategoryTests, category).length;
+assert.equal(categoryCount("Data Engineering"), 4, "Data Engineering must return every relevant engineering project.");
+assert.equal(categoryCount("Streaming"), 2, "Streaming must return every project with event/data streaming.");
+assert.equal(categoryCount("Big Data"), 3, "Big Data must return every distributed / large-scale processing project.");
+assert.equal(categoryCount("ETL"), 4, "ETL must return every project with an ingestion/transformation/loading workflow.");
+assert.equal(categoryCount("Cloud"), 1, "Cloud must remain limited to the Azure cloud-target platform.");
+assert.equal(categoryCount("All"), 5, "All must return every featured project.");
+assert.ok(filterProjectsByCategory(projectsForCategoryTests, "Streaming").some((project) => project.slug === "egypt-air-quality-intelligence-platform"), "EAQI must be discoverable under Streaming through its Kafka-compatible Event Hubs ingestion path.");
+assert.ok(filterProjectsByCategory(projectsForCategoryTests, "Streaming").some((project) => project.slug === "smart-city-real-time-pipeline"), "Smart City must remain discoverable under Streaming.");
+assert.ok(!filterProjectsByCategory(projectsForCategoryTests, "Streaming").some((project) => project.slug === "distributed-kubernetes-cluster-for-nyc-fhvhv-trip-duration-prediction"), "FHVHV Kafka pipeline-lifecycle events must not be mislabelled as trip-data streaming.");
 for (const field of ["problem:", "solution:", "impact:", "architecture:", "flow:", "dataset:", "challenges:", "learned:", "highlights:", "stack:", "github:", "result:"]) {
   assert.equal((projectData.match(new RegExp(field.replace(":", "\\:"), "g")) || []).length, 5, "Each project must provide " + field);
 }
@@ -83,7 +96,9 @@ assert.ok(!projectData.includes("Three active provider feeds") && !projectData.i
 assert.ok(projectData.includes("seven-day request does not guarantee seven complete forecast days"), "EAQI forecast horizon wording must remain evidence-based.");
 assert.ok(projectData.includes("OLTP_OPERATIONS_ERD.png") && projectData.includes("OLTP_OPERATIONS_ERD.drawio"), "EAQI case study must link the ERD image and editable source.");
 
-assert.ok(projectUi.includes('import projects from "../../data/projects"'), "Project cards must use canonical project data.");
+assert.ok(projectUi.includes('import projects, { filterProjectsByCategory, projectFilters } from "../../data/projects"'), "Project cards must use canonical project data and shared multi-category filters.");
+assert.ok(projectUi.includes("filterProjectsByCategory(projects, activeFilter)") && projectUi.includes("project.filters || []"), "Category selection and text search must both include every project category.");
+assert.ok(projectUi.includes("filterProjectsByCategory(projects, filter).length") && projectUi.includes("aria-label={filter +"), "Each category must show its live project count accessibly.");
 assert.ok(!projectUi.includes("const projects = ["), "Project descriptions must not be duplicated in the UI component.");
 assert.ok(projectUi.includes("selectedProject.flow?.length") && projectUi.includes("selectedProject.flow.map"), "Project details must render the selected project pipeline flow.");
 assert.ok(projectUi.includes('aria-modal="true"'), "Project details must expose an accessible dialog.");
@@ -98,7 +113,7 @@ assert.ok(projectUi.includes("projectAnchor"), "Projects must support short dire
 assert.ok(projectUi.includes('import { createPortal } from "react-dom"') && projectUi.includes("document.body"), "Project dialogs must render in a document-level portal so transformed sections cannot offset fixed positioning.");
 assert.ok(projectUi.includes("h-[76dvh]") && projectUi.includes("items-start justify-center") && projectUi.includes("safe-area-inset-top"), "The mobile project viewer must open from the top and occupy approximately three quarters of the viewport.");
 assert.ok(projectUi.includes("project-modal-content") && projectUi.includes("overscroll-contain") && projectUi.includes("overflow-y-auto"), "The mobile project viewer must keep its content in a dedicated, touch-friendly scroll area.");
-assert.ok(projectUi.includes("searchQuery") && projectUi.includes("matchesFilter") && projectUi.includes("No projects found"), "Projects must support interactive search, category filtering, and a useful empty state.");
+assert.ok(projectUi.includes("searchQuery") && projectUi.includes("categoryProjects") && projectUi.includes("No projects found"), "Projects must support interactive search, multi-category filtering, and a useful empty state.");
 assert.ok(projectUi.includes('htmlFor="project-search"') && projectUi.includes('placeholder="Search by project, technology, or keyword..."') && projectUi.includes("projects-discovery-panel"), "Selected Work search must have a clearly labelled, visually distinct search panel.");
 assert.ok(projectUi.includes("projects-filter-panel") && projectUi.includes("projects-filter-grid") && projectUi.includes("Explore by category"), "Selected Work categories must appear in a separate, clearly labelled and spaced filter panel.");
 assert.ok(styles.includes(".projects-search-input:focus") && styles.includes(".projects-filter-chip.is-active") && styles.includes(":root[data-theme=\"light\"] .projects-discovery-panel") && styles.includes(":root[data-theme=\"light\"] .projects-filter-chip.is-active"), "Search and category controls must have clear focus/active states in both themes.");

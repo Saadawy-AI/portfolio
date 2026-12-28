@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { FiArrowRight, FiChevronLeft, FiChevronRight, FiExternalLink, FiGithub, FiMaximize2, FiSearch, FiX } from "react-icons/fi";
 import { trackEvent } from "../../utils/analytics";
-import projects from "../../data/projects";
+import projects, { filterProjectsByCategory, projectFilters } from "../../data/projects";
 import { getImageDimensions, getResponsiveImageSrcSet } from "../../utils/responsiveImages";
 
 const projectAnchor = (project) => project.anchor || project.slug;
@@ -188,11 +188,9 @@ export default function Projects() {
     trackEvent("project_open", { project: project.title });
     setSelectedProject(project);
   };
-  const filters = ["All", "Data Engineering", "Distributed Systems", "Streaming", "Analytics", "Machine Learning"];
   const normalizedQuery = searchQuery.trim().toLowerCase();
-  const visibleProjects = projects.filter((project) => {
-    const matchesFilter = activeFilter === "All" || project.filter === activeFilter;
-    if (!matchesFilter) return false;
+  const categoryProjects = filterProjectsByCategory(projects, activeFilter);
+  const visibleProjects = categoryProjects.filter((project) => {
     if (!normalizedQuery) return true;
     const searchableText = [
       project.title,
@@ -201,6 +199,7 @@ export default function Projects() {
       project.impact,
       project.result,
       ...(project.stack || []),
+      ...(project.filters || []),
     ].filter(Boolean).join(" ").toLowerCase();
     return searchableText.includes(normalizedQuery);
   });
@@ -253,26 +252,31 @@ export default function Projects() {
               </button>
             )}
           </div>
-          <p className="projects-search-hint mt-2 text-[11px]">Search across project names, descriptions, results, and technology stacks.</p>
+          <p className="projects-search-hint mt-2 text-[11px]">Search across project names, descriptions, results, technologies, and categories.</p>
         </div>
 
         <div className="projects-filter-panel mb-6 rounded-2xl p-4 sm:p-5" aria-label="Project categories">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <p className="projects-filter-label text-xs font-bold uppercase tracking-[0.14em]">Explore by category</p>
-            <span className="projects-filter-count text-[10px] font-semibold">{filters.length} categories</span>
+            <span className="projects-filter-count text-[10px] font-semibold">{projectFilters.length - 1} categories</span>
           </div>
           <div className="projects-filter-grid grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:gap-2.5" role="group" aria-label="Filter projects">
-            {filters.map((filter) => (
-              <button
-                key={filter}
-                type="button"
-                aria-pressed={activeFilter === filter}
-                onClick={() => setActiveFilter(filter)}
-                className={`projects-filter-chip inline-flex min-h-11 items-center justify-center rounded-xl border px-3 py-2.5 text-center text-xs font-semibold transition-all duration-200 ${activeFilter === filter ? "is-active" : ""} ${filter === "All" ? "projects-filter-all" : ""}`}
-              >
-                {filter}
-              </button>
-            ))}
+            {projectFilters.map((filter) => {
+              const count = filterProjectsByCategory(projects, filter).length;
+              return (
+                <button
+                  key={filter}
+                  type="button"
+                  aria-label={filter + ", " + count + " " + (count === 1 ? "project" : "projects")}
+                  aria-pressed={activeFilter === filter}
+                  onClick={() => setActiveFilter(filter)}
+                  className={"projects-filter-chip inline-flex min-h-11 items-center justify-center rounded-xl border px-3 py-2.5 text-center text-xs font-semibold transition-all duration-200 " + (activeFilter === filter ? "is-active" : "") + (filter === "All" ? " projects-filter-all" : "")}
+                >
+                  {filter}
+                  <span className="ml-1.5 rounded-md bg-current/10 px-1.5 py-0.5 text-[10px] tabular-nums">{count}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
