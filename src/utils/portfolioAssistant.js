@@ -25,7 +25,7 @@ const experience = [
 ];
 
 const skills =
-  "Python, SQL, Apache Spark, PySpark, Apache Kafka, Apache Airflow, ETL / ELT, dimensional data warehousing, Star Schema, PostgreSQL, SQL Server, Azure Data Factory, Azure Synapse, Azure Databricks, Docker, Kubernetes, and MinIO";
+  "Python, SQL, Apache Spark, Delta Lake / Lakehouse, Apache Kafka, Apache Airflow, Data Ingestion, ETL / ELT, dimensional data warehousing, Star Schema, PostgreSQL, Azure Data Factory, Azure Synapse, Azure Databricks, Docker, Kubernetes, and MinIO";
 
 const arabicProjectSummaries = {
   "egypt-air-quality-intelligence-platform": [
