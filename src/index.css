@@ -151,6 +151,28 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .project-modal-backdrop { animation: project-modal-backdrop-enter 150ms ease-out both; }
 .project-modal-panel { animation: project-modal-panel-enter 180ms ease-out both; }
 
+
+
+/* Project images open in a focused, full-screen lightbox. */
+.project-image-trigger {
+  border: 1px solid rgba(255, 255, 255, .08);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.project-image-trigger:hover {
+  border-color: rgba(242, 184, 75, .55);
+  box-shadow: inset 0 0 0 1px rgba(242, 184, 75, .10);
+}
+.project-image-expand {
+  letter-spacing: .01em;
+}
+.project-image-trigger:focus-visible .project-image-expand {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-image-trigger { transition: none; }
+  .project-image-trigger img { transition: none; }
+}
+
 /* Mobile project viewer: keep its scroll area independent from the page. */
 .project-modal-backdrop {
   overscroll-behavior: none;
