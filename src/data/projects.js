@@ -4,7 +4,7 @@ const projects = [
       slug: "egypt-air-quality-intelligence-platform",
       anchor: "air-quality",
       shortTitle: "Air Quality Intelligence Platform",
-      filter: "Data Engineering",
+      filters: ["Data Engineering", "Streaming", "Big Data", "ETL", "Cloud", "Analytics"],
       status: "Implemented",
       result: "3 implemented API adapters · 27 governorates in platform scope",
       title: "Egypt Air Quality Intelligence Platform",
@@ -166,7 +166,7 @@ const projects = [
       slug: "distributed-kubernetes-cluster-for-nyc-fhvhv-trip-duration-prediction",
       anchor: "fhvhv",
       shortTitle: "Distributed Kubernetes Big Data Platform",
-      filter: "Distributed Systems",
+      filters: ["Data Engineering", "Distributed Systems", "Big Data", "ETL", "Analytics", "Machine Learning"],
       status: "Completed",
       result: "4 physical devices · 3 Spark workers",
       title: "Big Data Project — Distributed Kubernetes Cluster for NYC FHVHV Trip Duration Prediction",
@@ -225,7 +225,7 @@ const projects = [
       slug: "ikea-shopping-analytics-platform",
       anchor: "ikea",
       shortTitle: "IKEA Shopping Analytics Platform",
-      filter: "Analytics",
+      filters: ["Data Engineering", "ETL", "Analytics", "Machine Learning"],
       status: "Deployed",
       result: "18 months synthetic history · 14-day forecast",
       title: "IKEA Shopping Analytics Platform",
@@ -271,7 +271,7 @@ const projects = [
       slug: "smart-city-real-time-pipeline",
       anchor: "smart-city",
       shortTitle: "Smart City Real-Time Pipeline",
-      filter: "Streaming",
+      filters: ["Data Engineering", "Distributed Systems", "Streaming", "Big Data", "ETL"],
       status: "Implemented",
       result: "5 Kafka topics · 2 Spark workers",
       title: "Smart City Real-Time Pipeline",
@@ -316,7 +316,7 @@ const projects = [
       slug: "road-collisions-prediction",
       anchor: "road-collisions",
       shortTitle: "Road Collisions Prediction",
-      filter: "Machine Learning",
+      filters: ["Analytics", "Machine Learning"],
       status: "Evaluated",
       result: "46,707 records · leakage-free evaluation",
       title: "Road Collisions Prediction",
@@ -363,6 +363,23 @@ const projects = [
     },
 
 ];
+
+export const projectFilters = [
+  "All",
+  "Data Engineering",
+  "Distributed Systems",
+  "Streaming",
+  "Big Data",
+  "ETL",
+  "Cloud",
+  "Analytics",
+  "Machine Learning",
+];
+
+export function filterProjectsByCategory(projectList, activeFilter) {
+  if (activeFilter === "All") return projectList;
+  return projectList.filter((project) => project.filters?.includes(activeFilter));
+}
 
 export function getProjectBySlug(slug) {
   return projects.find((project) => project.slug === slug);
