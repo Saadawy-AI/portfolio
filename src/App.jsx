@@ -6,6 +6,7 @@ import SectionWrapper from "./components/common/SectionWrapper";
 import CustomCursor from "./components/common/CustomCursor";
 import { ThemeProvider } from "./components/common/ThemeProvider";
 import ProjectDetails from "./pages/ProjectDetails";
+import projects from "./data/projects";
 
 const eagerProjectsOnDesktop = typeof window !== "undefined"
   && window.matchMedia("(min-width: 1024px) and (min-height: 900px)").matches;
@@ -34,7 +35,7 @@ function SectionFallback() {
   );
 }
 
-function DeferredSection({ children, sectionId, eager = false }) {
+function DeferredSection({ children, sectionId, eager = false, reserveSpace = false }) {
   const sectionRef = useRef(null);
   const [shouldLoad, setShouldLoad] = useState(
     () => eager || (typeof window !== "undefined" && !("IntersectionObserver" in window))
@@ -60,7 +61,7 @@ function DeferredSection({ children, sectionId, eager = false }) {
       <div
         ref={sectionRef}
         aria-busy={!shouldLoad}
-        className={eager ? "min-h-[1772px] xl:min-h-[1694px]" : undefined}
+        className={reserveSpace ? "min-h-[1772px] xl:min-h-[1694px]" : undefined}
       >
         {shouldLoad ? <Suspense fallback={<SectionFallback />}>{children}</Suspense> : <SectionFallback />}
       </div>
@@ -69,6 +70,20 @@ function DeferredSection({ children, sectionId, eager = false }) {
 }
 
 function PortfolioHome() {
+  const [projectHashRequested, setProjectHashRequested] = useState(false);
+
+  useEffect(() => {
+    const loadProjectsForHash = () => {
+      const matchesProject = projects.some(
+        (project) => `#${project.anchor || project.slug}` === window.location.hash
+      );
+      if (matchesProject) setProjectHashRequested(true);
+    };
+    loadProjectsForHash();
+    window.addEventListener("hashchange", loadProjectsForHash);
+    return () => window.removeEventListener("hashchange", loadProjectsForHash);
+  }, []);
+
   return (
     <>
       <a
@@ -79,9 +94,9 @@ function PortfolioHome() {
       </a>
       <CustomCursor />
       <Navbar />
-      <main id="main-content" className="relative min-w-0">
+      <main id="main-content" tabIndex={-1} className="relative min-w-0">
         <Hero />
-        <DeferredSection sectionId="projects" eager={eagerProjectsOnDesktop}><Projects /></DeferredSection>
+        <DeferredSection key={eagerProjectsOnDesktop || projectHashRequested ? "eager-projects" : "deferred-projects"} sectionId="projects" eager={eagerProjectsOnDesktop || projectHashRequested} reserveSpace={eagerProjectsOnDesktop}><Projects /></DeferredSection>
         <DeferredSection sectionId="experience"><Experience /></DeferredSection>
         <DeferredSection sectionId="skills"><Skills /></DeferredSection>
         <DeferredSection sectionId="about"><About /></DeferredSection>
@@ -98,7 +113,7 @@ function NotFound() {
   return (
     <>
       <Navbar />
-      <main id="main-content" className="mx-auto flex min-h-[70vh] max-w-4xl flex-col items-start justify-center px-5 pt-24">
+      <main id="main-content" tabIndex={-1} className="mx-auto flex min-h-[70vh] max-w-4xl flex-col items-start justify-center px-5 pt-24">
         <p className="text-sm font-semibold text-amber-300">404 · PAGE NOT FOUND</p>
         <h1 className="mt-3 text-3xl font-bold text-white">This page is unavailable.</h1>
         <a href="/" className="mt-6 inline-flex items-center gap-2 rounded-lg bg-amber-300 px-4 py-3 text-sm font-semibold text-[#0E1420]">Back to portfolio</a>

@@ -55,6 +55,30 @@ The project has **three implemented external API adapters**, not three equivalen
 
 The 27 governorates are the platform reporting scope, not a promise of complete coverage from each source. The latest qualified OpenAQ inventory (10 December 2026) approved zero sensors for ground-truth labels and is historical; no fresh inventory was available in the 25 December review. CAMS Global and the Open-Meteo Air Quality CAMS Global route are correlated access paths, not independent model ensemble members. See the [source correction audit](https://github.com/Saadawy-AI/Egypt-Air-Quality-Intelligence-Platform/blob/main/docs/reports/EAQI_SOURCE_CATALOG_CORRECTION_2026-12-25.md).
 
+### EAQI data products and publication controls
+
+The portfolio case study separates the platform's products instead of presenting every dataset as one live AQI feed:
+
+- **Hourly AQI:** a CAMS Global modeled U.S. AQI snapshot for 27 governorates, with six pollutant sub-indices. Snapshot checks enforce governorate and governorate-hour uniqueness, forecast-horizon completeness, and source freshness. It is not an Egyptian regulatory AQI or a ground-monitoring network.
+- **Monthly PM2.5 ranking:** a spatially weighted CAMS Global Gold product with 324 monthly facts (27 governorates × 12 months), 12-month completeness, and at least 95% temporal and spatial coverage per governorate-month.
+- **Historical CAMS EAC4:** a separate reanalysis product with three-hourly, daily, and monthly outputs. Its consumer contract checks 6,696 / 837 / 27 rows and requires independent monthly verification.
+- **Cross-source and seasonal research:** exact-UTC joins only; no interpolation, forward-fill, or backfill. The reviewed local OpenAQ comparison contained 703 observations from one Cairo sensor and a weather grid point roughly 43 km away, so it is exploratory rather than national validation.
+- **Five-day forecast emulation:** a versioned research artifact, explicitly marked SUCCESS_RESEARCH_EMULATION_ONLY; the latest stored run covered 26 governorates, excluding Damietta. It is not an approved operational forecast.
+
+Engineering controls include source-vintage and point-in-time feature checks, immutable dataset-manifest and artifact hashes, fail-closed human training approvals, snapshot freshness checks, Gold row-count and coverage contracts, and explicit separation of station observations from forecast and reanalysis model outputs. A separate Cairo PM2.5 v3 model candidate failed its cross-validation and holdout qualification gates; the portfolio does not claim a production ML deployment.
+
+### EAQI architecture layers
+
+| Layer | Responsibility | Principal components |
+|---|---|---|
+| Source adapters | Preserve provider-specific semantics and units | OpenAQ v3, Open-Meteo Air Quality / CAMS Global, Open-Meteo Weather, CAMS EAC4 reanalysis |
+| Ingestion and transport | Normalize and validate events before transport | Python adapters, UTC and geographic validation, Azure Event Hubs topics (`air-quality`, `weather`, `openaq-measurements`); separate local Kafka notification topic |
+| Orchestration and compute | Coordinate independent hourly, monthly, and historical products | Airflow workflow chain, Azure Databricks Serverless, PySpark, Delta Lake |
+| Lakehouse and consumers | Publish independently validated analytical products | ADLS Gen2 Bronze, Delta Silver / Gold, versioned snapshots, Streamlit consumer |
+| Operations and governance | Isolate service state and enforce publication / ML controls | PostgreSQL OLTP, freshness and coverage contracts, event-time lineage, immutable manifests, fail-closed training approval |
+
+The Azure architecture is documented as the cloud target, while local Kafka / Spark are development services. Airflow workflow definitions describe orchestration; they are not evidence that the cloud pipeline is currently running. The Streamlit app reads versioned consumer snapshots and does not host the pipeline services.
+
 ## 🧰 Portfolio technology
 
 | Layer | Tools |
@@ -90,7 +114,7 @@ The 11 December 2026 local implementation closeout recorded a six-tab Platform O
 
 ## Contact form and analytics
 
-The contact form sends messages through the Vercel serverless endpoint at `/api/contact` using Resend. Add these environment variables to the Vercel project before using the form:
+The contact form sends messages through the Vercel serverless endpoint at `/api/contact/` using Resend. Add these environment variables to the Vercel project before using the form:
 
 - `RESEND_API_KEY`: Resend API key (keep it server-side; never expose it as a `VITE_*` variable).
 - `CONTACT_TO_EMAIL`: inbox that should receive enquiries.
@@ -98,7 +122,7 @@ The contact form sends messages through the Vercel serverless endpoint at `/api/
 - `CONTACT_ALLOWED_ORIGINS` (optional): comma-separated exact origins allowed to submit the contact form. When empty, only `https://saadawy-portfolio.vercel.app` is allowed for browser-originated submissions.
 - `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` (optional but strongly recommended): Upstash Redis REST credentials for shared IP-based rate limiting. When configured, the endpoint allows up to five valid contact-form requests per IP per 10-minute window. If the configured rate-limit service is unavailable, the endpoint fails closed; without these two variables, rate limiting is not active.
 
-Copy `.env.example` for local configuration. Keep all secrets server-side; never use a `VITE_*` prefix for them. The form reports an unconfigured email service clearly and keeps direct email as a fallback.
+Copy `.env.example` for local configuration. Keep all secrets server-side; never use a `VITE_*` prefix for them. The form reports an unconfigured email service clearly and provides a visible direct-email fallback below the status message.
 
 ### Resend sender and free hosting domain
 
@@ -122,7 +146,7 @@ A representative before/after SQL Server query example for the DEPI query-tuning
 ```bash
 git clone https://github.com/Saadawy-AI/portfolio.git
 cd portfolio
-npm install
+npm ci
 npm run dev
 ```
 

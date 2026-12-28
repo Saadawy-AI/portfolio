@@ -15,7 +15,7 @@ export default function Footer() {
     <footer className="border-t border-white/10 bg-[#0B111C] px-4 py-8 sm:px-6">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <div>
-          <a href="#top" className="text-base font-semibold text-[#E8ECF4] hover:text-amber-300">Muhammad Saadawy<span className="text-amber-300">.</span></a>
+          <a href={window.location.pathname.startsWith("/projects/") ? "/" : "#top"} className="text-base font-semibold text-[#E8ECF4] hover:text-amber-300">Muhammad Saadawy<span className="text-amber-300">.</span></a>
           <p className="mt-1 text-xs text-slate-400">Data Engineering · Batch and streaming data platforms</p>
         </div>
         <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-4 gap-y-2">

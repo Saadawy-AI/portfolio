@@ -28,6 +28,10 @@ export default function Projects() {
     window.history.replaceState(null, "", `#${projectAnchor(selectedProject)}`);
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    if (!triggerRef.current) {
+      triggerRef.current = document.getElementById(projectAnchor(selectedProject))
+        ?.querySelector("button[aria-haspopup='dialog']") || null;
+    }
     const dialog = modalRef.current;
     const getFocusable = () => Array.from(
       dialog?.querySelectorAll('a[href], button:not([disabled]), summary, [tabindex]:not([tabindex="-1"])') || []
@@ -64,7 +68,11 @@ export default function Projects() {
       if (window.location.hash === `#${projectAnchor(selectedProject)}`) {
         window.history.replaceState(null, "", "#projects");
       }
-      triggerRef.current?.focus?.();
+      const focusTarget = triggerRef.current?.isConnected
+        ? triggerRef.current
+        : document.getElementById(projectAnchor(selectedProject))
+          ?.querySelector("button[aria-haspopup='dialog']");
+      focusTarget?.focus({ preventScroll: true });
     };
   }, [selectedProject]);
 
@@ -234,8 +242,45 @@ export default function Projects() {
 
               <details className="mt-4 rounded-xl border border-white/10 bg-[#0E1420] p-4">
                 <summary className="cursor-pointer text-xs font-semibold text-slate-200">Engineering notes, data and tools</summary>
-                <p className="mt-3 text-xs leading-6 text-slate-400">{selectedProject.architecture}</p>
+                {!selectedProject.architectureLayers?.length && <p className="mt-3 text-xs leading-6 text-slate-400">{selectedProject.architecture}</p>}
                 <p className="mt-3 text-xs leading-6 text-slate-400">{selectedProject.dataset}</p>
+                {selectedProject.architectureLayers?.length > 0 && (
+                  <div className="mt-4">
+                    <h4 className="text-xs font-semibold text-amber-200">Architecture layers</h4>
+                    <div className="mt-3 space-y-3">
+                      {selectedProject.architectureLayers.map((layer) => (
+                        <section key={layer.title} className="rounded-lg border border-white/10 p-3">
+                          <h5 className="text-xs font-semibold text-slate-200">{layer.title}</h5>
+                          <p className="mt-1 text-xs leading-5 text-slate-400">{layer.summary}</p>
+                          <ul className="mt-2 list-disc space-y-1 pl-4 text-xs leading-5 text-slate-400">
+                            {layer.details.map((detail) => <li key={detail}>{detail}</li>)}
+                          </ul>
+                        </section>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {selectedProject.dataProducts?.length > 0 && (
+                  <div className="mt-4">
+                    <h4 className="text-xs font-semibold text-amber-200">Data products</h4>
+                    <ul className="mt-2 space-y-2 text-xs leading-6 text-slate-400">
+                      {selectedProject.dataProducts.map((item) => (
+                        <li key={item.title}><strong className="text-slate-200">{item.title}: </strong>{item.detail}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {selectedProject.qualityGates?.length > 0 && (
+                  <div className="mt-4">
+                    <h4 className="text-xs font-semibold text-amber-200">Quality & release controls</h4>
+                    <ul className="mt-2 list-disc space-y-1 pl-4 text-xs leading-5 text-slate-400">
+                      {selectedProject.qualityGates.map((item) => <li key={item}>{item}</li>)}
+                    </ul>
+                  </div>
+                )}
+                {selectedProject.modelStatus && (
+                  <p className="mt-4 text-xs leading-6 text-slate-400"><strong className="text-amber-200">ML release boundary: </strong>{selectedProject.modelStatus}</p>
+                )}
                 {selectedProject.highlights?.length > 0 && (
                   <ul className="mt-3 list-disc space-y-1 pl-4 text-xs leading-5 text-slate-400">
                     {selectedProject.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}

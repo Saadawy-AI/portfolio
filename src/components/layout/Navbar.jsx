@@ -52,7 +52,21 @@ export default function Navbar() {
     };
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("resize", handleScroll, { passive: true });
+
+    const resizeObserver = typeof ResizeObserver !== "undefined"
+      ? new ResizeObserver(handleScroll)
+      : null;
+    sections.forEach((id) => {
+      const element = document.getElementById(id);
+      if (element) resizeObserver?.observe(element);
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+      resizeObserver?.disconnect();
+    };
   }, []);
 
   useEffect(() => {
@@ -93,6 +107,7 @@ export default function Navbar() {
               key={link.id}
               type="button"
               onClick={() => scrollToSection(link.id)}
+              aria-current={active === link.id ? "location" : undefined}
               className={`rounded-lg px-3 py-2 text-xs transition xl:text-sm ${active === link.id ? "bg-[#172033] text-amber-300" : "text-slate-300 hover:text-[#E8ECF4]"}`}
             >
               {link.name}
@@ -135,6 +150,7 @@ export default function Navbar() {
                   key={link.id}
                   type="button"
                   onClick={() => scrollToSection(link.id)}
+                  aria-current={active === link.id ? "location" : undefined}
                   className={`rounded-lg px-3 py-3 text-left text-sm ${active === link.id ? "bg-[#172033] text-amber-300" : "text-slate-300"}`}
                 >
                   {link.name}
