@@ -159,47 +159,61 @@ export default function Projects() {
           <p className="max-w-md text-sm leading-6 text-slate-400">From source ingestion and distributed processing to analytical products and applied ML.</p>
         </div>
 
-        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <label className="relative block w-full sm:max-w-md">
-            <FiSearch aria-hidden="true" className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+        <div className="projects-discovery-panel mb-4 rounded-2xl p-4 sm:p-5">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <label htmlFor="project-search" className="projects-search-label inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em]">
+              <span className="projects-search-icon inline-flex h-7 w-7 items-center justify-center rounded-lg">
+                <FiSearch aria-hidden="true" size={14} />
+              </span>
+              Search projects
+            </label>
+            <p className="projects-result-count text-xs" role="status" aria-live="polite">
+              <span className="font-semibold">{visibleProjects.length}</span> of {projects.length} projects
+            </p>
+          </div>
+          <div className="relative">
+            <FiSearch aria-hidden="true" className="projects-search-input-icon pointer-events-none absolute left-4 top-1/2 -translate-y-1/2" />
             <input
+              id="project-search"
               type="search"
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
-              placeholder="Search projects, tools, or technologies..."
+              placeholder="Search by project, technology, or keyword..."
               aria-label="Search projects by name, description, or technology"
-              className="w-full rounded-xl border border-white/10 bg-[#101827] py-3 pl-10 pr-10 text-sm text-[#E8ECF4] outline-none transition placeholder:text-slate-500 focus:border-amber-300/60 focus:ring-2 focus:ring-amber-300/15"
+              className="projects-search-input w-full rounded-xl py-3.5 pl-11 pr-11 text-sm outline-none transition-all duration-200"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
                 aria-label="Clear project search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-slate-400 transition hover:bg-white/10 hover:text-white"
+                className="projects-search-clear absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-2 transition"
               >
                 <FiX size={15} />
               </button>
             )}
-          </label>
-          <p className="text-xs text-slate-400" role="status" aria-live="polite">
-            Showing <span className="font-semibold text-[#E8ECF4]">{visibleProjects.length}</span> of {projects.length} projects
-          </p>
+          </div>
+          <p className="projects-search-hint mt-2 text-[11px]">Search across project names, descriptions, results, and technology stacks.</p>
         </div>
 
-        <div className="mb-5 flex flex-wrap gap-2" aria-label="Filter projects">
-          {filters.map((filter) => (
-            <button
-              key={filter}
-              type="button"
-              aria-pressed={activeFilter === filter}
-              onClick={() => setActiveFilter(filter)}
-              className={`rounded-full border px-3 py-2 text-xs font-semibold transition ${activeFilter === filter
-                ? "border-amber-300 bg-amber-300 text-[#0E1420]"
-                : "border-white/10 text-slate-400 hover:border-amber-300/40 hover:text-amber-200"}`}
-            >
-              {filter}
-            </button>
-          ))}
+        <div className="projects-filter-panel mb-6 rounded-2xl p-4 sm:p-5" aria-label="Project categories">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <p className="projects-filter-label text-xs font-bold uppercase tracking-[0.14em]">Explore by category</p>
+            <span className="projects-filter-count text-[10px] font-semibold">{filters.length} categories</span>
+          </div>
+          <div className="projects-filter-grid grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:gap-2.5" role="group" aria-label="Filter projects">
+            {filters.map((filter) => (
+              <button
+                key={filter}
+                type="button"
+                aria-pressed={activeFilter === filter}
+                onClick={() => setActiveFilter(filter)}
+                className={`projects-filter-chip inline-flex min-h-11 items-center justify-center rounded-xl border px-3 py-2.5 text-center text-xs font-semibold transition-all duration-200 ${activeFilter === filter ? "is-active" : ""} ${filter === "All" ? "projects-filter-all" : ""}`}
+              >
+                {filter}
+              </button>
+            ))}
+          </div>
         </div>
 
         {visibleProjects.length > 0 ? (
