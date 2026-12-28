@@ -49,38 +49,40 @@ export default function Certifications() {
   return (
     <section aria-labelledby="certifications-title" className="px-4 py-16 sm:px-6 sm:py-20">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-8 max-w-2xl">
-          <p className="mb-2 text-xs font-semibold tracking-[0.12em] text-amber-300">CERTIFICATIONS</p>
-          <h2 id="certifications-title" className="text-3xl font-semibold tracking-tight text-[#E8ECF4] sm:text-4xl">Training backed by credentials.</h2>
-          <p className="mt-3 text-sm leading-6 text-slate-400">Selected professional and technical certificates, with links to the source documents.</p>
-        </div>
+        <div className="familiar-skills-panel credentials-panel overflow-hidden rounded-2xl p-5 sm:p-6">
+          <div className="mb-6 max-w-2xl">
+            <p className="credentials-eyebrow mb-2 text-xs font-semibold tracking-[0.12em]">CERTIFICATIONS</p>
+            <h2 id="certifications-title" className="credentials-heading text-3xl font-semibold tracking-tight sm:text-4xl">Training backed by credentials.</h2>
+            <p className="credentials-copy mt-3 text-sm leading-6">Selected professional and technical certificates, with links to the source documents.</p>
+          </div>
 
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-          {certifications.map((item) => (
-            <article
-              key={item.title}
-              className="glass-surface flex min-h-[150px] flex-col rounded-xl p-4 transition hover:-translate-y-0.5 hover:border-amber-300/30"
-            >
-              <div className="flex items-start gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-amber-300/20 bg-amber-300/[0.08] text-amber-300">
-                  <FaAward />
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            {certifications.map((item) => (
+              <article
+                key={item.title}
+                className="credentials-card flex min-h-[150px] flex-col rounded-xl border p-4 transition hover:-translate-y-0.5"
+              >
+                <div className="flex items-start gap-3">
+                  <div className="credentials-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border">
+                    <FaAward />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="credentials-title text-sm font-semibold leading-5">{item.title}</h3>
+                    <p className="credentials-issuer mt-1 text-xs">{item.issuer}</p>
+                  </div>
                 </div>
-                <div className="min-w-0">
-                  <h3 className="text-sm font-semibold leading-5 text-[#E8ECF4]">{item.title}</h3>
-                  <p className="mt-1 text-xs text-slate-400">{item.issuer}</p>
-                </div>
-              </div>
-              <p className="mt-4 text-xs text-slate-300">{item.date} · {item.note}</p>
-              <a href={item.href} target="_blank" rel="noopener noreferrer" className="mt-auto pt-4 text-xs font-semibold text-amber-300 hover:text-amber-200">
-                View credential ↗
-              </a>
-            </article>
-          ))}
-        </div>
+                <p className="credentials-meta mt-4 text-xs">{item.date} · {item.note}</p>
+                <a href={item.href} target="_blank" rel="noopener noreferrer" className="credentials-link mt-auto pt-4 text-xs font-semibold transition">
+                  View credential ↗
+                </a>
+              </article>
+            ))}
+          </div>
 
-        <a href="https://github.com/Saadawy-AI/Certifications" target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex text-sm font-semibold text-amber-300 hover:text-amber-200">
-          Explore all certificates →
-        </a>
+          <a href="https://github.com/Saadawy-AI/Certifications" target="_blank" rel="noopener noreferrer" className="credentials-all-link mt-6 inline-flex rounded-lg border px-4 py-2.5 text-sm font-semibold transition">
+            Explore all certificates →
+          </a>
+        </div>
       </div>
     </section>
   );

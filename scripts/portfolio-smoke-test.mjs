@@ -184,6 +184,10 @@ assert.ok(experience.includes("30–40% in training exercises"), "Query improvem
 assert.ok(experience.includes("4–30 August 2026") && experience.includes("95%"), "Huawei dates and score must match the certificate.");
 assert.ok(certifications.includes("Business English Track") && certifications.includes("Clean Code"), "Business English and Clean Code credentials must be included.");
 assert.ok(!/badge:\s*"[^"]*[\u{1F300}-\u{1FAFF}]/u.test(certifications), "Certification cards must not use emoji badges.");
+assert.ok(certifications.includes('className="familiar-skills-panel credentials-panel') && certifications.includes("Training backed by credentials."), "The training credentials section must use the same signature background panel as Also familiar with.");
+assert.ok(certifications.includes("credentials-card") && certifications.includes("credentials-all-link"), "Credential cards and the all-certificates link must remain inside the shared panel.");
+assert.ok(styles.includes(".familiar-skills-panel") && styles.includes(".credentials-card:hover") && styles.includes(':root[data-theme="light"] .credentials-card') && styles.includes(':root[data-theme="light"] .credentials-heading'), "The credentials panel must have coherent dark/light styling and card hover states.");
+assert.equal((certifications.match(/title: "/g) || []).length, 6, "All six existing training credentials must remain visible.");
 
 assert.ok(assistant.includes('import projects from "../data/projects"'), "Portfolio assistant must use canonical project data.");
 assert.ok(assistant.includes("arabicGreeting") && assistant.includes("السلام عليكم"), "Arabic greetings must be recognized without relying on JavaScript word boundaries.");
