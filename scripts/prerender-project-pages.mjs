@@ -3,6 +3,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import projects from "../src/data/projects.js";
+import { getImageDimensions, getResponsiveImageSrcSet } from "../src/utils/responsiveImages.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "dist");
@@ -53,6 +54,14 @@ function projectStructuredData(project, url) {
 }
 
 function projectFallback(project) {
+  const imageDimensions = getImageDimensions(project.image);
+  const imageSrcSet = getResponsiveImageSrcSet(project.image);
+  const imageAlt = project.imageAlt || (project.title + " project visual");
+  const imageMarkup = '<figure><img src="' + escapeHtml(project.image) + '"' +
+    (imageSrcSet ? ' srcset="' + escapeHtml(imageSrcSet) + '"' : "") +
+    ' sizes="(min-width: 1024px) 960px, calc(100vw - 2rem)"' +
+    ' alt="' + escapeHtml(imageAlt) + '" width="' + imageDimensions.width + '" height="' + imageDimensions.height + '" />' +
+    '<figcaption>' + escapeHtml(project.imageCaption || "Project implementation visual") + '</figcaption></figure>';
   const flow = (project.flow || []).map((step) => "<li>" + escapeHtml(step) + "</li>").join("");
   const facts = (project.facts || []).map((fact) => "<article><strong>" + escapeHtml(fact.value) + "</strong><h3>" + escapeHtml(fact.label) + "</h3><p>" + escapeHtml(fact.note) + "</p></article>").join("");
   const architectureLayers = (project.architectureLayers || []).map((layer) =>
@@ -71,7 +80,7 @@ function projectFallback(project) {
     "<p>" + escapeHtml(project.category) + "</p>" +
     "<h1>" + escapeHtml(project.title) + "</h1>" +
     "<p>" + escapeHtml(project.impact) + "</p>" +
-    '<img src="' + escapeHtml(project.image) + '" alt="' + escapeHtml(project.title) + ' project visual" width="1200" height="700" />' +
+    imageMarkup +
     "<h2>Problem</h2><p>" + escapeHtml(project.problem) + "</p>" +
     "<h2>Solution</h2><p>" + escapeHtml(project.solution) + "</p>" +
     (project.architectureLayers?.length ? "" : "<h2>Architecture</h2><p>" + escapeHtml(project.architecture) + "</p>") +
@@ -139,6 +148,11 @@ for (const project of projects) {
   assert.ok(saved.includes('name="description" content="' + escapeHtml(description) + '"'), "Concise SEO description missing from prerender: " + project.slug);
   assert.ok(saved.includes('<link rel="canonical" href="' + url + '" />'), "Canonical URL missing from prerender: " + project.slug);
   assert.ok(saved.includes('id="project-structured-data"'), "Project structured data missing: " + project.slug);
+  assert.ok(saved.includes('alt="' + escapeHtml(project.imageAlt || (project.title + " project visual")) + '"' ), "Descriptive project image alt text missing from prerender: " + project.slug);
+  assert.ok(saved.includes('width="' + getImageDimensions(project.image).width + '" height="' + getImageDimensions(project.image).height + '"' ), "Project image dimensions missing or incorrect in prerender: " + project.slug);
+  const expectedImageSrcSet = getResponsiveImageSrcSet(project.image);
+  if (expectedImageSrcSet) assert.ok(saved.includes('srcset="' + escapeHtml(expectedImageSrcSet) + '"' ), "Responsive project image srcset missing from prerender: " + project.slug);
+  if (project.imageCaption) assert.ok(saved.includes("<figcaption>" + escapeHtml(project.imageCaption) + "</figcaption>"), "Project image caption missing from prerender: " + project.slug);
   assert.ok(project.architectureLayers?.length || saved.includes(escapeHtml(project.architecture)), "Project content missing from prerender: " + project.slug);
   if (project.facts?.length) {
     assert.ok(saved.includes(escapeHtml(project.facts[0].label)), "Project metric missing from prerender: " + project.slug);
