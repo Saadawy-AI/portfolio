@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { FiArrowLeft, FiArrowRight, FiExternalLink, FiGithub } from "react-icons/fi";
+import { FiArrowLeft, FiArrowRight, FiExternalLink, FiGithub, FiX } from "react-icons/fi";
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
 import CustomCursor from "../components/common/CustomCursor";
@@ -105,6 +105,15 @@ export default function ProjectDetails({ slug }) {
       <a href="#project-content" className="sr-only z-[100002] rounded-lg bg-amber-300 px-4 py-2 font-semibold text-[#0E1420] focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to project details</a>
       <CustomCursor />
       <Navbar />
+      <a
+        href="/#projects"
+        aria-label="Close full-page case study and return to projects"
+        title="Close"
+        className="project-page-close fixed right-[max(1rem,env(safe-area-inset-right))] top-[calc(env(safe-area-inset-top)+5.25rem)] z-[100001] inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/30 bg-[#101827]/95 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(0,0,0,.36)] backdrop-blur-md transition hover:border-amber-300 hover:bg-[#1C2940] hover:text-amber-100 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 lg:top-[calc(env(safe-area-inset-top)+5.75rem)]"
+      >
+        <FiX size={19} strokeWidth={2.6} aria-hidden="true" />
+        <span>Close</span>
+      </a>
       <main id="project-content" tabIndex={-1} className="min-w-0 px-4 pb-16 pt-28 sm:px-6">
         <article className="mx-auto max-w-5xl">
           <a href="/#projects" className="inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-amber-300"><FiArrowLeft /> All projects</a>
