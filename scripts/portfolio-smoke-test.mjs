@@ -103,6 +103,7 @@ assert.ok(hero.includes("window.history.pushState") && hero.includes("PORTRAIT_H
 assert.ok(hero.includes("window.addEventListener(\"popstate\"") && hero.includes("event.state?.[PORTRAIT_HISTORY_KEY]"), "The browser Back and Forward buttons must synchronize the portrait dialog state.");
 assert.ok(hero.includes("window.history.back()") && hero.includes("onClick={closePortrait}"), "Closing the portrait manually must consume its temporary history entry.");
 assert.ok(hero.includes("event.target === event.currentTarget") && hero.includes("document.body.style.overflow = \"hidden\"") && hero.includes("document.documentElement.style.overflow = \"hidden\""), "The portrait dialog must close on backdrop click and prevent background scrolling on mobile and desktop.");
+assert.ok(hero.includes("fixed right-[max(1rem,env(safe-area-inset-right))]") && hero.includes("top-[max(1rem,env(safe-area-inset-top))]") && hero.includes("<span>Close</span>") && hero.includes("<FiX size={22}"), "The portrait dialog must show a prominent, safe-area-aware Close button at the top-right on mobile and desktop.");
 assert.ok(!about.includes("<img") && about.includes("Looking for"), "About shows a facts panel instead of repeating the Hero portrait.");
 assert.ok(hero.includes("Sources") && hero.includes("Kafka") && hero.includes("Spark") && hero.includes("Delta") && hero.includes("Dashboard"), "Hero must include the interactive data pipeline.");
 assert.ok(hero.includes("setActiveStage"), "Each hero pipeline step must be interactive.");
