@@ -17,7 +17,7 @@ export default function SectionWrapper({ children, id }) {
         element.classList.add("is-visible");
         observer.unobserve(element);
       }
-    }, { threshold: 0.08 });
+    }, { rootMargin: "0px 0px -40px 0px" });
 
     observer.observe(element);
     return () => observer.disconnect();

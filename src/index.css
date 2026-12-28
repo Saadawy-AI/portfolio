@@ -219,7 +219,8 @@ html.motion-ready .section-reveal.will-reveal.is-visible {
   margin: -24px 0 0 -24px;
   background: rgba(242,184,75,.10);
 }
-body.has-custom-cursor, body.has-custom-cursor a, body.has-custom-cursor button, body.has-custom-cursor input, body.has-custom-cursor textarea { cursor: none !important; }
+body.has-custom-cursor, body.has-custom-cursor a, body.has-custom-cursor button, body.has-custom-cursor summary { cursor: none !important; }
+body.has-custom-cursor input, body.has-custom-cursor textarea { cursor: text !important; }
 
 @media (max-width: 640px) {
   body { font-size: 15px; }
@@ -240,3 +241,24 @@ body.has-custom-cursor, body.has-custom-cursor a, body.has-custom-cursor button,
 }
 
 :root[data-theme="light"] .text-cyan-100,:root[data-theme="light"] .text-cyan-200,:root[data-theme="light"] .text-cyan-300,:root[data-theme="light"] .text-cyan-400{color:#87580A!important}:root[data-theme="light"] .bg-cyan-400,:root[data-theme="light"] .bg-cyan-500{background-color:#E9B64D!important}
+
+/* Ambient light behind the glass, so blur has something to refract */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(40rem 32rem at 8% 30%, rgba(76,110,190,.16), transparent 70%),
+    radial-gradient(36rem 30rem at 95% 70%, rgba(242,184,75,.09), transparent 70%);
+}
+body { isolation: isolate; }
+:root { --glass-bg: rgba(23,32,51,.58); }
+:root[data-theme="light"] { --glass-bg: rgba(255,255,255,.66); }
+@media (hover: hover) {
+  article.glass-surface:hover { box-shadow: 0 22px 60px rgba(2,8,23,.22), inset 0 1px 0 rgba(255,255,255,.06); }
+}
+/* Loading indicator until React renders into the empty root */
+#root:empty::before {
+  content: ""; position: fixed; top: 50%; left: 50%; width: 36px; height: 36px; margin: -18px;
+  border: 3px solid var(--border-subtle); border-top-color: #F2B84B; border-radius: 50%;
+  animation: spin-loader .8s linear infinite;
+}
+@keyframes spin-loader { to { transform: rotate(360deg); } }

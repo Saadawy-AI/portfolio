@@ -166,7 +166,7 @@ export function answerPortfolioQuestion(question) {
   if (/\b(contact|email|linkedin|hire|hiring|job|role|intern|opportunit)\b/.test(q) || /(تواصل|التواصل|البريد|إيميل|الايميل|وظيفة|توظيف|فرصة عمل|لينكدإن)/.test(q)) {
     return isArabic
       ? "محمد متاح لفرص تدريب Data Engineering والوظائف المبتدئة في القاهرة أو بنظام Hybrid أو Remote.\n\nالبريد: " + EMAIL + "\nLinkedIn: " + LINKEDIN + "\nGitHub: https://github.com/Saadawy-AI"
-      : "Muhammad is open to Data Engineering internships and junior roles in Cairo, hybrid, or remote.\n\nEmail: " + EMAIL + "\nLinkedIn: " + LINKEDIN + "\nGitHub: https://github.com/Saadawy-AI";
+      : "Muhammad is open to Data Engineering internships and junior roles in Minya, hybrid, or remote.\n\nEmail: " + EMAIL + "\nLinkedIn: " + LINKEDIN + "\nGitHub: https://github.com/Saadawy-AI";
   }
 
   if (/\b(about|who|yourself|mohamed|profile)\b/.test(q) || /(من هو|عرفني|نبذة|عن محمد|عن صاحب البورتفوليو)/.test(q)) {

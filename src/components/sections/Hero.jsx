@@ -32,7 +32,7 @@ export default function Hero() {
             I turn raw data into reliable, analytics-ready tables with Python, SQL, Spark, Kafka and Airflow. B.Sc. student in Computers and Artificial Intelligence at Minia National University, Egypt.
           </p>
           <p className="mt-4 max-w-full break-words text-sm leading-6 text-cyan-200">
-            Open to data engineering internships and junior roles <span aria-hidden="true">·</span> Cairo <span aria-hidden="true">·</span> Hybrid <span aria-hidden="true">·</span> Remote
+            Open to data engineering internships and junior roles <span aria-hidden="true">·</span> Minya, Egypt <span aria-hidden="true">·</span> Hybrid <span aria-hidden="true">·</span> Remote
           </p>
 
           <div className="mt-7 flex min-w-0 flex-wrap gap-3">

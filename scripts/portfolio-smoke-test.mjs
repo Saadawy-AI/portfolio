@@ -95,14 +95,13 @@ assert.ok(projectUi.includes("projectAnchor"), "Projects must support short dire
 
 assert.ok(hero.includes("Building reliable batch and streaming data platforms."), "Hero headline must clearly position the data engineering focus.");
 assert.ok(hero.includes("/images/profile-560.webp") && hero.includes("fetchPriority=\"high\""), "Hero portrait must use the local responsive image and high fetch priority.");
-assert.ok(about.includes("/images/profile-360.webp") && about.includes("sizes=\"280px\""), "About portrait must use responsive local image variants.");
+assert.ok(!about.includes("<img") && about.includes("Looking for"), "About shows a facts panel instead of repeating the Hero portrait.");
 assert.ok(hero.includes("Sources") && hero.includes("Kafka") && hero.includes("Spark") && hero.includes("Delta") && hero.includes("Dashboard"), "Hero must include the interactive data pipeline.");
 assert.ok(hero.includes("setActiveStage"), "Each hero pipeline step must be interactive.");
 assert.ok(hero.includes("href=\"#air-quality\""), "Hero project deep link must be valid.");
-assert.ok(hero.includes("Cairo") && hero.includes("Hybrid") && hero.includes("Remote"), "Availability must name Cairo, hybrid, and remote.");
+assert.ok(hero.includes("Minya") && hero.includes("Hybrid") && hero.includes("Remote"), "Availability must name Minya, hybrid, and remote.");
 assert.ok(!/27\s+governorates/i.test(hero), "Unverified governorate coverage must not appear as a Hero metric.");
 assert.ok(!hero.includes("10+") && !hero.includes("5+"), "Repeated training metrics must not be displayed in the Hero.");
-assert.ok(about.includes("/images/profile-360.webp"), "Hero and About must use the same optimized public portrait family.");
 assert.ok(!about.includes("10+") && !about.includes("5+"), "Repeated training metrics must not appear in About.");
 
 const orderedSections = ["<Hero />", "<Projects />", "<Experience />", "<Skills />", "<About />", "<Certifications />", "<Contact />"];
@@ -219,14 +218,8 @@ assert.ok(!html.includes("muhammad-saadawy-b52b01226"), "Portfolio metadata must
 assert.ok(about.includes("Minia National University"), "Education name must be consistent in the About section.");
 
 assert.ok(contact.includes('fetch("/api/contact/"'), "Contact form must call the canonical trailing-slash API endpoint without a redirect.");
-const motionSections = [about, experience, skills, certifications, contact];
-for (const source of motionSections) {
-  const motionNodes = source.split("<motion.").length - 1;
-  const guardedInitials = source.split("initial={shouldReduceMotion ? false :").length - 1;
-  const guardedViewportAnimations = source.split("whileInView={shouldReduceMotion ? undefined :").length - 1;
-  assert.ok(source.includes("useReducedMotion() !== false"), "Motion sections must default to reduced motion until the system preference is known.");
-  assert.equal(guardedInitials, motionNodes, "Every motion element must skip its initial animation for reduced-motion users.");
-  assert.equal(guardedViewportAnimations, motionNodes, "Every viewport animation must be disabled for reduced-motion users.");
+for (const source of [about, experience, skills, certifications, contact]) {
+  assert.ok(!source.includes("framer-motion"), "Sections rely on the shared CSS reveal, not a motion runtime.");
 }
 assert.ok(contact.includes("Prefer email? Send a direct message.") && contact.includes('href="mailto:elsameenm@gmail.com"'), "Contact form must expose a visible direct-email fallback.");
 assert.ok(contactApi.includes("RESEND_API_KEY") && contactApi.includes("CONTACT_TO_EMAIL") && contactApi.includes("CONTACT_FROM_EMAIL"), "Resend must use server-side environment variables.");

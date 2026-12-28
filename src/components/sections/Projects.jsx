@@ -119,7 +119,7 @@ export default function Projects() {
                     loading={index === 0 ? "eager" : "lazy"}
                     fetchPriority={index === 0 ? "high" : "auto"}
                     decoding={index === 0 ? "sync" : "async"}
-                    className={`w-full object-cover transition duration-500 group-hover:scale-[1.015] ${index === 0 ? "h-full min-h-[240px] max-h-[360px]" : "h-44 sm:h-48"}`}
+                    className={`w-full object-cover object-left-top transition duration-500 group-hover:scale-[1.015] ${index === 0 ? "h-full min-h-[240px] max-h-[360px]" : "h-44 sm:h-48"}`}
                   />
                 </button>
                 <div className="flex min-w-0 flex-col p-5 sm:p-6">

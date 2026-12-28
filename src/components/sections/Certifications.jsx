@@ -1,4 +1,3 @@
-import { motion, useReducedMotion } from "framer-motion";
 import { FaAward } from "react-icons/fa";
 
 const certifications = [
@@ -47,8 +46,6 @@ const certifications = [
 ];
 
 export default function Certifications() {
-  const shouldReduceMotion = useReducedMotion() !== false;
-
   return (
     <section aria-labelledby="certifications-title" className="px-4 py-16 sm:px-6 sm:py-20">
       <div className="mx-auto max-w-6xl">
@@ -59,13 +56,9 @@ export default function Certifications() {
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-          {certifications.map((item, index) => (
-            <motion.article
+          {certifications.map((item) => (
+            <article
               key={item.title}
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
-              whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.25, delay: Math.min(index * 0.025, 0.12) }}
               className="glass-surface flex min-h-[150px] flex-col rounded-xl p-4 transition hover:-translate-y-0.5 hover:border-amber-300/30"
             >
               <div className="flex items-start gap-3">
@@ -81,7 +74,7 @@ export default function Certifications() {
               <a href={item.href} target="_blank" rel="noopener noreferrer" className="mt-auto pt-4 text-xs font-semibold text-amber-300 hover:text-amber-200">
                 View credential ↗
               </a>
-            </motion.article>
+            </article>
           ))}
         </div>
 
