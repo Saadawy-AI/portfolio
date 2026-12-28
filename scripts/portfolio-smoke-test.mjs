@@ -155,9 +155,15 @@ assert.ok(app.includes("<NotFound />"), "Unknown routes must render a real not-f
 assert.ok(exists("src/components/common/CustomCursor.jsx") && exists("src/components/common/ThemeProvider.jsx") && exists("src/pages/ProjectDetails.jsx"), "Theme and project files must exist.");
 
 const coreSkills = skills.match(/const coreSkills = \[([\s\S]*?)\n\];/)?.[1] || "";
+const familiarSkills = skills.match(/const familiar = \[([\s\S]*?)\n\];/)?.[1] || "";
 assert.equal((coreSkills.match(/name:/g) || []).length, 15, "Show approximately 15 core skills.");
-assert.ok(skills.includes("Also familiar with"), "Secondary skills must remain available without dominating the page.");
+assert.equal((familiarSkills.match(/name:/g) || []).length, 18, "Keep all 18 additional skills available.");
+assert.ok(skills.includes("Also familiar with") && skills.includes("Beyond the core stack"), "Secondary skills must have a distinct, descriptive panel.");
+assert.ok(skills.includes("useState") && skills.includes("aria-pressed={isActive}") && skills.includes("setActiveFilter"), "Additional skills must provide accessible interactive category filters.");
+assert.ok(skills.includes("familiar-skills-chip") && skills.includes("selectedDetails.detail") && skills.includes('aria-live="polite"'), "Selecting an additional skill must reveal an accessible description.");
+assert.ok(styles.includes(".familiar-skills-panel") && styles.includes(":root[data-theme=\"light\"] .familiar-skills-panel") && styles.includes(".familiar-skills-chip.is-selected"), "The additional-skills panel must be styled for dark and light themes with visible selection states.");
 assert.ok(skills.includes("evidence:"), "Core skills must link to project or training evidence.");
+assert.ok(nav.includes('cv.pdf') && nav.includes('href={resumeUrl}') && nav.includes('download'), "Desktop and mobile CV actions must download the current public/cv.pdf asset.");
 assert.ok(experience.indexOf("Huawei Big Data Associate Trainee") < experience.indexOf("Data Engineer Trainee"), "Experience must be newest first.");
 assert.ok(experience.includes("30–40% in training exercises"), "Query improvement must be contextualized as training only.");
 assert.ok(experience.includes("4–30 August 2026") && experience.includes("95%"), "Huawei dates and score must match the certificate.");
