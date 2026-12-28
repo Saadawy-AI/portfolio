@@ -94,7 +94,7 @@ assert.ok(projectUi.includes("project.demo &&"), "Available demos must appear on
 assert.ok(projectUi.includes("projectAnchor"), "Projects must support short direct anchors.");
 
 assert.ok(hero.includes("Building reliable batch and streaming data platforms."), "Hero headline must clearly position the data engineering focus.");
-assert.ok(hero.includes("/images/profile-professional-560.webp") && hero.includes("/images/profile-professional-360.webp 360w") && hero.includes("/images/profile-professional-1120.webp 1120w") && hero.includes("fetchPriority=\"high\""), "Hero portrait must use the versioned local responsive image set and high fetch priority.");
+assert.ok(hero.includes("/images/profile-tech-circle-560.webp") && hero.includes("/images/profile-tech-circle-360.webp 360w") && hero.includes("/images/profile-tech-circle-1120.webp 1120w") && hero.includes("fetchPriority=\"high\""), "Hero portrait must use the versioned local responsive image set and high fetch priority.");
 assert.ok(!about.includes("<img") && about.includes("Looking for"), "About shows a facts panel instead of repeating the Hero portrait.");
 assert.ok(hero.includes("Sources") && hero.includes("Kafka") && hero.includes("Spark") && hero.includes("Delta") && hero.includes("Dashboard"), "Hero must include the interactive data pipeline.");
 assert.ok(hero.includes("setActiveStage"), "Each hero pipeline step must be interactive.");
@@ -169,7 +169,7 @@ assert.ok(styles.includes("/fonts/ibm-plex-sans.woff2") && styles.includes("/fon
 assert.ok(styles.includes(".text-amber-100") && styles.includes(".text-slate-200"), "Light theme must retain readable project result labels and secondary actions.");
 assert.ok(read("public/images/projects/smart-city-streaming-architecture.svg").includes("Replay &amp; recovery"), "Smart City architecture SVG must be XML-safe.");
 assert.ok(!html.includes("fonts.googleapis.com") && !html.includes("fonts.gstatic.com"), "Google Fonts must not block the initial render.");
-assert.ok(html.includes("/images/profile-professional-560.webp") && html.includes("/images/profile-professional-1120.webp") && html.includes("imagesrcset="), "The versioned responsive hero portrait must be discoverable through image preloads.");
+assert.ok(html.includes("/images/profile-tech-circle-560.webp") && html.includes("/images/profile-tech-circle-1120.webp") && html.includes("imagesrcset="), "The versioned responsive hero portrait must be discoverable through image preloads.");
 assert.ok(html.includes("/images/projects/egypt-air-quality-640.webp") && html.includes('media="(min-width: 1024px) and (min-height: 900px)"'), "The first project image must be preloaded only when it can enter a tall desktop viewport.");
 assert.ok(themeProvider.includes('meta[name="theme-color"]'), "The browser theme color must follow the selected theme.");
 assert.ok(footer.includes("text-slate-400"), "Footer secondary text must use accessible contrast colors.");
