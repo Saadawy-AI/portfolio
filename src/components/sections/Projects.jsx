@@ -119,9 +119,9 @@ export default function Projects() {
             <article
               key={project.slug}
               id={projectAnchor(project)}
-              className={`glass-surface overflow-hidden rounded-2xl ${index === 0 ? "md:col-span-2" : ""}`}
+              className="glass-surface overflow-hidden rounded-2xl"
             >
-              <div className={index === 0 ? "grid lg:grid-cols-[1.02fr_0.98fr]" : ""}>
+              <div>
                 <button
                   type="button"
                   onClick={(event) => openProject(project, event.currentTarget)}
@@ -132,15 +132,13 @@ export default function Projects() {
                   <img
                     src={project.image}
                     srcSet={getResponsiveImageSrcSet(project.image)}
-                    sizes={index === 0
-                      ? "(min-width: 1280px) 590px, (min-width: 768px) 50vw, 100vw"
-                      : "(min-width: 1280px) 568px, (min-width: 768px) 50vw, 100vw"}
+                    sizes="(min-width: 1280px) 568px, (min-width: 768px) 50vw, 100vw"
                     alt={`${project.title} project architecture or dashboard preview`}
                     {...getImageDimensions(project.image)}
                     loading={index === 0 ? "eager" : "lazy"}
                     fetchPriority={index === 0 ? "high" : "auto"}
                     decoding={index === 0 ? "sync" : "async"}
-                    className={`w-full object-cover object-left-top transition duration-500 group-hover:scale-[1.015] ${index === 0 ? "h-full min-h-[240px] max-h-[360px]" : "h-44 sm:h-48"}`}
+                    className="h-44 w-full object-cover object-left-top transition duration-500 group-hover:scale-[1.015] sm:h-48"
                   />
                 </button>
                 <div className="flex min-w-0 flex-col p-5 sm:p-6">
@@ -148,13 +146,13 @@ export default function Projects() {
                     <p className="text-[11px] font-medium text-amber-300">{project.category}</p>
                     {project.status && <span className="rounded-full border border-emerald-300/20 bg-emerald-300/[0.06] px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.08em] text-emerald-200">{project.status}</span>}
                   </div>
-                  <h3 className={`mt-2 font-semibold leading-snug text-[#E8ECF4] ${index === 0 ? "text-xl sm:text-2xl" : "text-lg"}`}>{project.shortTitle || project.title}</h3>
+                  <h3 className="mt-2 text-lg font-semibold leading-snug text-[#E8ECF4]">{project.shortTitle || project.title}</h3>
                   <p className="mt-3 line-clamp-3 text-sm leading-6 text-slate-400">{project.impact}</p>
                   {project.result && (
                     <p className="mt-4 border-l-2 border-amber-300 pl-3 text-xs font-semibold leading-5 text-amber-100">{project.result}</p>
                   )}
                   <div className="mt-4 flex flex-wrap gap-1.5">
-                    {project.stack.slice(0, index === 0 ? 7 : 5).map((tech) => (
+                    {project.stack.slice(0, 5).map((tech) => (
                       <span key={tech} className="rounded-md border border-white/10 px-2 py-1 font-mono text-[10px] text-slate-400">{tech}</span>
                     ))}
                   </div>
