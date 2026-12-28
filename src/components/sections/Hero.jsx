@@ -13,12 +13,45 @@ const pipeline = [
   { name: "Dashboard", detail: "Streamlit presents versioned analytics snapshots. A separate local six-tab Operations Center reads PostgreSQL OLTP for service telemetry, historical alert records, notifications, and audit. Research forecasts remain separate from approved operational products." },
 ];
 
+const PORTRAIT_HISTORY_KEY = "__saadawyProfilePhotoDialog";
+
 export default function Hero() {
   const resumeUrl = `${import.meta.env.BASE_URL}cv.pdf`;
   const [activeStage, setActiveStage] = useState(0);
   const [isPortraitOpen, setIsPortraitOpen] = useState(false);
   const portraitTriggerRef = useRef(null);
   const portraitCloseRef = useRef(null);
+
+  const openPortrait = () => {
+    const currentState = window.history.state;
+    if (!currentState?.[PORTRAIT_HISTORY_KEY]) {
+      const nextState = currentState && typeof currentState === "object"
+        ? { ...currentState }
+        : {};
+      nextState[PORTRAIT_HISTORY_KEY] = true;
+      window.history.pushState(nextState, "", window.location.href);
+    }
+
+    trackEvent("hero_portrait_open");
+    setIsPortraitOpen(true);
+  };
+
+  const closePortrait = () => {
+    if (window.history.state?.[PORTRAIT_HISTORY_KEY]) {
+      window.history.back();
+    } else {
+      setIsPortraitOpen(false);
+    }
+  };
+
+  useEffect(() => {
+    const handlePopState = (event) => {
+      setIsPortraitOpen(Boolean(event.state?.[PORTRAIT_HISTORY_KEY]));
+    };
+
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
 
   useEffect(() => {
     if (!isPortraitOpen) return undefined;
@@ -33,7 +66,7 @@ export default function Hero() {
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        setIsPortraitOpen(false);
+        closePortrait();
       }
 
       if (event.key === "Tab") {
@@ -95,10 +128,7 @@ export default function Hero() {
             type="button"
             aria-label="Open full-size profile photo"
             aria-haspopup="dialog"
-            onClick={() => {
-              trackEvent("hero_portrait_open");
-              setIsPortraitOpen(true);
-            }}
+            onClick={openPortrait}
             className="group relative mx-auto block w-full max-w-[min(100%,280px)] cursor-zoom-in overflow-hidden rounded-2xl border border-white/10 bg-[#172033] text-left shadow-[0_22px_60px_rgba(2,8,23,.18)] transition hover:border-amber-300/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300 lg:max-w-[260px]"
           >
             <img
@@ -144,7 +174,7 @@ export default function Hero() {
           aria-modal="true"
           aria-labelledby="portrait-dialog-title"
           onClick={(event) => {
-            if (event.target === event.currentTarget) setIsPortraitOpen(false);
+            if (event.target === event.currentTarget) closePortrait();
           }}
           className="fixed inset-0 z-[120] flex items-center justify-center bg-[#050914]/95 p-3 backdrop-blur-md sm:p-6"
         >
@@ -153,7 +183,7 @@ export default function Hero() {
             ref={portraitCloseRef}
             type="button"
             aria-label="Close enlarged profile photo"
-            onClick={() => setIsPortraitOpen(false)}
+            onClick={closePortrait}
             className="absolute right-3 top-3 z-10 inline-flex size-11 items-center justify-center rounded-full border border-white/20 bg-[#172033]/90 text-white shadow-lg transition hover:border-amber-300/60 hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 sm:right-5 sm:top-5"
           >
             <FiX size={22} aria-hidden="true" />
