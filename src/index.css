@@ -1056,8 +1056,22 @@ body { isolation: isolate; }
   letter-spacing: .015em;
   text-shadow: 0 0 16px rgba(234, 179, 8, .18);
 }
+.technical-skill-topline {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: .7rem;
+}
+.technical-skill-name {
+  min-width: 0;
+  flex: 0 1 auto;
+}
+.technical-skill-percent { flex: 0 0 auto; }
 .technical-skill-meter {
+  display: block;
+  min-width: 2.25rem;
   height: 3px;
+  flex: 1 1 3.5rem;
   overflow: hidden;
   border-radius: 999px;
   background: rgba(226, 232, 240, .16);
