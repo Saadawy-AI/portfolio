@@ -43,7 +43,7 @@ It brings together selected projects, technical skills, training, certifications
 | [FHVHV Distributed Kubernetes Cluster](https://github.com/Saadawy-AI/fhvhv-distributed-data-cluster) | Four-device distributed data platform for NYC trip-duration prediction | K3s, Spark, MinIO, Airflow, Kafka pipeline events, PostgreSQL |
 | [IKEA Shopping Analytics Platform](https://github.com/Saadawy-AI/Ikea-Shopping-Data-ML-Platform) | OLTP-to-warehouse analytics and sales forecasting | SQL Server, Python, Star Schema, XGBoost, Streamlit |
 | [Smart City Real-Time Pipeline](https://github.com/Saadawy-AI/SmartCity) | Real-time multi-topic streaming and distributed processing | Kafka, Spark Structured Streaming, Docker, Parquet |
-| [Road Collisions Prediction](https://github.com/Saadawy-AI/Road-Collisions-ML) | Road-collision severity classification | CatBoost, scikit-learn, Pandas, Streamlit |
+| [Road Collisions Prediction](https://github.com/Saadawy-AI/Road-Collisions-ML) · [Live Streamlit Demo](https://road-collision-severity-app.streamlit.app/) | Road-collision severity classification | CatBoost, scikit-learn, Pandas, Streamlit |
 
 ### EAQI source semantics and evidence limits
 
