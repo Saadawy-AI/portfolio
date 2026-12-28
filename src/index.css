@@ -644,3 +644,95 @@ body { isolation: isolate; }
   .credentials-card:hover,
   .credentials-all-link:hover { transform: none; }
 }
+
+/* Fixed return control for full-page project case studies. */
+.project-page-close {
+  color: #F8FAFC;
+  border-color: rgba(255, 255, 255, .30);
+  background: rgba(16, 24, 39, .95);
+}
+.project-page-close:hover {
+  color: #FFF2D0;
+  border-color: rgba(242, 184, 75, .78);
+  background: rgba(28, 41, 64, .98);
+}
+:root[data-theme="light"] .project-page-close {
+  color: #26314A !important;
+  border-color: rgba(57, 69, 99, .22) !important;
+  background: rgba(255, 255, 255, .96) !important;
+  box-shadow: 0 8px 28px rgba(49, 46, 92, .15);
+}
+:root[data-theme="light"] .project-page-close:hover {
+  color: #51428A !important;
+  border-color: rgba(111, 97, 177, .50) !important;
+  background: #F0EDFF !important;
+}
+
+/* Premium learning journey panel: an indigo / graphite treatment distinct from Certifications. */
+.training-journey-panel {
+  border: 1px solid rgba(167, 139, 250, .25);
+  background: radial-gradient(ellipse at 94% 2%, rgba(129,140,248,.22), transparent 36%), radial-gradient(ellipse at 4% 96%, rgba(245,158,11,.12), transparent 34%), linear-gradient(132deg,#101827 0%,#18213A 52%,#211D38 100%);
+  box-shadow: 0 26px 72px rgba(2,8,23,.24), inset 0 1px 0 rgba(255,255,255,.07);
+}
+.training-journey-panel::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .22;
+  background-image: linear-gradient(rgba(196,181,253,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(196,181,253,.10) 1px,transparent 1px);
+  background-size: 34px 34px; mask-image: linear-gradient(115deg,black,transparent 78%);
+}
+.training-journey-panel::after {
+  content: ""; position: absolute; z-index: 0; top: -12rem; right: -8rem; width: 25rem; height: 25rem;
+  pointer-events: none; border-radius: 50%; background: radial-gradient(circle,rgba(139,92,246,.18),transparent 68%); filter: blur(8px);
+}
+.training-journey-eyebrow { color: #E8CC91; border-color: rgba(232,204,145,.28); background: rgba(232,204,145,.08); }
+.training-journey-heading { color: #F3F0FF; }
+.training-journey-copy { color: #B8C2D7; }
+.training-journey-timeline::before { background: linear-gradient(180deg,rgba(167,139,250,.72),rgba(232,204,145,.28)) !important; }
+.training-journey-node {
+  color: #F1D18B; border-color: rgba(196,181,253,.38); background: linear-gradient(145deg,#34345F,#202B47);
+  box-shadow: 0 0 0 5px rgba(167,139,250,.08),0 8px 24px rgba(2,8,23,.24);
+}
+.training-journey-card {
+  border: 1px solid rgba(196,181,253,.17); background: linear-gradient(145deg,rgba(15,23,42,.84),rgba(31,41,68,.76));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.045),0 12px 30px rgba(2,8,23,.12);
+  backdrop-filter: blur(16px) saturate(135%); -webkit-backdrop-filter: blur(16px) saturate(135%);
+  transition: border-color 180ms ease,background 180ms ease,box-shadow 180ms ease,transform 180ms ease;
+}
+.training-journey-card:hover {
+  border-color: rgba(196,181,253,.36); background: linear-gradient(145deg,rgba(23,32,58,.92),rgba(39,48,78,.84));
+  box-shadow: 0 16px 34px rgba(2,8,23,.18),inset 0 1px 0 rgba(255,255,255,.06); transform: translateY(-2px);
+}
+.training-journey-date { color: #F1D18B; border: 1px solid rgba(232,204,145,.20); background: rgba(232,204,145,.08); }
+:root[data-theme="light"] .training-journey-panel {
+  border-color: rgba(100,91,160,.20);
+  background: radial-gradient(ellipse at 94% 2%,rgba(129,140,248,.14),transparent 36%),radial-gradient(ellipse at 4% 96%,rgba(217,160,75,.13),transparent 34%),linear-gradient(132deg,#F7F6FF 0%,#F0F2FC 52%,#FFF8ED 100%);
+  box-shadow: 0 22px 58px rgba(49,46,92,.09),inset 0 1px 0 rgba(255,255,255,.94);
+}
+:root[data-theme="light"] .training-journey-panel::before {
+  background-image: linear-gradient(rgba(83,76,142,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(83,76,142,.075) 1px,transparent 1px); opacity: .48;
+}
+:root[data-theme="light"] .training-journey-panel::after { background: radial-gradient(circle,rgba(139,92,246,.10),transparent 68%); }
+:root[data-theme="light"] .training-journey-eyebrow { color: #62559E; border-color: rgba(98,85,158,.20); background: rgba(119,108,190,.08); }
+:root[data-theme="light"] .training-journey-heading { color: #252744; }
+:root[data-theme="light"] .training-journey-copy { color: #59617A; }
+:root[data-theme="light"] .training-journey-timeline::before { background: linear-gradient(180deg,rgba(114,99,190,.48),rgba(190,145,68,.38)) !important; }
+:root[data-theme="light"] .training-journey-node {
+  color: #8C681F; border-color: rgba(111,97,177,.30); background: linear-gradient(145deg,#E9E7FA,#FFF2D9);
+  box-shadow: 0 0 0 5px rgba(111,97,177,.07),0 8px 20px rgba(49,46,92,.08);
+}
+:root[data-theme="light"] .training-journey-card {
+  border-color: rgba(76,75,125,.14); background: linear-gradient(145deg,rgba(255,255,255,.94),rgba(248,248,255,.90));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.96),0 10px 26px rgba(49,46,92,.055);
+}
+:root[data-theme="light"] .training-journey-card:hover {
+  border-color: rgba(111,97,177,.30); background: linear-gradient(145deg,#FFFFFF,#F5F3FF); box-shadow: 0 14px 30px rgba(49,46,92,.10);
+}
+:root[data-theme="light"] .training-journey-date { color: #805B17; border-color: rgba(173,131,54,.20); background: rgba(240,199,112,.14); }
+:root[data-theme="light"] .training-journey-panel .text-slate-400 { color: #626A7E !important; }
+:root[data-theme="light"] .training-journey-panel .text-slate-300 { color: #46516A !important; }
+:root[data-theme="light"] .training-journey-panel .text-amber-300,
+:root[data-theme="light"] .training-journey-panel .text-amber-200 { color: #8A641E !important; }
+:root[data-theme="light"] .training-journey-panel .border-white\/10 { border-color: rgba(76,75,125,.15) !important; }
+@media (prefers-reduced-motion: reduce) {
+  .training-journey-card { transition: none; }
+  .training-journey-card:hover { transform: none; }
+}

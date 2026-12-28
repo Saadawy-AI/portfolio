@@ -60,28 +60,34 @@ export default function Experience() {
   return (
     <section aria-labelledby="experience-title" className="px-4 py-16 sm:px-6 sm:py-20">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-8 max-w-2xl">
-          <p className="mb-2 text-xs font-semibold tracking-[0.12em] text-amber-300">EXPERIENCE & EDUCATION</p>
-          <h2 id="experience-title" className="text-3xl font-semibold tracking-tight text-[#E8ECF4] sm:text-4xl">Training, practice and learning.</h2>
-        </div>
+        <div className="training-journey-panel relative isolate overflow-hidden rounded-[1.75rem] p-5 sm:p-7 lg:p-8">
+          <div className="training-journey-content relative z-10">
+            <div className="mb-8 max-w-2xl">
+              <p className="training-journey-eyebrow mb-3 inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em]">
+                <FaGraduationCap size={13} aria-hidden="true" />
+                EXPERIENCE & EDUCATION
+              </p>
+              <h2 id="experience-title" className="training-journey-heading text-3xl font-semibold tracking-tight sm:text-4xl">Training, practice and learning.</h2>
+              <p className="training-journey-copy mt-3 max-w-xl text-sm leading-6">A continuous path of structured training, hands-on practice, and academic growth.</p>
+            </div>
 
-        <div className="grid items-start gap-8 lg:grid-cols-[1.25fr_0.75fr]">
-          <div className="relative space-y-4 before:absolute before:bottom-5 before:left-[17px] before:top-5 before:w-px before:bg-white/10">
+            <div className="training-journey-grid grid items-start gap-8 lg:grid-cols-[1.25fr_0.75fr]">
+              <div className="training-journey-timeline relative space-y-4 before:absolute before:bottom-5 before:left-[17px] before:top-5 before:w-px before:bg-white/10">
             {experiences.map((item) => (
               <article
                 key={item.title}
                 className="relative pl-12"
               >
-                <div className="absolute left-0 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-amber-300/35 bg-[#172033] text-sm text-amber-300">
+                <div className="training-journey-node absolute left-0 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border text-sm">
                   {item.icon}
                 </div>
-                <div className="glass-surface rounded-2xl p-4 sm:p-5">
+                <div className="training-journey-card rounded-2xl p-4 sm:p-5">
                   <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
                     <div>
                       <h3 className="text-base font-semibold text-[#E8ECF4]">{item.title}</h3>
                       <p className="mt-1 text-xs text-slate-400">{item.organization}</p>
                     </div>
-                    <span className="mt-1 w-fit rounded-md bg-[#0E1420] px-2.5 py-1 text-[11px] text-amber-200">{item.period}</span>
+                    <span className="training-journey-date mt-1 w-fit rounded-md px-2.5 py-1 text-[11px]">{item.period}</span>
                   </div>
                   <p className="mt-3 text-xs leading-6 text-slate-400">{item.summary}</p>
                   {item.score && <p className="mt-2 text-xs font-semibold text-amber-200">{item.score}</p>}
@@ -110,7 +116,7 @@ export default function Experience() {
           </div>
 
           <div className="space-y-4">
-            <article className="glass-surface rounded-2xl p-5">
+            <article className="training-journey-card rounded-2xl p-5">
               <div className="flex items-center gap-3">
                 <FaGraduationCap className="text-xl text-amber-300" />
                 <div>
@@ -125,7 +131,7 @@ export default function Experience() {
               </div>
             </article>
 
-            <article className="glass-surface rounded-2xl p-5">
+            <article className="training-journey-card rounded-2xl p-5">
               <p className="text-xs font-semibold text-amber-300">LEADERSHIP</p>
               <ul className="mt-3 space-y-2 text-sm text-slate-300">
                 <li>ICPC MNU Team Mentor</li>
@@ -133,6 +139,8 @@ export default function Experience() {
                 <li>Student Activities Administrator</li>
               </ul>
             </article>
+          </div>
+            </div>
           </div>
         </div>
       </div>
