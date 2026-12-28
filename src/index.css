@@ -30,6 +30,8 @@
   --surface: #172033;
   --surface-raised: #1C2940;
   --surface-deep: #0B111C;
+  --accent: #F2B84B;
+  --accent-strong: #DDA43B;
   --text-primary: #E8ECF4;
   --text-secondary: #98A4B6;
   --border-subtle: rgba(226, 232, 240, 0.10);
@@ -47,6 +49,8 @@
   --surface: #FFFFFF;
   --surface-raised: #EDF2F8;
   --surface-deep: #E8EEF6;
+  --accent: #A86B08;
+  --accent-strong: #7A5208;
   --text-primary: #172033;
   --text-secondary: #536174;
   --border-subtle: rgba(23, 32, 51, 0.12);
@@ -151,8 +155,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .section-reveal { opacity: 1; transform: none; }
 html.motion-ready .section-reveal.will-reveal {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
-  transition: opacity 550ms ease-out, transform 550ms ease-out;
+  transform: translate3d(0, 16px, 0);
+  transition: opacity 420ms ease-out, transform 420ms ease-out;
 }
 html.motion-ready .section-reveal.will-reveal.is-visible {
   opacity: 1;
@@ -187,6 +191,17 @@ html.motion-ready .section-reveal.will-reveal.is-visible {
 :root[data-theme="light"] .text-slate-200 { color: #34445B !important; }
 :root[data-theme="light"] .bg-amber-300 { background-color: #E9B64D !important; }
 :root[data-theme="light"] .glass-surface { box-shadow: 0 12px 36px rgba(23,32,51,.07); }
+:root[data-theme="light"] .assistant-window-enter,
+:root[data-theme="light"] .project-modal-panel {
+  background: var(--surface) !important;
+  border-color: var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+  box-shadow: 0 24px 80px rgba(23,32,51,.18) !important;
+}
+:root[data-theme="light"] .assistant-window-enter [class*="border-white"],
+:root[data-theme="light"] .project-modal-panel [class*="border-white"] {
+  border-color: rgba(23,32,51,.13) !important;
+}
 
 .custom-cursor-dot, .custom-cursor-ring {
   position: fixed;
@@ -226,6 +241,8 @@ body.has-custom-cursor input, body.has-custom-cursor textarea { cursor: text !im
   body { font-size: 15px; }
   h1, h2, h3 { overflow-wrap: anywhere; }
   .glass-surface { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .assistant-trigger { bottom: calc(1rem + env(safe-area-inset-bottom)); }
+  .custom-cursor-dot, .custom-cursor-ring { display: none !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

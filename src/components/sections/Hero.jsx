@@ -31,9 +31,11 @@ export default function Hero() {
           <p className="mt-5 w-full max-w-2xl whitespace-normal break-words text-sm leading-7 text-gray-300 sm:text-base">
             I turn raw data into reliable, analytics-ready tables with Python, SQL, Spark, Kafka and Airflow. B.Sc. student in Computers and Artificial Intelligence at Minia National University, Egypt.
           </p>
-          <p className="mt-4 max-w-full break-words text-sm leading-6 text-cyan-200">
-            Open to data engineering internships and junior roles <span aria-hidden="true">·</span> Minya, Egypt <span aria-hidden="true">·</span> Hybrid <span aria-hidden="true">·</span> Remote
-          </p>
+          <div className="mt-5 flex flex-wrap gap-2" aria-label="Availability">
+            <span className="rounded-full border border-cyan-300/20 bg-cyan-300/[0.06] px-3 py-1.5 text-xs font-semibold text-cyan-200">Open to internships</span>
+            <span className="rounded-full border border-white/10 px-3 py-1.5 text-xs text-slate-300">Minya</span>
+            <span className="rounded-full border border-white/10 px-3 py-1.5 text-xs text-slate-300">Hybrid / Remote</span>
+          </div>
 
           <div className="mt-7 flex min-w-0 flex-wrap gap-3">
             <a href="#projects" onClick={() => trackEvent("hero_view_projects")} className="inline-flex items-center gap-2 rounded-lg bg-amber-300 px-4 py-3 text-sm font-semibold text-[#101827] transition hover:bg-amber-200 sm:px-5">

@@ -6,6 +6,7 @@ function getInitialTheme() {
   try {
     const saved = window.localStorage.getItem("saadawy-theme");
     if (saved === "light" || saved === "dark") return saved;
+    if (window.matchMedia("(prefers-color-scheme: light)").matches) return "light";
   } catch {
     // Storage can be unavailable in private browsing; use system preference.
   }

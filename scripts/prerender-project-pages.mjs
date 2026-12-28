@@ -32,7 +32,7 @@ function setCanonical(html, url) {
 function projectStructuredData(project, url) {
   const payload = {
     "@context": "https://schema.org",
-    "@type": "CreativeWork",
+    "@type": "SoftwareSourceCode",
     name: project.title,
     headline: project.title,
     description: project.seoDescription || project.impact,
@@ -44,6 +44,8 @@ function projectStructuredData(project, url) {
       url: SITE_URL,
     },
     keywords: project.stack.join(", "),
+    programmingLanguage: project.stack,
+    isAccessibleForFree: true,
     learningResourceType: "Engineering project case study",
     codeRepository: project.github,
   };

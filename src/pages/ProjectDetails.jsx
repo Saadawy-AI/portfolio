@@ -44,7 +44,7 @@ export default function ProjectDetails({ slug }) {
     setMeta("name", "twitter:image", socialImage);
     const structuredData = {
       "@context": "https://schema.org",
-      "@type": "CreativeWork",
+      "@type": "SoftwareSourceCode",
       name: project.title,
       headline: project.title,
       description,
@@ -53,6 +53,16 @@ export default function ProjectDetails({ slug }) {
       author: { "@type": "Person", name: "Muhammad Mostafa Saadawy", url: "https://saadawy-portfolio.vercel.app/" },
       keywords: project.stack.join(", "),
       codeRepository: project.github,
+      programmingLanguage: project.stack,
+      isAccessibleForFree: true,
+      breadcrumb: {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Portfolio", item: "https://saadawy-portfolio.vercel.app/" },
+          { "@type": "ListItem", position: 2, name: "Projects", item: "https://saadawy-portfolio.vercel.app/#projects" },
+          { "@type": "ListItem", position: 3, name: project.title, item: pageUrl }
+        ]
+      },
     };
     let structuredDataElement = document.getElementById("project-structured-data");
     if (!structuredDataElement) {
@@ -106,6 +116,13 @@ export default function ProjectDetails({ slug }) {
             <div className="mt-6 flex flex-wrap gap-3">
               <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-amber-300 px-4 py-3 text-sm font-semibold text-[#0E1420] transition hover:bg-amber-200"><FiGithub /> Source code</a>
               {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-4 py-3 text-sm font-semibold text-white transition hover:border-amber-300/40 hover:text-amber-200"><FiExternalLink /> {project.demoLabel || "Live demo"}</a>}
+              <button
+                type="button"
+                onClick={() => navigator.clipboard?.writeText(window.location.href)}
+                className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-4 py-3 text-sm font-semibold text-slate-200 transition hover:border-amber-300/40 hover:text-amber-200"
+              >
+                Copy link
+              </button>
             </div>
           </header>
 
@@ -254,11 +271,11 @@ export default function ProjectDetails({ slug }) {
           <nav aria-label="Other project case studies" className="mt-8 grid gap-3 sm:grid-cols-2">
             <a href={`/projects/${previous.slug}/`} className="glass-surface rounded-xl p-4 transition hover:border-amber-300/40">
               <span className="text-xs text-slate-400">Previous case study</span>
-              <span className="mt-1 block text-sm font-semibold text-[#E8ECF4]">{previous.title}</span>
+              <span className="mt-1 block text-sm font-semibold text-[#E8ECF4]">{previous.shortTitle || previous.title}</span>
             </a>
             <a href={`/projects/${next.slug}/`} className="glass-surface rounded-xl p-4 text-right transition hover:border-amber-300/40">
               <span className="text-xs text-slate-400">Next case study</span>
-              <span className="mt-1 block text-sm font-semibold text-[#E8ECF4]">{next.title}</span>
+              <span className="mt-1 block text-sm font-semibold text-[#E8ECF4]">{next.shortTitle || next.title}</span>
             </a>
           </nav>
         </article>

@@ -8,6 +8,7 @@ import { getImageDimensions, getResponsiveImageSrcSet } from "../../utils/respon
 const projectAnchor = (project) => project.anchor || project.slug;
 
 export default function Projects() {
+  const [activeFilter, setActiveFilter] = useState("All");
   const [selectedProject, setSelectedProject] = useState(
     () => projects.find((project) => `#${projectAnchor(project)}` === window.location.hash) || null
   );
@@ -81,6 +82,10 @@ export default function Projects() {
     trackEvent("project_open", { project: project.title });
     setSelectedProject(project);
   };
+  const filters = ["All", "Data Engineering", "Distributed Systems", "Streaming", "Analytics", "Machine Learning"];
+  const visibleProjects = activeFilter === "All"
+    ? projects
+    : projects.filter((project) => project.filter === activeFilter);
 
   return (
     <section aria-labelledby="projects-title" className="px-4 py-16 sm:px-6 sm:py-20">
@@ -93,8 +98,24 @@ export default function Projects() {
           <p className="max-w-md text-sm leading-6 text-slate-400">From source ingestion and distributed processing to analytical products and applied ML.</p>
         </div>
 
+        <div className="mb-5 flex flex-wrap gap-2" aria-label="Filter projects">
+          {filters.map((filter) => (
+            <button
+              key={filter}
+              type="button"
+              aria-pressed={activeFilter === filter}
+              onClick={() => setActiveFilter(filter)}
+              className={`rounded-full border px-3 py-2 text-xs font-semibold transition ${activeFilter === filter
+                ? "border-amber-300 bg-amber-300 text-[#0E1420]"
+                : "border-white/10 text-slate-400 hover:border-amber-300/40 hover:text-amber-200"}`}
+            >
+              {filter}
+            </button>
+          ))}
+        </div>
+
         <div className="grid gap-4 md:grid-cols-2">
-          {projects.map((project, index) => (
+          {visibleProjects.map((project, index) => (
             <article
               key={project.slug}
               id={projectAnchor(project)}
@@ -123,8 +144,11 @@ export default function Projects() {
                   />
                 </button>
                 <div className="flex min-w-0 flex-col p-5 sm:p-6">
-                  <p className="text-[11px] font-medium text-amber-300">{project.category}</p>
-                  <h3 className={`mt-2 font-semibold leading-snug text-[#E8ECF4] ${index === 0 ? "text-xl sm:text-2xl" : "text-lg"}`}>{project.title}</h3>
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="text-[11px] font-medium text-amber-300">{project.category}</p>
+                    {project.status && <span className="rounded-full border border-emerald-300/20 bg-emerald-300/[0.06] px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.08em] text-emerald-200">{project.status}</span>}
+                  </div>
+                  <h3 className={`mt-2 font-semibold leading-snug text-[#E8ECF4] ${index === 0 ? "text-xl sm:text-2xl" : "text-lg"}`}>{project.shortTitle || project.title}</h3>
                   <p className="mt-3 line-clamp-3 text-sm leading-6 text-slate-400">{project.impact}</p>
                   {project.result && (
                     <p className="mt-4 border-l-2 border-amber-300 pl-3 text-xs font-semibold leading-5 text-amber-100">{project.result}</p>

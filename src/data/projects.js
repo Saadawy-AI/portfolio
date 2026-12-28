@@ -3,6 +3,9 @@ const projects = [
   {
       slug: "egypt-air-quality-intelligence-platform",
       anchor: "air-quality",
+      shortTitle: "Air Quality Intelligence Platform",
+      filter: "Data Engineering",
+      status: "Implemented",
       result: "3 implemented API adapters · 27 governorates in platform scope",
       title: "Egypt Air Quality Intelligence Platform",
       seoDescription: "Governed 27-governorate air-quality platform with modeled AQI, monthly PM2.5, historical reanalysis, lineage, and product-specific quality gates.",
@@ -162,6 +165,9 @@ const projects = [
   {
       slug: "distributed-kubernetes-cluster-for-nyc-fhvhv-trip-duration-prediction",
       anchor: "fhvhv",
+      shortTitle: "Distributed Kubernetes Big Data Platform",
+      filter: "Distributed Systems",
+      status: "Completed",
       result: "4 physical devices · 3 Spark workers",
       title: "Big Data Project — Distributed Kubernetes Cluster for NYC FHVHV Trip Duration Prediction",
       seoDescription: "Built a four-device Kubernetes data platform with distributed Spark processing, MinIO storage, Airflow orchestration, and trip-duration prediction.",
@@ -218,6 +224,9 @@ const projects = [
   {
       slug: "ikea-shopping-analytics-platform",
       anchor: "ikea",
+      shortTitle: "IKEA Shopping Analytics Platform",
+      filter: "Analytics",
+      status: "Deployed",
       result: "18 months synthetic history · 14-day forecast",
       title: "IKEA Shopping Analytics Platform",
       seoDescription: "Built an OLTP-to-warehouse analytics platform with SQL Server, Python ETL, a star-schema warehouse, XGBoost forecasting, and Streamlit.",
@@ -261,6 +270,9 @@ const projects = [
   {
       slug: "smart-city-real-time-pipeline",
       anchor: "smart-city",
+      shortTitle: "Smart City Real-Time Pipeline",
+      filter: "Streaming",
+      status: "Implemented",
       result: "5 Kafka topics · 2 Spark workers",
       title: "Smart City Real-Time Pipeline",
       seoDescription: "Implemented a real-time smart-city pipeline using five Kafka topics, Spark Structured Streaming, Docker, checkpointing, and Parquet storage.",
@@ -303,6 +315,9 @@ const projects = [
   {
       slug: "road-collisions-prediction",
       anchor: "road-collisions",
+      shortTitle: "Road Collisions Prediction",
+      filter: "Machine Learning",
+      status: "Evaluated",
       result: "46,707 records · leakage-free evaluation",
       title: "Road Collisions Prediction",
       seoDescription: "Evaluated CatBoost for UK road-collision severity with leakage controls, held-out metrics, and a majority-class baseline; not safety-critical.",

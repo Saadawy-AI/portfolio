@@ -125,7 +125,7 @@ assert.ok(nav.includes("navbar-enter") && nav.includes("navbar-menu-enter") && h
 assert.ok(sectionWrapper.includes("IntersectionObserver") && sectionWrapper.includes("section-reveal"), "Section reveal animations must remain viewport-triggered.");
 assert.ok(sectionWrapper.includes('getBoundingClientRect().top < window.innerHeight') && sectionWrapper.includes('classList.add("will-reveal")') && styles.includes(".section-reveal.will-reveal"), "Only below-the-fold sections should receive scroll-reveal hiding and transitions.");
 const firstProjectCard = projectUi.slice(
-  projectUi.indexOf("projects.map((project, index) => ("),
+  projectUi.indexOf("visibleProjects.map((project, index) => ("),
   projectUi.indexOf("</article>")
 );
 assert.ok(firstProjectCard && !firstProjectCard.includes("whileInView") && !firstProjectCard.includes("initial="), "The initially visible first project card must not delay the page LCP with an entrance animation.");
