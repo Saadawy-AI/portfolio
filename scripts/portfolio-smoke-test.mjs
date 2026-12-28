@@ -178,10 +178,10 @@ assert.ok(exists("src/components/common/CustomCursor.jsx") && exists("src/compon
 
 const coreSkills = skills.match(/const coreSkills = \[([\s\S]*?)\n\];/)?.[1] || "";
 const familiarSkills = skills.match(/const familiar = \[([\s\S]*?)\n\];/)?.[1] || "";
-assert.equal((coreSkills.match(/name:/g) || []).length, 15, "Show approximately 15 core skills.");
+assert.equal((coreSkills.match(/name:/g) || []).length, 17, "Show 17 focused core data-engineering skills.");
 assert.equal((familiarSkills.match(/name:/g) || []).length, 18, "Keep all 18 additional skills available.");
 const proficiencyScores = Array.from(coreSkills.matchAll(/proficiency: ([0-9]+)/g), (match) => Number(match[1]));
-assert.equal(proficiencyScores.length, 15, "Every core skill must have an evidence-based proficiency estimate.");
+assert.equal(proficiencyScores.length, 17, "Every core skill must have an evidence-based proficiency estimate.");
 assert.ok(proficiencyScores.every((score) => Number.isInteger(score) && score >= 0 && score <= 100), "Every proficiency estimate must be an integer from 0 to 100.");
 assert.ok(skills.includes("role=\"meter\"") && skills.includes("aria-valuenow={skill.proficiency}") && skills.includes("technical-skill-percent") && skills.includes("technical-skill-meter-fill"), "Each core skill must expose an accessible proficiency meter and visible percentage.");
 assert.ok(skills.includes("indicative, not formal test scores") && skills.includes("demonstrated project work"), "Proficiency percentages must be clearly identified as evidence-based estimates, not formal test results.");
@@ -198,6 +198,9 @@ assert.equal(familiarCategories.filter((category) => category === "Big Data").le
 assert.equal(familiarCategories.filter((category) => category === "ML & Analytics").length, 5, "ML & Analytics must remain at five tools.");
 assert.equal(familiarCategories.filter((category) => category === "Platforms & Tools").length, 4, "Platforms & Tools must remain at four tools.");
 assert.ok(styles.includes(".familiar-skills-filter-grid") && styles.includes(".familiar-skills-filter-ml.is-active") && styles.includes(":root[data-theme=\"light\"] .familiar-skills-filter-big-data.is-active") && styles.includes(".familiar-skills-tools-panel"), "Category controls and the separate technology area must have distinct dark/light theme treatments.");
+assert.ok(coreSkills.includes('name: "Data Pipelines"') && coreSkills.includes('name: "Data Warehousing"'), "Core skills must highlight data pipelines and data warehousing.");
+assert.ok(coreSkills.includes('name: "Data Quality & Validation"'), "Core skills must include data quality and validation.");
+assert.ok(!coreSkills.includes("MinIO / Parquet"), "MinIO / Parquet must not appear in the core skills list.");
 assert.ok(skills.includes("evidence:"), "Core skills must link to project or training evidence.");
 assert.ok(nav.includes('cv.pdf') && nav.includes('href={resumeUrl}') && nav.includes('download'), "Desktop and mobile CV actions must download the current public/cv.pdf asset.");
 assert.ok(experience.indexOf("Huawei Big Data Associate Trainee") < experience.indexOf("Data Engineer Trainee"), "Experience must be newest first.");

@@ -8,14 +8,16 @@ const coreSkills = [
   { name: "Apache Kafka", evidence: "Smart City · multi-topic streaming pipeline", href: "#smart-city", proficiency: 83 },
   { name: "Apache Airflow", evidence: "EAQI · FHVHV DAG orchestration", href: "#fhvhv", proficiency: 80 },
   { name: "ETL / ELT", evidence: "EAQI ingestion · IKEA data integration", href: "#ikea", proficiency: 88 },
+  { name: "Data Pipelines", evidence: "EAQI multi-stage ingestion · FHVHV ETL · Smart City streaming", href: "#air-quality", proficiency: 88 },
   { name: "Dimensional Modeling", evidence: "IKEA Star Schema · EAQI Silver warehouse design", href: "#air-quality", proficiency: 84 },
+  { name: "Data Warehousing", evidence: "IKEA Star Schema · EAQI Silver / Gold analytical products", href: "#ikea", proficiency: 84 },
+  { name: "Data Quality & Validation", evidence: "Schema validation · lineage · coverage and publication quality gates", href: "#air-quality", proficiency: 82 },
   { name: "PostgreSQL", evidence: "EAQI operations OLTP · FHVHV metadata", href: "#air-quality", proficiency: 80 },
   { name: "SQL Server", evidence: "IKEA transactional source · DEPI query tuning", href: "#ikea", proficiency: 78 },
   { name: "Azure Data Factory", evidence: "DEPI training exercises", href: "#experience", proficiency: 65 },
   { name: "Azure Synapse", evidence: "DEPI training exercises", href: "#experience", proficiency: 62 },
   { name: "Azure Databricks / ADLS", evidence: "EAQI target architecture · limited verified cloud execution", href: "#air-quality", proficiency: 58 },
   { name: "Docker / Kubernetes", evidence: "FHVHV four-device K3s cluster · Smart City services", href: "#fhvhv", proficiency: 76 },
-  { name: "MinIO / Parquet", evidence: "FHVHV distributed object storage and data lake", href: "#fhvhv", proficiency: 78 },
 ];
 
 const familiar = [
