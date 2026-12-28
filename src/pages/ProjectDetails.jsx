@@ -25,11 +25,12 @@ export default function ProjectDetails({ slug }) {
       return;
     }
     const pageUrl = `https://saadawy-portfolio.vercel.app/projects/${project.slug}/`;
+    const description = project.seoDescription || project.impact;
     document.title = `${project.title} | Muhammad Saadawy`;
-    setMeta("name", "description", project.impact);
+    setMeta("name", "description", description);
     setMeta("property", "og:type", "article");
     setMeta("property", "og:title", `${project.title} | Muhammad Saadawy`);
-    setMeta("property", "og:description", project.impact);
+    setMeta("property", "og:description", description);
     const socialImage = `https://saadawy-portfolio.vercel.app/images/social/${project.slug}.jpg`;
     setMeta("property", "og:image", socialImage);
     setMeta("property", "og:image:type", "image/jpeg");
@@ -39,14 +40,14 @@ export default function ProjectDetails({ slug }) {
     setMeta("property", "og:image:alt", `${project.title} project visual`);
     setMeta("name", "twitter:card", "summary_large_image");
     setMeta("name", "twitter:title", `${project.title} | Muhammad Saadawy`);
-    setMeta("name", "twitter:description", project.impact);
+    setMeta("name", "twitter:description", description);
     setMeta("name", "twitter:image", socialImage);
     const structuredData = {
       "@context": "https://schema.org",
       "@type": "CreativeWork",
       name: project.title,
       headline: project.title,
-      description: project.impact,
+      description,
       url: pageUrl,
       image: socialImage,
       author: { "@type": "Person", name: "Muhammad Mostafa Saadawy", url: "https://saadawy-portfolio.vercel.app/" },
@@ -94,7 +95,7 @@ export default function ProjectDetails({ slug }) {
       <a href="#project-content" className="sr-only z-[100002] rounded-lg bg-amber-300 px-4 py-2 font-semibold text-[#0E1420] focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to project details</a>
       <CustomCursor />
       <Navbar />
-      <main id="project-content" className="min-w-0 px-4 pb-16 pt-28 sm:px-6">
+      <main id="project-content" tabIndex={-1} className="min-w-0 px-4 pb-16 pt-28 sm:px-6">
         <article className="mx-auto max-w-5xl">
           <a href="/#projects" className="inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-amber-300"><FiArrowLeft /> All projects</a>
           <header className="mt-8 max-w-4xl">
@@ -107,6 +108,19 @@ export default function ProjectDetails({ slug }) {
               {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-4 py-3 text-sm font-semibold text-white transition hover:border-amber-300/40 hover:text-amber-200"><FiExternalLink /> {project.demoLabel || "Live demo"}</a>}
             </div>
           </header>
+
+          {project.facts?.length > 0 && (
+            <section aria-label="Project metrics" className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <h2 className="sr-only">Project metrics</h2>
+              {project.facts.map((fact) => (
+                <article key={fact.label} className="glass-surface min-w-0 rounded-xl p-4 sm:p-5">
+                  <p className="text-2xl font-semibold tabular-nums tracking-tight text-amber-200 sm:text-3xl">{fact.value}</p>
+                  <h3 className="mt-2 text-xs font-semibold leading-5 text-[#E8ECF4]">{fact.label}</h3>
+                  <p className="mt-1 text-[11px] leading-5 text-slate-400">{fact.note}</p>
+                </article>
+              ))}
+            </section>
+          )}
 
           <figure className="glass-surface mt-10 overflow-hidden rounded-2xl p-2 sm:p-3">
             <img
@@ -149,6 +163,67 @@ export default function ProjectDetails({ slug }) {
             </section>
           )}
 
+          {project.architectureLayers?.length > 0 && (
+            <section className="glass-surface mt-5 rounded-2xl p-5 sm:p-6">
+              <h2 className="text-lg font-semibold text-[#E8ECF4]">Architecture layers</h2>
+              <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-400">A layer-by-layer view of the implemented adapters, cloud target, local development boundary, and consumer architecture.</p>
+              <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+                {project.architectureLayers.map((layer, layerIndex) => (
+                  <article key={layer.title} className="min-w-0 rounded-xl border border-white/10 bg-black/10 p-4">
+                    <div className="flex items-start gap-3">
+                      <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-amber-300/25 bg-amber-300/[0.08] text-xs font-semibold tabular-nums text-amber-200">{String(layerIndex + 1).padStart(2, "0")}</span>
+                      <div className="min-w-0">
+                        <h3 className="text-sm font-semibold text-amber-200">{layer.title}</h3>
+                        <p className="mt-1 text-xs leading-5 text-slate-400">{layer.summary}</p>
+                      </div>
+                    </div>
+                    <ul className="mt-3 space-y-2">
+                      {layer.details.map((detail) => (
+                        <li key={detail} className="flex gap-2 text-xs leading-6 text-slate-300">
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-300/80" />
+                          <span>{detail}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {(project.dataProducts?.length || project.qualityGates?.length || project.modelStatus) && (
+            <section className="glass-surface mt-5 rounded-2xl p-5 sm:p-6">
+              <h2 className="text-lg font-semibold text-[#E8ECF4]">Data products & engineering controls</h2>
+              {project.dataProducts?.length > 0 && (
+                <div className="mt-4 grid gap-3 md:grid-cols-2">
+                  {project.dataProducts.map((item) => (
+                    <article key={item.title} className="min-w-0 rounded-xl border border-white/10 bg-black/10 p-4">
+                      <h3 className="text-sm font-semibold text-amber-200">{item.title}</h3>
+                      <p className="mt-2 text-sm leading-7 text-slate-300">{item.detail}</p>
+                    </article>
+                  ))}
+                </div>
+              )}
+              {project.qualityGates?.length > 0 && (
+                <div className="mt-6">
+                  <h3 className="text-sm font-semibold text-amber-200">Quality, lineage & publication gates</h3>
+                  <ul className="mt-3 grid gap-2 md:grid-cols-2">
+                    {project.qualityGates.map((item) => (
+                      <li key={item} className="flex gap-3 text-sm leading-7 text-slate-300">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-300" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {project.modelStatus && (
+                <p className="mt-5 rounded-xl border border-amber-300/20 bg-amber-300/[0.05] p-4 text-sm leading-7 text-slate-300">
+                  <strong className="text-amber-200">ML release boundary: </strong>{project.modelStatus}
+                </p>
+              )}
+            </section>
+          )}
           <section className="mt-5 grid gap-5 lg:grid-cols-2">
             <div className="glass-surface min-w-0 rounded-2xl p-5 sm:p-6">
               <h2 className="text-lg font-semibold text-[#E8ECF4]">Engineering challenges</h2>
@@ -157,9 +232,9 @@ export default function ProjectDetails({ slug }) {
               </ul>
             </div>
             <div className="glass-surface min-w-0 rounded-2xl p-5 sm:p-6">
-              <h2 className="text-lg font-semibold text-[#E8ECF4]">Key implementation details</h2>
-              <p className="mt-4 text-sm leading-7 text-slate-300">{project.architecture}</p>
-              <p className="mt-3 text-sm leading-7 text-slate-400">{project.dataset}</p>
+              <h2 className="text-lg font-semibold text-[#E8ECF4]">Dataset & implementation references</h2>
+              {!project.architectureLayers?.length && <p className="mt-4 text-sm leading-7 text-slate-300">{project.architecture}</p>}
+              <p className={`${project.architectureLayers?.length ? "mt-4" : "mt-3"} text-sm leading-7 text-slate-400`}>{project.dataset}</p>
               {(project.erdImage || project.erdSource || project.sourceAudit) && <div className="mt-4 flex flex-wrap gap-3 text-xs font-semibold">{project.erdImage && <a href={project.erdImage} target="_blank" rel="noopener noreferrer" className="text-amber-300 hover:text-amber-200">Operational OLTP ERD (PNG)</a>}{project.erdSource && <a href={project.erdSource} target="_blank" rel="noopener noreferrer" className="text-amber-300 hover:text-amber-200">Editable draw.io source</a>}{project.sourceAudit && <a href={project.sourceAudit} target="_blank" rel="noopener noreferrer" className="text-amber-300 hover:text-amber-200">Data-source audit</a>}</div>}
               {project.operationalNote && <p className="mt-3 rounded-lg border border-amber-300/20 bg-amber-300/[0.06] p-3 text-xs leading-6 text-slate-300">{project.operationalNote}</p>}
             </div>

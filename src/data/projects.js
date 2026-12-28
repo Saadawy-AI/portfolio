@@ -5,45 +5,137 @@ const projects = [
       anchor: "air-quality",
       result: "3 implemented API adapters · 27 governorates in platform scope",
       title: "Egypt Air Quality Intelligence Platform",
+      seoDescription: "Governed 27-governorate air-quality platform with modeled AQI, monthly PM2.5, historical reanalysis, lineage, and product-specific quality gates.",
       category: "End-to-End Data Engineering & Cloud Lakehouse",
       image: "/images/projects/egypt-air-quality.webp",
       problem:
         "Air-quality and weather data for Egypt comes from independent providers with different schemas, timestamps, geographic coverage, and measurement semantics. The platform needs a traceable pipeline that can publish reliable products without confusing station observations, provider AQI, and research model outputs.",
       solution:
-        "Implemented a source-to-consumption platform with Python ingestion and validation, Kafka-compatible transport, dimensional processing, Airflow orchestration, and Streamlit products. Its cloud target path is organized around Azure Event Hubs, ADLS Gen2, Azure Databricks, PySpark, and Delta Lake; local Kafka and Spark support development and diagnostics. The three implemented API adapters have distinct semantics: OpenAQ v3 provides optional-key, per-sensor station measurement records; Open-Meteo Air Quality provides CAMS Global model output; and Open-Meteo Weather provides provider-selected gridded forecasts. Operational telemetry, notifications, and audit records remain isolated in a separate PostgreSQL OLTP boundary. The canonical PostgreSQL 16 egypt_air_operations schema defines 10 public tables and 6 foreign-key relationships. Airflow metadata is kept in a separate PostgreSQL service.",
+        "Implemented a governed source-to-consumption platform with three distinct API adapters, Python normalization and validation, Kafka-compatible event transport, Airflow orchestration, and a Databricks / PySpark / Delta Lake lakehouse. The hourly AQI workflow is orchestrated as source publishing → Bronze AvailableNow → Silver AvailableNow → AQI Gold → validated snapshot export. Separate workflows publish monthly PM2.5 analytics and historical CAMS EAC4 products. Local Kafka / Spark support development; they are not interchangeable with the Azure Event Hubs / ADLS / Databricks cloud path. Operational telemetry, notification history, and audit records remain in an isolated PostgreSQL OLTP boundary.",
       impact:
-        "Established a governed data platform with a 27-governorate reporting scope and source-specific coverage qualifications. OpenAQ is sparse station-point evidence and was not approved as ground truth in the latest qualified inventory; Open-Meteo Air Quality and Weather are model outputs, not station observations. The 11 December 2026 local implementation closeout verified 10 public PostgreSQL OLTP tables, 6 foreign-key relationships, and a six-tab Operations dashboard; its Streamlit AppTest completed with zero exceptions.",
+        "Established a 27-governorate reporting platform with independently qualified data products, explicit source semantics, dimensional Silver processing, and validated Gold snapshots. The implementation separates hourly modeled US AQI, 12-month governorate PM2.5 rankings, historical CAMS EAC4 analysis, and exploratory cross-source / seasonal research. Its strongest engineering contribution is the governance around freshness, coverage, event-time lineage, snapshot integrity, and model-release eligibility—not a claim that sparse station data or research forecasts are production ground truth. The separate PostgreSQL 16 operations schema contains 10 public tables and 6 foreign-key relationships; the six-tab Operations dashboard was locally tested with zero AppTest exceptions in the 11 December 2026 closeout.",
       architecture:
-        "Cloud target path: OpenAQ v3 station/sensor measurements (optional API-key source) + Open-Meteo Air Quality (CAMS Global model output) + Open-Meteo Weather (Best Match gridded forecast) -> Python ingestion, normalization & validation -> Azure Event Hubs (Kafka protocol) -> ADLS Gen2 Bronze -> Azure Databricks / PySpark + Delta Lake -> Silver dimensional warehouse -> Gold Analytics and separately gated ML outputs -> Streamlit. Open-Meteo and direct CAMS Global forecast access are correlated paths to one model family, not independent ensemble members. The platform reports against 27 governorates, but coverage is source/product-specific. Airflow orchestrates workflows. Local Kafka / Spark are for development and diagnostics; PostgreSQL stores operational OLTP separately. egypt_air_operations has 10 operational tables and 6 FKs; Airflow metadata PostgreSQL is a different service, while analytical dimensions/facts live in Databricks Delta Lake on ADLS Gen2.",
+        "Cloud target: OpenAQ v3 + Open-Meteo Air Quality (CAMS Global modeled output) + Open-Meteo Weather → Python ingestion / normalization / validation → Azure Event Hubs Kafka endpoint (air-quality, weather, openaq-measurements) → ADLS Gen2 Bronze → Azure Databricks Serverless / PySpark → Delta Silver → separate Gold publishers and consumer snapshots → Streamlit. Airflow coordinates the defined workflow sequence: source publishing → Bronze AvailableNow → Silver AvailableNow → AQI Gold → export. Monthly PM2.5 analytics and historical CAMS EAC4 use separate Silver / Gold / export workflows. Local Kafka also defines silver-batch-notifications for the local development path. Checkpoints are isolated from business-data filesystems. PostgreSQL stores operations only; Airflow metadata uses a different PostgreSQL service, while analytical facts and dimensions remain in Delta Lake / Unity Catalog.",
       flow: [
-        "OpenAQ + Open-Meteo",
-        "Python Ingestion",
-        "Event Hubs / Kafka",
+        "Provider APIs",
+        "Python adapters & validation",
+        "Azure Event Hubs",
         "ADLS Gen2 Bronze",
-        "Databricks + Spark",
-        "Silver DWH",
-        "Gold Products",
-        "Streamlit",
+        "Databricks / PySpark Silver",
+        "Gold publishers & snapshots",
+        "Streamlit consumers",
+      ],
+      facts: [
+        { value: "3", label: "Implemented API adapters", note: "OpenAQ v3 · Open-Meteo Air Quality · Open-Meteo Weather" },
+        { value: "27", label: "Governorates in reporting scope", note: "Coverage is qualified separately for each product" },
+        { value: "324", label: "Monthly PM2.5 Gold rows", note: "27 governorates × 12 months" },
+        { value: "6,696", label: "Historical EAC4 3-hourly rows", note: "Separate atmospheric reanalysis product" },
+      ],
+      architectureLayers: [
+        {
+          title: "Source adapters",
+          summary: "Implemented provider integrations with distinct data semantics.",
+          details: [
+            "OpenAQ API v3: optional-key, per-sensor station measurements with sensor-declared parameters and units; /measurements and /hours remain separate resources.",
+            "Open-Meteo Air Quality: 15 requested variables from CAMS Global model output, including U.S. AQI sub-indices.",
+            "Open-Meteo Weather: six hourly gridded variables using provider-default Best Match selection.",
+            "CAMS EAC4: a separate atmospheric reanalysis cohort, not another CAMS Global forecast feed.",
+          ],
+        },
+        {
+          title: "Ingestion & event transport",
+          summary: "Python normalization with explicit cloud and local-development boundaries.",
+          details: [
+            "Python adapters validate source schemas, finite values, geographic bounds, units, UTC timestamps, and source / sensor lineage.",
+            "Azure Event Hubs Kafka endpoint topics: air-quality, weather, and openaq-measurements.",
+            "The local Kafka development path also defines silver-batch-notifications; it is not an Azure Event Hubs topic.",
+          ],
+        },
+        {
+          title: "Orchestration & distributed processing",
+          summary: "Airflow coordinates separate product workflows; compute and orchestration are distinct concerns.",
+          details: [
+            "Hourly AQI sequence: source publishing → Bronze AvailableNow → Silver AvailableNow → AQI Gold → validated consumer snapshot export.",
+            "Monthly PM2.5 and historical CAMS EAC4 have separate Silver, Gold, verification, and export workflows.",
+            "The cloud target uses Azure Databricks Serverless, PySpark, and Delta Lake; local Kafka / Spark support development and diagnostics.",
+          ],
+        },
+        {
+          title: "Lakehouse & consumer products",
+          summary: "Layered analytical storage with independent, versioned outputs.",
+          details: [
+            "ADLS Gen2 holds the cloud Bronze landing layer; Databricks Delta tables provide dimensional Silver and separate Gold products.",
+            "Snapshot publishers validate product-specific grain, coverage, freshness, and required fields before consumer publication.",
+            "The Streamlit app consumes versioned snapshots and research artifacts; it does not run Kafka, Airflow, Spark, PostgreSQL, or Databricks.",
+          ],
+        },
+        {
+          title: "Operational plane & governance",
+          summary: "Operational state remains isolated from analytical facts and model-release controls.",
+          details: [
+            "PostgreSQL operations schema: 10 public tables and six foreign-key relationships, separate from Airflow metadata PostgreSQL and the Delta analytical lakehouse.",
+            "Quality controls cover event-time lineage, product-specific coverage, freshness, independent snapshot verification, and exact-UTC research joins.",
+            "ML training is fail-closed behind scoped human approval, immutable manifests and hashes, source-cohort alignment, and point-in-time availability checks.",
+          ],
+        },
       ],
       dataset:
-        "Three implemented API adapters: OpenAQ API v3 station/sensor measurements (dynamic parameters and sensor-declared units; optional API key), Open-Meteo Air Quality (15 requested variables from CAMS Global, including U.S. AQI sub-indices), and Open-Meteo Weather (six hourly variables using provider-default Best Match selection). CAMS Global and CAMS EAC4 archive/reanalysis inputs remain separate model/research sources. The data model preserves source identity, sensor and event-time lineage, multiple readings within an hour, provider-returned units, and Africa/Cairo reporting context. OpenAQ /measurements records are not automatically hourly means; the /hours route is separate.",
+        "OpenAQ API v3 contributes optional-key, per-sensor station measurement records with sensor-declared parameters and units; /measurements and /hours remain distinct resources. Open-Meteo Air Quality contributes 15 requested CAMS Global model variables and U.S. AQI indices, while Open-Meteo Weather supplies gridded hourly forecasts using provider-default Best Match selection; a seven-day request does not guarantee seven complete forecast days. CAMS EAC4 reanalysis and archived CAMS Global forecast vintages are separate modeled research cohorts. The data model preserves source identity, sensor identity, event-time and retrieval-time lineage, provider units, multiple readings within an hour, and Africa/Cairo reporting context. The latest qualified OpenAQ inventory reviewed on 10 December 2026 approved zero sensors as ground-truth labels; a fresh inventory was not available in the 25 December review.",
       challenges: [
-        "Preserving source, sensor, and batch lineage while preventing duplicate or conflicting records from collapsing into one hourly row.",
-        "Designing Silver dimensional facts that retain multiple OpenAQ readings in the same hour and keep provider/model outputs separate from physical observations.",
-        "Maintaining a strict boundary between the analytical lakehouse and PostgreSQL operational OLTP services.",
-        "Adding freshness, completeness, validation, and release gates so stale snapshots or research forecasts are not presented as approved operational products.",
+        "Preserving source, sensor, cohort, and extraction-run lineage while preventing duplicate or conflicting events from collapsing into one hourly row.",
+        "Keeping station observations, CAMS reanalysis, forecast vintages, derived indices, and weather-model outputs semantically distinct.",
+        "Building point-in-time feature checks so an operational predictor cannot use information that became available after the prediction origin.",
+        "Handling incomplete governorate coverage, stale source snapshots, spatial-support mismatch, and sparse OpenAQ station evidence without inventing measurements.",
+        "Separating the analytical lakehouse from operational PostgreSQL and keeping local development services distinct from the Azure execution path.",
       ],
       learned:
-        "How to design cloud-ready lakehouse platforms with reliable ingestion, event-time governance, dimensional modeling, orchestration, independent consumer products, and explicit ML release controls.",
+        "How to build cloud-oriented lakehouse systems with event-time governance, source-vintage contracts, dimensional modeling, publication validation, operational observability, and fail-closed ML release controls. The project also demonstrates why model output, reanalysis, station observations, and regulatory AQI must never be presented as interchangeable evidence.",
       highlights: [
-        "Three implemented external API adapters: OpenAQ (optional authenticated source), Open-Meteo Air Quality (CAMS Global model output), and Open-Meteo Weather (gridded forecast). Their runtime activation and data semantics differ.",
-        "Bronze / Silver / Gold lakehouse architecture with PySpark and Delta Lake.",
-        "Dimensional Silver warehouse with source and sensor lineage.",
-        "Separate PostgreSQL OLTP boundary for operational telemetry and audit data.",
-        "Automated orchestration, quality gates, and consumer snapshot validation.",
-        "PostgreSQL 16 OLTP schema: 10 operational tables and 6 foreign-key relationships, separate from Airflow metadata and the analytical lakehouse.",
-        "Locally verified six-tab Platform Operations Center for telemetry, historical alert records, notifications, database diagnostics, and audit.",
+        "Three implemented API adapters with different activation and measurement semantics: OpenAQ v3, Open-Meteo Air Quality, and Open-Meteo Weather.",
+        "Airflow-controlled hourly pipeline: source publishing → Bronze AvailableNow → Silver AvailableNow → AQI Gold → snapshot export.",
+        "Event Hubs Kafka topics for air-quality, weather, and OpenAQ measurements; local Kafka has a separate Silver batch-notification topic.",
+        "Hourly modeled US AQI product for 27 governorates with six pollutant sub-indices and a common-horizon / freshness validation contract.",
+        "Monthly PM2.5 Gold ranking: 27 governorates × 12 months = 324 fact rows, with minimum 95% temporal and spatial coverage requirements.",
+        "Historical CAMS EAC4 snapshot contract: 6,696 three-hourly, 837 daily, and 27 monthly rows, plus an independent monthly verification gate.",
+        "Exact-UTC cross-source joins with no interpolation, forward-fill, or backfill; spatial mismatch and research-only map status remain visible.",
+        "Fail-closed model training approvals, immutable manifest hashes, source-vintage checks, and prediction-origin availability validation.",
+        "Five-day forecast emulation and archived CAMS ML comparisons remain research-only; the latest stored daily forecast covered 26 of 27 governorates.",
+        "Separate PostgreSQL 16 OLTP boundary: 10 operational tables, six foreign keys, service telemetry, notification lifecycle, and audit.",
       ],
+      dataProducts: [
+        {
+          title: "Hourly AQI monitoring & outlook",
+          detail: "A validated consumer snapshot for 27 governorates, including overall U.S. AQI, six pollutant sub-indices, and an hourly model outlook. Publication checks enforce 27 unique governorates, unique governorate-hour grains, a complete common forecast horizon, and a 180-minute freshness threshold. The index is based on CAMS Global model output; it is not an official Egyptian regulatory AQI or a set of ground-station readings.",
+        },
+        {
+          title: "12-month governorate PM2.5 ranking",
+          detail: "A separate Databricks Gold product built from spatially weighted CAMS Global grid cells. Its publication contract expects 324 monthly fact rows across 27 governorates and 12 complete months, with at least 95% minimum temporal and spatial coverage for each governorate-month. The national comparison is an unweighted mean across governorates.",
+        },
+        {
+          title: "Historical CAMS EAC4 analysis",
+          detail: "A distinct atmospheric reanalysis product—not a forecast—with three-hourly, daily, and monthly aggregates. The consumer snapshot validator requires independent monthly verification and exact row counts of 6,696, 837, and 27 respectively. The larger 2024–2025 seasonal map is explicitly classified as research-only, not validated Gold or production.",
+        },
+        {
+          title: "Cross-source and seasonal research",
+          detail: "Exploratory comparisons join OpenAQ station measurements to weather and CAMS products on exact UTC timestamps only; no interpolation, forward-fill, or backfill is applied. The reviewed local comparison artifact contained 703 readings from one Cairo sensor, with a weather grid point about 43 km away, so it cannot establish national model accuracy or causality.",
+        },
+        {
+          title: "Five-day forecast emulation",
+          detail: "A separately versioned research output for PM2.5, PM10, and derived U.S. AQI. The latest stored run is labelled SUCCESS_RESEARCH_EMULATION_ONLY and covers 26 of 27 governorates; Damietta is excluded. It is not an approved operational forecast or a deployed production ML service.",
+        },
+      ],
+      qualityGates: [
+        "Ingestion validates source schema, finite measurements, geographic bounds, ISO timestamps, and explicit UTC normalization while retaining Africa/Cairo reporting context.",
+        "Silver processing preserves source and sensor identity, event-time lineage, and distinct measurement grains instead of treating every station reading as an hourly mean.",
+        "AQI snapshots require 27 unique governorates, unique governorate-hour keys, complete pollutant/index fields, and an eligible common forecast horizon.",
+        "Freshness is checked independently of snapshot existence; stale published AQI is surfaced as stale rather than being described as live.",
+        "Monthly Gold publication requires 27 unique governorates, 324 fact rows, 12 months per governorate, and at least 95% temporal and spatial coverage.",
+        "Historical EAC4 publication requires exact snapshot row counts and an independent monthly verification result.",
+        "Cross-source research uses exact UTC joins and records spatial-support differences; missing intervals are not silently imputed.",
+        "ML release gates require task-scoped human approval, immutable dataset and artifact hashes, source-cohort binding, and point-in-time availability checks for operational predictors.",
+      ],
+      modelStatus:
+        "ML boundary: the archived CAMS forecast comparisons and five-day daily emulation are research products, not operational pollution forecasts. The separate Cairo PM2.5 v3 candidate failed its cross-validation and holdout qualification gates. No Model Registry deployment, operational Delta Gold model release, or scheduled production inference is claimed.",
       stack: [
         "Python",
         "Apache Kafka",
@@ -65,13 +157,14 @@ const projects = [
       sourceAudit: "https://github.com/Saadawy-AI/Egypt-Air-Quality-Intelligence-Platform/blob/main/docs/reports/EAQI_SOURCE_CATALOG_CORRECTION_2026-12-25.md",
       demo: "https://egypt-air-quality-intelligence-platform.streamlit.app/",
       demoLabel: "Open Dashboard",
-      operationalNote: "The hosted analytics dashboard is a consumer-facing view of versioned snapshots; it does not by itself prove that the Azure ingestion pipeline is currently running. Cloud execution is guarded by Event Hubs connectivity preflight. The platform scope is 27 governorates, but provider coverage is product-specific. The last qualified OpenAQ inventory is dated 10 December 2026 and approved zero sensors as ground-truth labels; a fresh inventory was not obtained in the 25 December review. Open-Meteo CAMS Global is model output; its latest metadata is not bound to each response, and a seven-day request does not guarantee seven complete forecast days. The separate Platform Operations Center is a local Docker Compose application (port 18502); the 11 December 2026 closeout recorded HTTP 200 and a six-tab AppTest with zero exceptions. The hourly pollutant anomaly detector is parked, so stored anomaly records are historical. The five-day PM2.5 / PM10 model is research-only, not an approved operational forecast.",
+      operationalNote: "This case study distinguishes implementation from runtime claims. The public Streamlit site is a consumer of versioned snapshots and archived research artifacts; it does not start Kafka, Airflow, Spark, PostgreSQL, or Databricks. Local Kafka / Spark are development and diagnostic services, while the cloud path depends on Azure Event Hubs, ADLS Gen2, Databricks Serverless, and Airflow. The hourly anomaly detector is parked, so persisted alert records are historical rather than evidence of live pollutant scoring. OpenAQ remains sparse station-point evidence and is not approved as ground truth. All five-day and archived CAMS ML forecast work remains research-only; no production ML deployment is represented.",
     },
   {
       slug: "distributed-kubernetes-cluster-for-nyc-fhvhv-trip-duration-prediction",
       anchor: "fhvhv",
       result: "4 physical devices · 3 Spark workers",
       title: "Big Data Project — Distributed Kubernetes Cluster for NYC FHVHV Trip Duration Prediction",
+      seoDescription: "Built a four-device Kubernetes data platform with distributed Spark processing, MinIO storage, Airflow orchestration, and trip-duration prediction.",
       category: "Big Data & Distributed Data Engineering",
       image:
         "/images/projects/fhvhv-distributed-cluster.webp",
@@ -127,6 +220,7 @@ const projects = [
       anchor: "ikea",
       result: "18 months synthetic history · 14-day forecast",
       title: "IKEA Shopping Analytics Platform",
+      seoDescription: "Built an OLTP-to-warehouse analytics platform with SQL Server, Python ETL, a star-schema warehouse, XGBoost forecasting, and Streamlit.",
       category: "Data Engineering & Analytics",
       image: "/images/projects/ikea-analytics.webp",
       problem:
@@ -169,6 +263,7 @@ const projects = [
       anchor: "smart-city",
       result: "5 Kafka topics · 2 Spark workers",
       title: "Smart City Real-Time Pipeline",
+      seoDescription: "Implemented a real-time smart-city pipeline using five Kafka topics, Spark Structured Streaming, Docker, checkpointing, and Parquet storage.",
       category: "Streaming Data Engineering",
       image: "/images/projects/smart-city-streaming-architecture.svg",
       problem:
@@ -210,6 +305,7 @@ const projects = [
       anchor: "road-collisions",
       result: "46,707 records · leakage-free evaluation",
       title: "Road Collisions Prediction",
+      seoDescription: "Evaluated CatBoost for UK road-collision severity with leakage controls, held-out metrics, and a majority-class baseline; not safety-critical.",
       category: "Machine Learning",
       image: "/images/projects/road-collisions.webp",
       problem:

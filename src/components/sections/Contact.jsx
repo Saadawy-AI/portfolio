@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { FiGithub, FiLinkedin, FiMail, FiSend } from "react-icons/fi";
 import { trackEvent } from "../../utils/analytics";
 
 export default function Contact() {
+  const shouldReduceMotion = useReducedMotion() !== false;
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState("");
 
@@ -16,7 +17,7 @@ export default function Contact() {
     const payload = Object.fromEntries(data.entries());
 
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch("/api/contact/", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(payload),
@@ -47,8 +48,8 @@ export default function Contact() {
         </div>
 
         <motion.form
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+          whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true }}
           onSubmit={handleSubmit}
           className="glass-surface grid gap-4 rounded-2xl p-5 sm:p-7"
@@ -76,9 +77,18 @@ export default function Contact() {
               placeholder="Tell me about the role or opportunity." />
           </label>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p role="status" aria-live="polite" className="max-w-xl text-xs leading-5 text-gray-400">
-              {status || "Messages are sent through a secure server-side email service. Please do not include sensitive information."}
-            </p>
+            <div className="max-w-xl">
+              <p role="status" aria-live="polite" className="text-xs leading-5 text-gray-400">
+                {status || "Messages are sent through a secure server-side email service. Please do not include sensitive information."}
+              </p>
+              <a
+                href="mailto:elsameenm@gmail.com"
+                onClick={() => trackEvent("contact_email_fallback", { source: "contact_form" })}
+                className="mt-2 inline-flex text-xs font-semibold text-cyan-300 underline decoration-cyan-300/40 underline-offset-4 transition hover:text-cyan-200"
+              >
+                Prefer email? Send a direct message.
+              </a>
+            </div>
             <button type="submit" disabled={sending}
               className="inline-flex items-center gap-2 rounded-lg bg-cyan-400 px-5 py-3 text-sm font-semibold text-[#101827] transition hover:bg-cyan-300 disabled:cursor-not-allowed disabled:opacity-50">
               <FiSend aria-hidden="true" /> {sending ? "Sending..." : "Send message"}

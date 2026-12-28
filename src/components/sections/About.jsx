@@ -1,12 +1,14 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 export default function About() {
+  const shouldReduceMotion = useReducedMotion() !== false;
+
   return (
     <section aria-labelledby="about-title" className="px-4 py-16 sm:px-6 sm:py-20">
       <div className="mx-auto grid max-w-6xl items-center gap-9 lg:grid-cols-[0.72fr_1.28fr]">
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+          whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4 }}
           className="flex justify-center"
@@ -24,8 +26,8 @@ export default function About() {
           />
         </motion.div>
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+          whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4 }}
           className="max-w-2xl"

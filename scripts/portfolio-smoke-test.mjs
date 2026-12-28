@@ -28,6 +28,7 @@ const experience = read("src/components/sections/Experience.jsx");
 const certifications = read("src/components/sections/Certifications.jsx");
 const contact = read("src/components/sections/Contact.jsx");
 const contactApi = read("api/contact.js");
+const workflow = read(".github/workflows/ci.yml");
 const readme = read("README.md");
 const queryExample = read("docs/query-optimization-example.md");
 
@@ -41,7 +42,10 @@ const expectedTitles = [
   "Road Collisions Prediction",
 ];
 
-const titles = Array.from(projectData.matchAll(/title:\s*"([^"]+)"/g), (match) => match[1]);
+const titles = Array.from(projectData.matchAll(/^      title:\s*"([^"]+)"/gm), (match) => match[1]);
+const seoDescriptions = Array.from(projectData.matchAll(/seoDescription:\s*"([^"]+)"/g), (match) => match[1]);
+assert.equal(seoDescriptions.length, 5, "Every featured project must define a concise SEO description.");
+assert.ok(seoDescriptions.every((description) => description.length <= 160), "Project SEO descriptions must stay within 160 characters.");
 assert.deepEqual(titles, expectedTitles, "Featured projects must remain in the approved order.");
 const slugs = Array.from(projectData.matchAll(/slug:\s*"([^"]+)"/g), (match) => match[1]);
 const anchors = Array.from(projectData.matchAll(/anchor:\s*"([^"]+)"/g), (match) => match[1]);
@@ -55,7 +59,21 @@ for (const field of ["problem:", "solution:", "impact:", "architecture:", "flow:
 assert.ok(!projectData.includes("92.6%"), "The invalid pre-leakage accuracy must not appear in project content.");
 assert.ok(!projectData.includes("road-collision-severity-app.streamlit.app"), "The unverified old Road demo must not be linked.");
 assert.ok(projectData.includes("Kafka for pipeline events"), "FHVHV must not be described as trip-data Kafka streaming.");
-assert.ok(projectData.includes("source-specific coverage qualifications"), "Governorate platform scope must be qualified by source-specific evidence.");
+assert.ok(projectData.includes("source-specific coverage qualifications") || projectData.includes("independently qualified data products"), "Governorate platform scope must retain source-specific coverage qualifications.");
+assert.ok(projectData.includes("dataProducts: [") && projectData.includes("qualityGates: [") && projectData.includes("modelStatus:"), "EAQI must document its distinct data products, quality gates, and ML release boundary.");
+assert.ok(projectData.includes("facts: [") && projectData.includes("architectureLayers: ["), "EAQI must expose scan-friendly project metrics and a structured architecture breakdown.");
+assert.ok(projectData.includes("Monthly PM2.5 Gold rows") && projectData.includes("Historical EAC4 3-hourly rows"), "EAQI metric cards must name their product and unit.");
+assert.ok(projectData.includes("Airflow coordinates the defined workflow sequence"), "EAQI orchestration must not imply that the cloud pipeline is currently running.");
+assert.ok(projectData.includes("324 monthly fact rows") && projectData.includes("SUCCESS_RESEARCH_EMULATION_ONLY"), "EAQI product coverage and research-only forecast status must remain explicit.");
+assert.ok(projectDetailsSource.includes("Data products & engineering controls"), "EAQI detail page must render its product and quality-control section.");
+assert.ok(projectDetailsSource.includes("project.seoDescription || project.impact"), "Project metadata must prefer concise SEO copy while preserving full case-study content.");
+assert.ok(projectDetailsSource.includes("Project metrics") && projectDetailsSource.includes("Architecture layers") && projectDetailsSource.includes("project.architectureLayers.map"), "EAQI detail page must render metric cards and architecture layers.");
+assert.ok(projectUi.includes("selectedProject.dataProducts") && projectUi.includes("selectedProject.qualityGates") && projectUi.includes("selectedProject.architectureLayers"), "The project overview modal must expose EAQI architecture, product, and quality summaries.");
+assert.ok(read("scripts/prerender-project-pages.mjs").includes("Project metrics") && read("scripts/prerender-project-pages.mjs").includes("Architecture layers"), "Static project HTML must prerender EAQI metrics and architecture layers.");
+assert.ok(read("scripts/prerender-project-pages.mjs").includes("<h2>Data products</h2>"), "Static project HTML must prerender the new EAQI product section.");
+assert.ok(read("scripts/prerender-project-pages.mjs").includes("project.seoDescription || project.impact.slice(0, 300)"), "Static project metadata must use the concise SEO description.");
+assert.ok(read("scripts/prerender-project-pages.mjs").includes("description: project.seoDescription || project.impact"), "Static structured data must use the concise SEO description.");
+assert.ok(projectDetailsSource.includes("description,") && projectDetailsSource.includes("const description = project.seoDescription || project.impact"), "Dynamic structured data must use the concise SEO description.");
 assert.ok(projectData.includes("10 public tables") && projectData.includes("6 foreign-key relationships"), "EAQI OLTP must retain verified table and FK counts.");
 assert.ok(projectData.includes("six-tab Operations dashboard"), "EAQI Operations scope must remain explicit.");
 assert.ok(projectData.includes("optional-key, per-sensor station measurement records"), "EAQI must distinguish optional OpenAQ station measurements.");
@@ -69,6 +87,7 @@ assert.ok(!projectUi.includes("const projects = ["), "Project descriptions must 
 assert.ok(projectUi.includes("selectedProject.flow?.length") && projectUi.includes("selectedProject.flow.map"), "Project details must render the selected project pipeline flow.");
 assert.ok(projectUi.includes('aria-modal="true"'), "Project details must expose an accessible dialog.");
 assert.ok(projectUi.includes("getFocusable"), "Project modal must trap keyboard focus.");
+assert.ok(projectUi.includes("if (!triggerRef.current)") && projectUi.includes("querySelector(\"button[aria-haspopup='dialog']\")") && projectUi.includes("triggerRef.current?.isConnected"), "Direct project-hash modal opens must capture and safely restore focus to a connected project-card trigger.");
 assert.ok(projectUi.includes('event.key === "Escape"'), "Project modal must close with Escape.");
 assert.ok(projectUi.includes("project.github"), "GitHub links must appear on project cards.");
 assert.ok(projectUi.includes("project.demo &&"), "Available demos must appear on project cards.");
@@ -98,6 +117,8 @@ assert.ok(sectionWrapper.includes("<div id={id}"), "Lazy section wrappers must e
 assert.ok(nav.indexOf('{ name: "Projects", id: "projects" }') < nav.indexOf('{ name: "Experience", id: "experience" }'), "Navigation order must match homepage order.");
 assert.ok(nav.includes('"#top"') && nav.includes('startsWith("/projects/")') && !nav.includes('{ name: "Home", id: "top" }'), "Logo must return home from case studies and represent the homepage.");
 assert.ok(nav.includes('event.key === "Escape"') && nav.includes("menuButtonRef.current?.focus()"), "Mobile navigation must close with Escape and restore focus.");
+assert.ok(nav.includes('aria-current={active === link.id ? "location" : undefined}'), "Desktop and mobile navigation must announce the active section.");
+assert.ok(nav.includes("new ResizeObserver(handleScroll)") && nav.includes("resizeObserver?.disconnect()"), "Active navigation must recalculate when lazy-loaded sections change layout.");
 assert.ok(!nav.includes("animate={{ opacity: [0.3, 1, 0.3]"), "Navbar must not use a pulsing logo dot.");
 assert.ok(!nav.includes("framer-motion") && !hero.includes("framer-motion"), "The initial navigation and Hero must not pull the animation runtime into the entry bundle.");
 assert.ok(!sectionWrapper.includes("framer-motion") && !customCursor.includes("framer-motion"), "Scroll reveals and the custom cursor must use lightweight native browser APIs.");
@@ -113,13 +134,14 @@ assert.ok(!projectUi.includes("framer-motion") && !projectUi.includes("<motion."
 assert.ok(customCursor.includes("matchMedia") && customCursor.includes("pointer: fine") && customCursor.includes("prefers-reduced-motion"), "The custom cursor must only activate for precise pointers when reduced motion is not requested.");
 assert.ok(html.includes('classList.add("motion-ready")') && styles.includes("html.motion-ready .section-reveal"), "Scroll animations must be enabled before first paint without hiding content for reduced-motion users.");
 assert.ok(projectDetailsSource.includes('figcaption className="px-2 pb-1 pt-3 text-xs text-slate-400"') && projectDetailsSource.includes('Previous case study</span>') && projectDetailsSource.includes('Next case study</span>'), "Project case study captions and navigation labels must meet text contrast requirements.");
-assert.ok(app.includes('href="#main-content"') && app.includes('id="main-content"'), "Keyboard users need a skip-to-content link.");
+assert.ok(app.includes('href="#main-content"') && app.includes('id="main-content" tabIndex={-1}'), "Keyboard users need a skip-to-content link that moves focus to the main landmark.");
+assert.ok(projectDetailsSource.includes('href="#project-content"') && projectDetailsSource.includes('id="project-content" tabIndex={-1}'), "Project pages must provide a working skip-to-details focus target.");
 assert.ok(!app.includes("ScrollProgress"), "The fixed scroll indicator must not overlap mobile content.");
 assert.ok(app.includes("ThemeProvider") && app.includes("ProjectDetails"), "Theme and project routes must be wired.");
 assert.ok(app.includes("IntersectionObserver") && app.includes("rootMargin: \"480px 0px\""), "Below-the-fold sections must wait for viewport proximity before importing their chunks.");
-assert.ok(app.includes("eagerProjectsOnDesktop") && app.includes("eagerProjectsModule") && app.includes('sectionId="projects" eager={eagerProjectsOnDesktop}'), "Desktop viewports must preload the above-the-fold projects section while mobile keeps it deferred.");
+assert.ok(app.includes("eagerProjectsOnDesktop") && app.includes("eagerProjectsModule") && app.includes("projectHashRequested") && app.includes("loadProjectsForHash") && app.includes("window.location.hash") && app.includes('key={eagerProjectsOnDesktop || projectHashRequested ? "eager-projects" : "deferred-projects"}') && app.includes('sectionId="projects" eager={eagerProjectsOnDesktop || projectHashRequested} reserveSpace={eagerProjectsOnDesktop}'), "Desktop viewports and direct project-hash links must preload projects without reserving a mobile spacer.");
 assert.ok(entry.includes("desktopProjectsVisible") && entry.includes('await import("./components/sections/Projects")') && entry.includes("bootstrapPortfolio();"), "Desktop entry must wait for the first visible projects chunk before initial render, without delaying mobile startup.");
-assert.ok(app.includes('className={eager ? "min-h-[1772px] xl:min-h-[1694px]" : undefined}'), "Desktop project skeletons must reserve responsive measured section heights to prevent layout shifts.");
+assert.ok(app.includes('className={reserveSpace ? "min-h-[1772px] xl:min-h-[1694px]" : undefined}'), "Only desktop eager project skeletons must reserve responsive measured section heights to prevent layout shifts.");
 assert.ok(app.includes('role="status" aria-live="polite" aria-label="Loading section"'), "Loading skeletons must expose a valid accessible status landmark.");
 assert.ok(app.includes("<NotFound />"), "Unknown routes must render a real not-found page.");
 assert.ok(exists("src/components/common/CustomCursor.jsx") && exists("src/components/common/ThemeProvider.jsx") && exists("src/pages/ProjectDetails.jsx"), "Theme and project files must exist.");
@@ -152,6 +174,7 @@ assert.ok(html.includes("/images/profile-560.webp") && html.includes("imagesrcse
 assert.ok(html.includes("/images/projects/egypt-air-quality-640.webp") && html.includes('media="(min-width: 1024px) and (min-height: 900px)"'), "The first project image must be preloaded only when it can enter a tall desktop viewport.");
 assert.ok(themeProvider.includes('meta[name="theme-color"]'), "The browser theme color must follow the selected theme.");
 assert.ok(footer.includes("text-slate-400"), "Footer secondary text must use accessible contrast colors.");
+assert.ok(footer.includes('window.location.pathname.startsWith("/projects/") ? "/" : "#top"'), "The footer brand link must return to the homepage from project detail routes.");
 assert.ok(!assistant.includes("VITE_GEMINI_API_KEY"), "Private AI keys must never be placed in client-side code.");
 assert.ok(!assistant.includes("generativelanguage.googleapis.com"), "No direct browser Gemini request is allowed.");
 assert.ok(!("react-router-dom" in packageJson.dependencies), "Unused routing dependencies should not ship with the portfolio.");
@@ -195,8 +218,20 @@ assert.ok(exists("public/images/projects/egypt-air-quality-640.webp") && exists(
 assert.ok(!html.includes("muhammad-saadawy-b52b01226"), "Portfolio metadata must use one LinkedIn URL.");
 assert.ok(about.includes("Minia National University"), "Education name must be consistent in the About section.");
 
-assert.ok(contact.includes('fetch("/api/contact"'), "Contact form must send to a server-side endpoint.");
+assert.ok(contact.includes('fetch("/api/contact/"'), "Contact form must call the canonical trailing-slash API endpoint without a redirect.");
+const motionSections = [about, experience, skills, certifications, contact];
+for (const source of motionSections) {
+  const motionNodes = source.split("<motion.").length - 1;
+  const guardedInitials = source.split("initial={shouldReduceMotion ? false :").length - 1;
+  const guardedViewportAnimations = source.split("whileInView={shouldReduceMotion ? undefined :").length - 1;
+  assert.ok(source.includes("useReducedMotion() !== false"), "Motion sections must default to reduced motion until the system preference is known.");
+  assert.equal(guardedInitials, motionNodes, "Every motion element must skip its initial animation for reduced-motion users.");
+  assert.equal(guardedViewportAnimations, motionNodes, "Every viewport animation must be disabled for reduced-motion users.");
+}
+assert.ok(contact.includes("Prefer email? Send a direct message.") && contact.includes('href="mailto:elsameenm@gmail.com"'), "Contact form must expose a visible direct-email fallback.");
 assert.ok(contactApi.includes("RESEND_API_KEY") && contactApi.includes("CONTACT_TO_EMAIL") && contactApi.includes("CONTACT_FROM_EMAIL"), "Resend must use server-side environment variables.");
+assert.ok(workflow.includes("meta.total > 0") && workflow.includes("Number.isInteger(meta.total)") && workflow.includes("npm audit did not return a valid vulnerability summary"), "CI must fail closed for every dependency vulnerability and invalid audit reports.");
+assert.ok(!workflow.includes("(meta.high || 0) + (meta.critical || 0)"), "CI must not ignore low or moderate dependency vulnerabilities.");
 assert.ok(!contact.includes("mailto:elsameenm@gmail.com?subject"), "Contact form must not fall back to composing an email as its primary submit action.");
 assert.ok(readme.includes("RESEND_API_KEY") && readme.includes("Web Analytics"), "Deployment configuration for email and analytics must be documented.");
 assert.ok(queryExample.includes("SARGable") && queryExample.includes("STATISTICS IO"), "Interview query example must include a measurable optimization pattern.");

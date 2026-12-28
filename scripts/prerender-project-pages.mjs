@@ -35,7 +35,7 @@ function projectStructuredData(project, url) {
     "@type": "CreativeWork",
     name: project.title,
     headline: project.title,
-    description: project.impact,
+    description: project.seoDescription || project.impact,
     url,
     image: SITE_URL + "/images/social/" + project.slug + ".jpg",
     author: {
@@ -52,8 +52,17 @@ function projectStructuredData(project, url) {
 
 function projectFallback(project) {
   const flow = (project.flow || []).map((step) => "<li>" + escapeHtml(step) + "</li>").join("");
+  const facts = (project.facts || []).map((fact) => "<article><strong>" + escapeHtml(fact.value) + "</strong><h3>" + escapeHtml(fact.label) + "</h3><p>" + escapeHtml(fact.note) + "</p></article>").join("");
+  const architectureLayers = (project.architectureLayers || []).map((layer) =>
+    "<article><h3>" + escapeHtml(layer.title) + "</h3><p>" + escapeHtml(layer.summary) + "</p><ul>" +
+    layer.details.map((detail) => "<li>" + escapeHtml(detail) + "</li>").join("") + "</ul></article>"
+  ).join("");
   const highlights = (project.highlights || []).map((item) => "<li>" + escapeHtml(item) + "</li>").join("");
   const challenges = (project.challenges || []).map((item) => "<li>" + escapeHtml(item) + "</li>").join("");
+  const products = (project.dataProducts || []).map((item) =>
+    "<article><h3>" + escapeHtml(item.title) + "</h3><p>" + escapeHtml(item.detail) + "</p></article>"
+  ).join("");
+  const qualityGates = (project.qualityGates || []).map((item) => "<li>" + escapeHtml(item) + "</li>").join("");
   return '<div id="root">' +
     "<main><article>" +
     '<a href="/">Muhammad Saadawy · Data Engineering</a>' +
@@ -63,11 +72,16 @@ function projectFallback(project) {
     '<img src="' + escapeHtml(project.image) + '" alt="' + escapeHtml(project.title) + ' project visual" width="1200" height="700" />' +
     "<h2>Problem</h2><p>" + escapeHtml(project.problem) + "</p>" +
     "<h2>Solution</h2><p>" + escapeHtml(project.solution) + "</p>" +
-    "<h2>Architecture</h2><p>" + escapeHtml(project.architecture) + "</p>" +
+    (project.architectureLayers?.length ? "" : "<h2>Architecture</h2><p>" + escapeHtml(project.architecture) + "</p>") +
     "<h2>Pipeline flow</h2><ol>" + flow + "</ol>" +
+    (facts ? "<section><h2>Project metrics</h2>" + facts + "</section>" : "") +
+    (architectureLayers ? "<section><h2>Architecture layers</h2>" + architectureLayers + "</section>" : "") +
     "<h2>Engineering challenges</h2><ul>" + challenges + "</ul>" +
     "<h2>Key highlights</h2><ul>" + highlights + "</ul>" +
     "<h2>Dataset and implementation</h2><p>" + escapeHtml(project.dataset) + "</p>" +
+    (products ? "<h2>Data products</h2>" + products : "") +
+    (qualityGates ? "<h2>Quality and publication gates</h2><ul>" + qualityGates + "</ul>" : "") +
+    (project.modelStatus ? "<h2>ML release boundary</h2><p>" + escapeHtml(project.modelStatus) + "</p>" : "") +
     '<p><a href="' + escapeHtml(project.github) + '">View source code on GitHub</a></p>' +
     (project.erdImage ? '<p><a href="' + escapeHtml(project.erdImage) + '">Open Operational OLTP ERD (PNG)</a></p>' : "") +
     (project.erdSource ? '<p><a href="' + escapeHtml(project.erdSource) + '">Open editable OLTP ERD source</a></p>' : "") +
@@ -88,9 +102,10 @@ for (const project of projects) {
   assert.ok(project.slug && !slugs.has(project.slug), "Project slug must be present and unique: " + project.slug);
   slugs.add(project.slug);
   assert.ok(project.title && project.impact && project.image && project.github, "Project SEO fields are incomplete: " + project.slug);
+  assert.ok(project.seoDescription && project.seoDescription.length <= 160, "A concise SEO description of at most 160 characters is required: " + project.slug);
 
   const url = SITE_URL + "/projects/" + project.slug + "/";
-  const description = project.impact.slice(0, 300);
+  const description = project.seoDescription || project.impact.slice(0, 300);
   let html = template;
   html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>" + escapeHtml(project.title) + " | Muhammad Saadawy</title>");
   html = setMeta(html, "name", "description", description);
@@ -119,9 +134,19 @@ for (const project of projects) {
   await writeFile(output, html);
   const saved = await readFile(output, "utf8");
   assert.ok(saved.includes("<title>" + escapeHtml(project.title) + " | Muhammad Saadawy</title>"), "Project title missing from prerender: " + project.slug);
+  assert.ok(saved.includes('name="description" content="' + escapeHtml(description) + '"'), "Concise SEO description missing from prerender: " + project.slug);
   assert.ok(saved.includes('<link rel="canonical" href="' + url + '" />'), "Canonical URL missing from prerender: " + project.slug);
   assert.ok(saved.includes('id="project-structured-data"'), "Project structured data missing: " + project.slug);
-  assert.ok(saved.includes(escapeHtml(project.architecture)), "Project content missing from prerender: " + project.slug);
+  assert.ok(project.architectureLayers?.length || saved.includes(escapeHtml(project.architecture)), "Project content missing from prerender: " + project.slug);
+  if (project.facts?.length) {
+    assert.ok(saved.includes(escapeHtml(project.facts[0].label)), "Project metric missing from prerender: " + project.slug);
+  }
+  if (project.architectureLayers?.length) {
+    assert.ok(saved.includes(escapeHtml(project.architectureLayers[0].title)), "Architecture layer missing from prerender: " + project.slug);
+  }
+  if (project.dataProducts?.length) {
+    assert.ok(saved.includes(escapeHtml(project.dataProducts[0].title)), "Data product content missing from prerender: " + project.slug);
+  }
   console.log("Prerendered " + project.slug);
 }
 

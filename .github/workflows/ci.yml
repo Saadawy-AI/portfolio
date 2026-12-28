@@ -32,19 +32,22 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
 
-      - name: Summarize dependency audit
+      - name: Require a clean dependency audit
         shell: bash
         run: |
           npm audit --json > /tmp/npm-audit.json || true
           node --input-type=module -e '
             import fs from "node:fs";
             const report = JSON.parse(fs.readFileSync("/tmp/npm-audit.json", "utf8"));
-            const meta = report.metadata?.vulnerabilities || {};
-            console.log("Dependency audit summary:", JSON.stringify(meta));
-            if ((meta.high || 0) + (meta.critical || 0) > 0) {
-              console.error("High or critical dependency vulnerabilities remain.");
+            const meta = report.metadata?.vulnerabilities;
+            if (!meta || !Number.isInteger(meta.total)) {
+              console.error("npm audit did not return a valid vulnerability summary.");
+              process.exitCode = 1;
+            } else if (meta.total > 0) {
+              console.error("Dependency vulnerabilities must be resolved before merge.");
               process.exitCode = 1;
             }
+            console.log("Dependency audit summary:", JSON.stringify(meta || null));
             for (const [name, item] of Object.entries(report.vulnerabilities || {})) {
               console.log(JSON.stringify({
                 package: name,

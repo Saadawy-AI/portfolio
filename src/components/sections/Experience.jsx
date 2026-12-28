@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { FaDatabase, FaGraduationCap, FaBrain, FaAward } from "react-icons/fa";
 
 const experiences = [
@@ -58,6 +58,8 @@ const coursework = [
 ];
 
 export default function Experience() {
+  const shouldReduceMotion = useReducedMotion() !== false;
+
   return (
     <section aria-labelledby="experience-title" className="px-4 py-16 sm:px-6 sm:py-20">
       <div className="mx-auto max-w-6xl">
@@ -71,8 +73,8 @@ export default function Experience() {
             {experiences.map((item, index) => (
               <motion.article
                 key={item.title}
-                initial={{ opacity: 0, y: 8 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+                whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.3, delay: index * 0.04 }}
                 className="relative pl-12"
