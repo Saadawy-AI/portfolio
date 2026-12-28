@@ -57,7 +57,8 @@ for (const field of ["problem:", "solution:", "impact:", "architecture:", "flow:
   assert.equal((projectData.match(new RegExp(field.replace(":", "\\:"), "g")) || []).length, 5, "Each project must provide " + field);
 }
 assert.ok(!projectData.includes("92.6%"), "The invalid pre-leakage accuracy must not appear in project content.");
-assert.ok(!projectData.includes("road-collision-severity-app.streamlit.app"), "The unverified old Road demo must not be linked.");
+assert.ok(projectData.includes('demo: "https://road-collision-severity-app.streamlit.app/"') && projectData.includes('demoLabel: "Live Demo"'), "Road Collisions must expose the author-confirmed live Streamlit demo.");
+assert.ok(assistant.includes('project.demo ? (project.demoLabel || "Live demo") + ": " + project.demo') && assistant.includes('project.demo ? "التجربة: " + project.demo : ""'), "The portfolio assistant must include official project demos in both English and Arabic project answers.");
 assert.ok(projectData.includes("Kafka for pipeline events"), "FHVHV must not be described as trip-data Kafka streaming.");
 assert.ok(projectData.includes("source-specific coverage qualifications") || projectData.includes("independently qualified data products"), "Governorate platform scope must retain source-specific coverage qualifications.");
 assert.ok(projectData.includes("dataProducts: [") && projectData.includes("qualityGates: [") && projectData.includes("modelStatus:"), "EAQI must document its distinct data products, quality gates, and ML release boundary.");
@@ -91,6 +92,7 @@ assert.ok(projectUi.includes("if (!triggerRef.current)") && projectUi.includes("
 assert.ok(projectUi.includes('event.key === "Escape"'), "Project modal must close with Escape.");
 assert.ok(projectUi.includes("project.github"), "GitHub links must appear on project cards.");
 assert.ok(projectUi.includes("project.demo &&"), "Available demos must appear on project cards.");
+assert.ok(projectDetailsSource.includes("project.demo && <a href={project.demo}") && read("scripts/prerender-project-pages.mjs").includes("escapeHtml(project.demo)") && readme.includes("[Live Streamlit Demo](https://road-collision-severity-app.streamlit.app/)"), "The Road Collisions demo must appear on full project pages, prerendered HTML, and the portfolio README.");
 assert.ok(projectUi.includes('className="mt-auto flex flex-col items-center gap-2 pt-5"') && projectUi.includes('className="flex flex-wrap items-center justify-center gap-2"') && projectUi.indexOf("Case study") < projectUi.indexOf("Full page"), "Project cards must center Case study on its own row above the centered Full page, GitHub, and Demo actions.");
 assert.ok(projectUi.includes("projectAnchor"), "Projects must support short direct anchors.");
 assert.ok(projectUi.includes('import { createPortal } from "react-dom"') && projectUi.includes("document.body"), "Project dialogs must render in a document-level portal so transformed sections cannot offset fixed positioning.");

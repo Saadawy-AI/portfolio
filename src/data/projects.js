@@ -358,6 +358,8 @@ const projects = [
       ],
       stack: ["Python", "CatBoost", "Scikit-learn", "Pandas", "EDA", "Streamlit"],
       github: "https://github.com/Saadawy-AI/Road-Collisions-ML",
+      demo: "https://road-collision-severity-app.streamlit.app/",
+      demoLabel: "Live Demo",
     },
 
 ];
