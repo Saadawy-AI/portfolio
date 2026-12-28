@@ -271,7 +271,9 @@ assert.equal(person.jobTitle, "Data Engineering Student", "Structured job title 
 assert.equal(new Set(person.knowsAbout).size, person.knowsAbout.length, "Structured skills must not contain duplicates.");
 assert.ok(person.knowsAbout.includes("Data Ingestion") && person.knowsAbout.includes("Delta Lake / Lakehouse"), "Structured metadata must include the new core skills.");
 assert.ok(html.includes('rel="canonical"'), "Canonical URL must be declared.");
-assert.ok(html.includes('property="og:image"') && html.includes("og-image.jpg"), "Open Graph image must use a PNG/JPG-compatible asset.");
+assert.ok(html.includes('property="og:image"') && html.includes("https://saadawy-portfolio.vercel.app/og-image-v2.jpg"), "Open Graph image must point to the refreshed, versioned social preview asset.");
+assert.ok(html.includes('name="twitter:image"') && html.includes("og-image-v2.jpg"), "Twitter and social previews must use the same refreshed image.");
+assert.ok(exists("public/og-image-v2.jpg"), "The refreshed Open Graph image asset must exist in the public directory.");
 assert.ok(html.includes('name="twitter:card"'), "Twitter card metadata must be declared.");
 assert.ok(html.includes("window.vaq") && html.includes("/_vercel/insights/script.js"), "Vercel Analytics must queue events and load the tracking script.");
 assert.ok(html.includes("saadawy-theme"), "Theme pre-hydration must exist.");
