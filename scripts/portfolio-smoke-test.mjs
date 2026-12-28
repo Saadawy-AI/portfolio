@@ -180,6 +180,12 @@ const coreSkills = skills.match(/const coreSkills = \[([\s\S]*?)\n\];/)?.[1] || 
 const familiarSkills = skills.match(/const familiar = \[([\s\S]*?)\n\];/)?.[1] || "";
 assert.equal((coreSkills.match(/name:/g) || []).length, 15, "Show approximately 15 core skills.");
 assert.equal((familiarSkills.match(/name:/g) || []).length, 18, "Keep all 18 additional skills available.");
+const proficiencyScores = Array.from(coreSkills.matchAll(/proficiency: ([0-9]+)/g), (match) => Number(match[1]));
+assert.equal(proficiencyScores.length, 15, "Every core skill must have an evidence-based proficiency estimate.");
+assert.ok(proficiencyScores.every((score) => Number.isInteger(score) && score >= 0 && score <= 100), "Every proficiency estimate must be an integer from 0 to 100.");
+assert.ok(skills.includes("role=\"meter\"") && skills.includes("aria-valuenow={skill.proficiency}") && skills.includes("technical-skill-percent") && skills.includes("technical-skill-meter-fill"), "Each core skill must expose an accessible proficiency meter and visible percentage.");
+assert.ok(skills.includes("indicative, not formal test scores") && skills.includes("demonstrated project work"), "Proficiency percentages must be clearly identified as evidence-based estimates, not formal test results.");
+assert.ok(styles.includes(".technical-skill-meter-fill") && styles.includes("#E2B957") && styles.includes(":root[data-theme=\"light\"] .technical-skill-percent") && styles.includes("prefers-reduced-motion: reduce"), "Gold proficiency meters must be theme-aware and respect reduced-motion preferences.");
 assert.ok(skills.includes("Also familiar with") && skills.includes("Beyond the core stack"), "Secondary skills must have a distinct, descriptive panel.");
 assert.ok(skills.includes("useState") && skills.includes("aria-pressed={isActive}") && skills.includes("setActiveFilter"), "Additional skills must provide accessible interactive category filters.");
 assert.ok(skills.includes("familiar-skills-chip") && skills.includes("selectedDetails.detail") && skills.includes('aria-live="polite"'), "Selecting an additional skill must reveal an accessible description.");

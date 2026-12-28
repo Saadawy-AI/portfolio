@@ -1047,3 +1047,45 @@ body { isolation: isolate; }
   .technical-skill-card:hover,
   .familiar-skills-filter:hover { transform: none; }
 }
+
+
+/* Fine gold proficiency indicators for evidence-based core-skill estimates. */
+.technical-skills-scale { color: #9FB3CB; }
+.technical-skill-percent {
+  color: #F2CD78;
+  letter-spacing: .015em;
+  text-shadow: 0 0 16px rgba(234, 179, 8, .18);
+}
+.technical-skill-meter {
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(226, 232, 240, .16);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .18);
+}
+.technical-skill-meter-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #B88932 0%, #E2B957 52%, #FFE6A1 100%);
+  box-shadow: 0 0 9px rgba(226, 185, 87, .28);
+  transition: width 650ms cubic-bezier(.2, .75, .25, 1);
+}
+.technical-skill-card:hover .technical-skill-meter-fill {
+  box-shadow: 0 0 13px rgba(246, 203, 105, .48);
+}
+:root[data-theme="light"] .technical-skills-scale { color: #65758C; }
+:root[data-theme="light"] .technical-skill-percent {
+  color: #966A16;
+  text-shadow: none;
+}
+:root[data-theme="light"] .technical-skill-meter {
+  background: rgba(49, 69, 99, .13);
+  box-shadow: inset 0 1px 2px rgba(49, 69, 99, .08);
+}
+:root[data-theme="light"] .technical-skill-meter-fill {
+  background: linear-gradient(90deg, #A97920 0%, #C99A37 55%, #E4BE68 100%);
+  box-shadow: 0 0 7px rgba(178, 133, 42, .18);
+}
+@media (prefers-reduced-motion: reduce) {
+  .technical-skill-meter-fill { transition: none; }
+}
