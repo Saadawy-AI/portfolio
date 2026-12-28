@@ -91,6 +91,7 @@ assert.ok(projectUi.includes("if (!triggerRef.current)") && projectUi.includes("
 assert.ok(projectUi.includes('event.key === "Escape"'), "Project modal must close with Escape.");
 assert.ok(projectUi.includes("project.github"), "GitHub links must appear on project cards.");
 assert.ok(projectUi.includes("project.demo &&"), "Available demos must appear on project cards.");
+assert.ok(projectUi.includes('className="mt-auto flex flex-col items-center gap-2 pt-5"') && projectUi.includes('className="flex flex-wrap items-center justify-center gap-2"') && projectUi.indexOf("Case study") < projectUi.indexOf("Full page"), "Project cards must center Case study on its own row above the centered Full page, GitHub, and Demo actions.");
 assert.ok(projectUi.includes("projectAnchor"), "Projects must support short direct anchors.");
 assert.ok(projectUi.includes('import { createPortal } from "react-dom"') && projectUi.includes("document.body"), "Project dialogs must render in a document-level portal so transformed sections cannot offset fixed positioning.");
 assert.ok(projectUi.includes("h-[76dvh]") && projectUi.includes("items-start justify-center") && projectUi.includes("safe-area-inset-top"), "The mobile project viewer must open from the top and occupy approximately three quarters of the viewport.");
