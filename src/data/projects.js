@@ -322,7 +322,7 @@ const projects = [
       title: "Road Collisions Prediction",
       seoDescription: "Evaluated CatBoost for UK road-collision severity with leakage controls, held-out metrics, and a majority-class baseline; not safety-critical.",
       category: "Machine Learning",
-      image: "/images/projects/road-collisions.webp",
+      image: "/images/projects/road-collisions-feature-distribution.webp",
       imageFit: "contain",
       imageAlt: "Distribution of important features in the UK road-collisions dataset, including collision severity and vehicle, casualty, speed, weekday, and weather distributions.",
       imageCaption: "Exploratory feature distributions and collision-severity class balance from the road-collisions dataset.",
