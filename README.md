@@ -5,7 +5,7 @@
 ### Data Engineering · Big Data · Applied Machine Learning
 
 <p>
-  <a href="https://saadawy-portfolio.vercel.app"><img src="https://img.shields.io/badge/Live%20Portfolio-Visit-0A66C2?style=for-the-badge" alt="Live portfolio"></a>
+  <a href="https://saadawy-portfolio.vercel.app/"><img src="https://img.shields.io/badge/Live%20Portfolio-Visit-0A66C2?style=for-the-badge" alt="Live portfolio"></a>
   <a href="https://github.com/Saadawy-AI/portfolio/actions/workflows/ci.yml"><img src="https://github.com/Saadawy-AI/portfolio/actions/workflows/ci.yml/badge.svg?branch=main" alt="Portfolio CI"></a>
   <a href="public/cv.pdf"><img src="https://img.shields.io/badge/Resume-PDF-BD5D38?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Resume PDF"></a>
   <a href="https://www.linkedin.com/in/muhammad-saadawy"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
