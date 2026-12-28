@@ -40,10 +40,10 @@ const familiar = [
 ];
 
 const filters = [
-  { label: "All tools", value: "All" },
-  { label: "Big Data", value: "Big Data" },
-  { label: "ML & Analytics", value: "ML & Analytics" },
-  { label: "Platforms & Tools", value: "Platforms & Tools" },
+  { label: "All tools", value: "All", tone: "all" },
+  { label: "Big Data", value: "Big Data", tone: "big-data" },
+  { label: "ML & Analytics", value: "ML & Analytics", tone: "ml" },
+  { label: "Platforms & Tools", value: "Platforms & Tools", tone: "platforms" },
 ];
 
 export default function Skills() {
@@ -57,23 +57,27 @@ export default function Skills() {
   return (
     <section aria-labelledby="skills-title" className="px-4 py-16 sm:px-6 sm:py-20">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-8 max-w-2xl">
-          <p className="mb-2 text-xs font-semibold tracking-[0.12em] text-amber-300">TECHNICAL SKILLS</p>
-          <h2 id="skills-title" className="text-3xl font-semibold tracking-tight text-[#E8ECF4] sm:text-4xl">Tools I use to build data systems.</h2>
-          <p className="mt-3 text-sm leading-6 text-slate-400">Each core skill links to a project or training experience that demonstrates how I have used it.</p>
-        </div>
+        <div className="technical-skills-panel relative isolate overflow-hidden rounded-3xl p-5 sm:p-7 lg:p-8">
+          <div className="technical-skills-content relative z-10">
+            <div className="mb-8 max-w-2xl">
+              <p className="technical-skills-eyebrow mb-3 inline-flex items-center rounded-full border px-3 py-1.5 text-[10px] font-bold tracking-[0.18em]">TECHNICAL SKILLS</p>
+              <h2 id="skills-title" className="technical-skills-heading text-3xl font-semibold tracking-tight sm:text-4xl">Tools I use to build data systems.</h2>
+              <p className="technical-skills-copy mt-3 text-sm leading-6">Each core skill links to a project or training experience that demonstrates how I have used it.</p>
+            </div>
 
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {coreSkills.map((skill) => (
-            <a
-              key={skill.name}
-              href={skill.href}
-              className="glass-surface rounded-xl p-4 transition hover:-translate-y-0.5 hover:border-amber-300/35"
-            >
-              <span className="block text-sm font-semibold text-[#E8ECF4]">{skill.name}</span>
-              <span className="mt-1 block text-xs leading-5 text-slate-400">{skill.evidence}</span>
-            </a>
-          ))}
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {coreSkills.map((skill) => (
+                <a
+                  key={skill.name}
+                  href={skill.href}
+                  className="technical-skill-card group rounded-xl p-4"
+                >
+                  <span className="technical-skill-name block text-sm font-semibold">{skill.name}</span>
+                  <span className="technical-skill-evidence mt-1 block text-xs leading-5">{skill.evidence}</span>
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
 
         <div className="familiar-skills-panel mt-6 overflow-hidden rounded-2xl p-5 sm:p-6">
@@ -91,64 +95,84 @@ export default function Skills() {
             </span>
           </div>
 
-          <div className="mt-5 flex flex-wrap gap-2" aria-label="Filter additional skills">
-            {filters.map((filter) => {
-              const count = filter.value === "All"
-                ? familiar.length
-                : familiar.filter((skill) => skill.category === filter.value).length;
-              const isActive = activeFilter === filter.value;
-              return (
-                <button
-                  key={filter.value}
-                  type="button"
-                  onClick={() => {
-                    setActiveFilter(filter.value);
-                    setSelectedSkill(null);
-                  }}
-                  aria-pressed={isActive}
-                  className={`familiar-skills-filter rounded-full px-3 py-2 text-xs font-semibold transition-all duration-200 ${isActive ? "is-active" : ""}`}
-                >
-                  {filter.label}
-                  <span className="ml-1.5 opacity-70">{count}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="mt-4 flex flex-wrap gap-2" aria-label={`${activeFilter} technologies`}>
-            {visibleSkills.map((skill) => {
-              const isSelected = selectedSkill === skill.name;
-              return (
-                <button
-                  key={skill.name}
-                  type="button"
-                  onClick={() => setSelectedSkill(isSelected ? null : skill.name)}
-                  aria-pressed={isSelected}
-                  className={`familiar-skills-chip rounded-lg px-3 py-2 font-mono text-[11px] sm:text-xs ${isSelected ? "is-selected" : ""}`}
-                >
-                  {skill.name}
-                </button>
-              );
-            })}
-          </div>
-
-          {selectedDetails && (
-            <div className="familiar-skills-detail mt-5 flex items-start gap-3 rounded-xl p-3.5 sm:p-4" role="status" aria-live="polite">
-              <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-cyan-400" aria-hidden="true" />
-              <div>
-                <p className="familiar-skills-detail-title text-sm font-semibold">{selectedDetails.name}</p>
-                <p className="familiar-skills-detail-copy mt-1 text-xs leading-5 sm:text-sm">{selectedDetails.detail}</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedSkill(null)}
-                className="familiar-skills-dismiss ml-auto rounded-md px-2 py-1 text-xs"
-                aria-label={`Clear ${selectedDetails.name} selection`}
-              >
-                Clear
-              </button>
+          <div className="familiar-skills-filter-section mt-5 rounded-2xl p-3.5 sm:p-4" aria-label="Filter additional skills">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="familiar-skills-filter-caption text-[10px] font-bold uppercase tracking-[0.16em]">Filter by category</p>
+              <span className="familiar-skills-filter-hint text-[11px]">Choose an area to explore</span>
             </div>
-          )}
+            <div className="familiar-skills-filter-grid mt-3">
+              {filters.map((filter) => {
+                const count = filter.value === "All"
+                  ? familiar.length
+                  : familiar.filter((skill) => skill.category === filter.value).length;
+                const isActive = activeFilter === filter.value;
+                return (
+                  <button
+                    key={filter.value}
+                    type="button"
+                    onClick={() => {
+                      setActiveFilter(filter.value);
+                      setSelectedSkill(null);
+                    }}
+                    aria-label={`${filter.label}, ${count} tools`}
+                    aria-pressed={isActive}
+                    className={`familiar-skills-filter familiar-skills-filter-${filter.tone} ${isActive ? "is-active" : ""}`}
+                  >
+                    <span className="familiar-skills-filter-name">
+                      <span className="familiar-skills-filter-dot" aria-hidden="true" />
+                      {filter.label}
+                    </span>
+                    <span className="familiar-skills-filter-count tabular-nums">{count}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="familiar-skills-tools-panel mt-4 rounded-2xl p-4 sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p className="familiar-skills-tools-kicker text-[10px] font-bold uppercase tracking-[0.16em]">Available technologies</p>
+                <h4 className="familiar-skills-tools-title mt-1 text-sm font-semibold">{activeFilter === "All" ? "All tools" : activeFilter}</h4>
+              </div>
+              <span className="familiar-skills-tools-count rounded-full px-3 py-1.5 text-[11px] font-semibold tabular-nums">{visibleSkills.length} tools</span>
+            </div>
+
+            <div className="mt-4 flex flex-wrap gap-2" aria-label={`${activeFilter} technologies`}>
+              {visibleSkills.map((skill) => {
+                const isSelected = selectedSkill === skill.name;
+                return (
+                  <button
+                    key={skill.name}
+                    type="button"
+                    onClick={() => setSelectedSkill(isSelected ? null : skill.name)}
+                    aria-pressed={isSelected}
+                    className={`familiar-skills-chip rounded-lg px-3 py-2 font-mono text-[11px] sm:text-xs ${isSelected ? "is-selected" : ""}`}
+                  >
+                    {skill.name}
+                  </button>
+                );
+              })}
+            </div>
+
+            {selectedDetails && (
+              <div className="familiar-skills-detail mt-5 flex items-start gap-3 rounded-xl p-3.5 sm:p-4" role="status" aria-live="polite">
+                <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-cyan-400" aria-hidden="true" />
+                <div>
+                  <p className="familiar-skills-detail-title text-sm font-semibold">{selectedDetails.name}</p>
+                  <p className="familiar-skills-detail-copy mt-1 text-xs leading-5 sm:text-sm">{selectedDetails.detail}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedSkill(null)}
+                  className="familiar-skills-dismiss ml-auto rounded-md px-2 py-1 text-xs"
+                  aria-label={`Clear ${selectedDetails.name} selection`}
+                >
+                  Clear
+                </button>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </section>
