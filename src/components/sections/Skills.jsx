@@ -9,9 +9,7 @@ const coreSkills = [
   { name: "Apache Airflow", evidence: "EAQI · FHVHV DAG orchestration", href: "#fhvhv", proficiency: 80 },
   { name: "ETL / ELT", evidence: "EAQI ingestion · IKEA data integration", href: "#ikea", proficiency: 88 },
   { name: "Data Pipelines", evidence: "EAQI multi-stage ingestion · FHVHV ETL · Smart City streaming", href: "#air-quality", proficiency: 88 },
-  { name: "Dimensional Modeling", evidence: "IKEA Star Schema · EAQI Silver warehouse design", href: "#air-quality", proficiency: 84 },
   { name: "Data Warehousing", evidence: "IKEA Star Schema · EAQI Silver / Gold analytical products", href: "#ikea", proficiency: 84 },
-  { name: "Data Quality & Validation", evidence: "Schema validation · lineage · coverage and publication quality gates", href: "#air-quality", proficiency: 82 },
   { name: "PostgreSQL", evidence: "EAQI operations OLTP · FHVHV metadata", href: "#air-quality", proficiency: 80 },
   { name: "SQL Server", evidence: "IKEA transactional source · DEPI query tuning", href: "#ikea", proficiency: 78 },
   { name: "Azure Data Factory", evidence: "DEPI training exercises", href: "#experience", proficiency: 65 },
@@ -75,21 +73,21 @@ export default function Skills() {
                   href={skill.href}
                   className="technical-skill-card group rounded-xl p-4"
                 >
-                  <span className="flex items-center justify-between gap-3">
+                  <span className="technical-skill-topline">
                     <span className="technical-skill-name text-sm font-semibold">{skill.name}</span>
-                    <span className="technical-skill-percent shrink-0 text-xs font-bold tabular-nums">{skill.proficiency}%</span>
+                    <span
+                      className="technical-skill-meter"
+                      role="meter"
+                      aria-label={"Skill " + skill.name + " estimated proficiency"}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-valuenow={skill.proficiency}
+                    >
+                      <span className="technical-skill-meter-fill block" style={{ width: skill.proficiency + "%" }} />
+                    </span>
+                    <span className="technical-skill-percent text-xs font-bold tabular-nums">{skill.proficiency}%</span>
                   </span>
-                  <span className="technical-skill-evidence mt-1 block text-xs leading-5">{skill.evidence}</span>
-                  <span
-                    className="technical-skill-meter mt-3 block"
-                    role="meter"
-                    aria-label={`${skill.name} estimated proficiency`}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    aria-valuenow={skill.proficiency}
-                  >
-                    <span className="technical-skill-meter-fill block" style={{ width: `${skill.proficiency}%` }} />
-                  </span>
+                  <span className="technical-skill-evidence mt-2 block text-xs leading-5">{skill.evidence}</span>
                 </a>
               ))}
             </div>
