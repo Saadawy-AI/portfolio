@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import projectsForCategoryTests, { filterProjectsByCategory, projectFilters } from "../src/data/projects.js";
-import { coreSkills as coreSkillAssessments, getSkillLevel, getSkillPercentage, getWeightedSkillScore, rankedCoreSkills, skillCriteria } from "../src/data/coreSkills.js";
+import coreSkillAssessments from "../src/data/coreSkills.js";
 
 const ROOT = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, ROOT), "utf8");
@@ -194,37 +194,37 @@ assert.ok(exists("src/components/common/CustomCursor.jsx") && exists("src/compon
 
 const coreSkills = read("src/data/coreSkills.js");
 const familiarSkills = skills.match(/const familiar = \[([\s\S]*?)\n\];/)?.[1] || "";
+const expectedCoreSkillPercentages = [
+  ["Python", 92],
+  ["SQL", 89],
+  ["Apache Spark", 86],
+  ["Delta Lake / Lakehouse", 78],
+  ["Apache Kafka", 83],
+  ["Apache Airflow", 80],
+  ["Data Ingestion", 86],
+  ["ETL / ELT", 88],
+  ["Data Pipelines", 88],
+  ["Data Warehousing", 84],
+  ["PostgreSQL", 80],
+  ["Azure Data Factory", 65],
+  ["Azure Synapse", 62],
+  ["Azure Databricks / ADLS", 58],
+  ["Docker / Kubernetes", 76],
+];
 assert.equal(coreSkillAssessments.length, 15, "Show 15 focused core data-engineering skills.");
 assert.equal((familiarSkills.match(/name:/g) || []).length, 18, "Keep all 18 additional skills available.");
-assert.equal(skillCriteria.length, 5, "Every core skill must use the same five assessment criteria.");
-assert.equal(skillCriteria.reduce((total, criterion) => total + criterion.weight, 0), 100, "Assessment weights must total 100 weight points.");
-for (const skill of coreSkillAssessments) {
-  assert.ok(skill.evidence && skill.href, skill.name + " must retain project or training evidence and its project link.");
-  assert.deepEqual(Object.keys(skill.assessment).sort(), skillCriteria.map((criterion) => criterion.key).sort(), skill.name + " must be scored against all five criteria only.");
-  assert.ok(skillCriteria.every((criterion) => Number.isInteger(skill.assessment[criterion.key]) && skill.assessment[criterion.key] >= 0 && skill.assessment[criterion.key] <= 4), skill.name + " criterion scores must be whole values from 0 to 4.");
-  assert.ok(getWeightedSkillScore(skill.assessment) >= 0 && getWeightedSkillScore(skill.assessment) <= 4, skill.name + " weighted score must remain inside the 0–4 range.");
-  assert.ok(getSkillPercentage(skill.assessment) >= 0 && getSkillPercentage(skill.assessment) <= 100, skill.name + " exact weighted percentage must remain inside the 0–100 range.");
-  assert.ok(["Awareness", "Beginner", "Developing", "Intermediate", "Proficient", "Advanced", "Expert"].includes(getSkillLevel(skill.assessment)), skill.name + " must map to an approved skill level.");
-}
-assert.equal(getWeightedSkillScore(coreSkillAssessments.find((skill) => skill.name === "Python").assessment), 3.05, "Python must use the weighted five-criterion formula.");
-assert.equal(getSkillLevel(coreSkillAssessments.find((skill) => skill.name === "Python").assessment), "Proficient", "Python must map to its evidence-based level.");
-assert.equal(getSkillLevel(coreSkillAssessments.find((skill) => skill.name === "Data Ingestion").assessment), "Advanced", "Data Ingestion must map to its evidence-based level.");
-assert.equal(getSkillLevel(coreSkillAssessments.find((skill) => skill.name === "Azure Databricks / ADLS").assessment), "Developing", "Limited verified cloud execution must be reflected conservatively.");
-assert.equal(getSkillPercentage(coreSkillAssessments.find((skill) => skill.name === "Python").assessment), 76.25, "Python must show the exact weighted percentage without rounding.");
-assert.equal(getSkillPercentage(coreSkillAssessments.find((skill) => skill.name === "Data Ingestion").assessment), 86.25, "Data Ingestion must show the exact weighted percentage without rounding.");
-assert.equal(getSkillPercentage(coreSkillAssessments.find((skill) => skill.name === "Azure Databricks / ADLS").assessment), 43.75, "Azure Databricks / ADLS must show the exact weighted percentage without rounding.");
-assert.equal(getSkillLevel(coreSkillAssessments.find((skill) => skill.name === "Python").assessment), "Proficient", "The exact 76.25 result must map to Proficient.");
 assert.deepEqual(
-  rankedCoreSkills.map((skill) => skill.name),
-  ["Data Ingestion", "ETL / ELT", "Data Pipelines", "Data Warehousing", "Docker / Kubernetes", "Python", "Apache Airflow", "SQL", "Apache Spark", "Apache Kafka", "PostgreSQL", "Delta Lake / Lakehouse", "Azure Data Factory", "Azure Synapse", "Azure Databricks / ADLS"],
-  "Core skills must be ranked from highest exact weighted percentage to lowest.",
+  coreSkillAssessments.map((skill) => [skill.name, skill.proficiency]),
+  expectedCoreSkillPercentages,
+  "Restore the exact original skill percentages and their original order.",
 );
-assert.ok(rankedCoreSkills.every((skill, index) => index === 0 || getSkillPercentage(rankedCoreSkills[index - 1].assessment) >= getSkillPercentage(skill.assessment)), "Displayed skill ranking must be in non-increasing percentage order.");
-assert.ok(skills.includes("rankedCoreSkills.map") && skills.includes("getSkillPercentage") && skills.includes("getSkillAssessmentLabel"), "Each core skill must use the ranked data and an accessible exact percentage meter.");
-assert.ok(skills.includes("technical-skill-percent") && skills.includes("technical-skill-meter-fill") && skills.includes("percentage.toFixed(2)"), "Core skill cards must display exact two-decimal percentages with matching progress bars.");
-assert.ok(!skills.includes("technical-skill-stars") && !skills.includes("technical-skill-star") && !skills.includes("getSkillStarRating"), "Core skill cards must no longer display star ratings.");
-assert.ok(skills.includes("skill-rating-method") && skills.includes("skillCriteria.map") && skills.includes("skillScoreScale.map") && skills.includes("skillLevels.map"), "The page must expose the shared weighted criteria, 0–4 score guide, and skill-level scale.");
-assert.ok(styles.includes(".technical-skill-meter-fill") && styles.includes(':root[data-theme="light"] .technical-skill-meter-fill') && styles.includes(".skill-rating-method"), "Percentage bars and their methodology panel must be styled for dark and light themes.");
+assert.ok(coreSkillAssessments.every((skill) => Number.isInteger(skill.proficiency) && skill.proficiency >= 0 && skill.proficiency <= 100), "Each restored proficiency value must be a valid percentage.");
+assert.ok(skills.includes("coreSkills.map") && skills.includes("technical-skill-topline") && skills.includes("technical-skill-meter-fill"), "Core skills must use the original inline name, meter, and percentage row.");
+assert.ok(skills.includes('technical-skill-percent text-sm font-semibold') && skills.includes('technical-skill-name text-sm font-semibold'), "The skill name and percentage must use the same font size and weight.");
+assert.ok(!skills.includes("skill-rating-method") && !skills.includes("rankedCoreSkills") && !skills.includes("technical-skill-rank"), "The weighted methodology panel and ranking numbers must be removed from the restored layout.");
+assert.ok(!skills.includes("technical-skill-star") && !skills.includes("getSkillStarRating"), "The star-rating display must remain removed.");
+assert.ok(styles.includes(".technical-skill-topline") && styles.includes(".technical-skill-meter-fill") && styles.includes(':root[data-theme="light"] .technical-skill-percent'), "Original gold meter styling must support both themes.");
+assert.ok(!styles.includes(".skill-rating-method") && !styles.includes(".technical-skill-star") && !styles.includes(".technical-skill-rank"), "Star, rank, and methodology styles must be removed from the skills section.");
 assert.ok(skills.includes("Also familiar with") && skills.includes("Beyond the core stack"), "Secondary skills must have a distinct, descriptive panel.");
 assert.ok(skills.includes("useState") && skills.includes("aria-pressed={isActive}") && skills.includes("setActiveFilter"), "Additional skills must provide accessible interactive category filters.");
 assert.ok(skills.includes("familiar-skills-chip") && skills.includes("selectedDetails.detail") && skills.includes('aria-live="polite"'), "Selecting an additional skill must reveal an accessible description.");
