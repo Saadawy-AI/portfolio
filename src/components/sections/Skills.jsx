@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { coreSkills, getSkillAssessmentLabel, getSkillLevel, getSkillStarRating, skillCriteria, skillLevels, skillScoreScale } from "../../data/coreSkills";
+import { getSkillAssessmentLabel, getSkillLevel, getSkillPercentage, rankedCoreSkills, skillCriteria, skillLevels, skillScoreScale } from "../../data/coreSkills";
 
 const familiar = [
   { name: "Hadoop", category: "Big Data", detail: "A framework and ecosystem for distributed storage and large-scale data processing." },
@@ -45,7 +45,7 @@ export default function Skills() {
             <div className="mb-8 max-w-2xl">
               <p className="technical-skills-eyebrow mb-3 inline-flex items-center rounded-full border px-3 py-1.5 text-[10px] font-bold tracking-[0.18em]">TECHNICAL SKILLS</p>
               <h2 id="skills-title" className="technical-skills-heading text-3xl font-semibold tracking-tight sm:text-4xl">Tools I use to build data systems.</h2>
-              <p className="technical-skills-copy mt-3 text-sm leading-6">Each rating uses the same five weighted criteria, scored from 0 to 4 and translated into a five-star display.</p>
+              <p className="technical-skills-copy mt-3 text-sm leading-6">Each percentage is calculated directly from the same five weighted criteria, scored from 0 to 4. Skills are ranked from the highest result to the lowest.</p>
               <p className="technical-skills-scale mt-2 text-[11px] leading-5">Evidence-based self-assessment · Ratings reflect demonstrated work and current hands-on depth.</p>
             </div>
 
@@ -60,7 +60,7 @@ export default function Skills() {
                     <div className="skill-rating-criterion" key={criterion.key}>
                       <div className="flex items-start justify-between gap-3">
                         <span className="skill-rating-criterion-name">{criterion.label}</span>
-                        <strong className="skill-rating-criterion-weight">{criterion.weight} points</strong>
+                        <strong className="skill-rating-criterion-weight">{criterion.weight}% weight</strong>
                       </div>
                       <p className="skill-rating-criterion-description mt-2">{criterion.description}</p>
                     </div>
@@ -84,7 +84,7 @@ export default function Skills() {
                     <div className="skill-rating-level-list mt-3">
                       {skillLevels.map((level) => (
                         <span className="skill-rating-level-chip" key={level.name} title={level.description}>
-                          {level.name}
+                          {level.name} · {level.range}
                         </span>
                       ))}
                     </div>
@@ -94,8 +94,8 @@ export default function Skills() {
             </details>
 
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {coreSkills.map((skill) => {
-                const starRating = getSkillStarRating(skill.assessment);
+              {rankedCoreSkills.map((skill, index) => {
+                const percentage = getSkillPercentage(skill.assessment);
                 const skillLevel = getSkillLevel(skill.assessment);
                 return (
                   <a
@@ -103,28 +103,23 @@ export default function Skills() {
                     href={skill.href}
                     className="technical-skill-card group rounded-xl p-4"
                   >
-                    <span className="technical-skill-name block text-sm font-semibold">{skill.name}</span>
+                    <span className="technical-skill-name block text-sm font-semibold">
+                      <span className="technical-skill-rank" aria-label={"Rank " + String(index + 1)}>{String(index + 1).padStart(2, "0")}</span>
+                      {skill.name}
+                    </span>
                     <span className="technical-skill-rating-row mt-2">
                       <span
-                        className="technical-skill-stars"
-                        role="img"
-                        aria-label={getSkillAssessmentLabel(skill)}
-                        title={getSkillAssessmentLabel(skill)}
+                        className="technical-skill-meter"
+                        role="meter"
+                        aria-label={skill.name + ", " + percentage.toFixed(2) + " percent. " + getSkillAssessmentLabel(skill)}
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        aria-valuenow={percentage}
+                        title={skill.name + ", " + percentage.toFixed(2) + " percent. " + getSkillAssessmentLabel(skill)}
                       >
-                        {Array.from({ length: 5 }, (_, index) => {
-                          const fill = Math.max(0, Math.min(1, starRating - index)) * 100;
-                          return (
-                            <span
-                              className="technical-skill-star"
-                              key={index}
-                              style={{ "--star-fill": String(fill) + "%" }}
-                              aria-hidden="true"
-                            >
-                              ★
-                            </span>
-                          );
-                        })}
+                        <span className="technical-skill-meter-fill block" style={{ width: String(percentage) + "%" }} />
                       </span>
+                      <span className="technical-skill-percent tabular-nums">{percentage.toFixed(2)}%</span>
                       <span className="technical-skill-level">{skillLevel}</span>
                     </span>
                     <span className="technical-skill-evidence mt-2 block text-xs leading-5">{skill.evidence}</span>
