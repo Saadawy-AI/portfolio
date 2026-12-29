@@ -40,13 +40,13 @@ export const skillScoreScale = [
 ];
 
 export const skillLevels = [
-  { name: "Awareness", description: "Initial recognition of the technology and its purpose." },
-  { name: "Beginner", description: "Understands the fundamentals and basic concepts." },
-  { name: "Developing", description: "Can complete straightforward tasks with some guidance." },
-  { name: "Intermediate", description: "Can work independently on common tasks and issues." },
-  { name: "Proficient", description: "Applies the skill reliably across familiar engineering work." },
-  { name: "Advanced", description: "Handles demanding work and makes sound technical decisions." },
-  { name: "Expert", description: "Rare depth of mastery, optimization, and technical judgment." },
+  { name: "Awareness", range: "0–20%", description: "Initial recognition of the technology and its purpose." },
+  { name: "Beginner", range: ">20–40%", description: "Understands the fundamentals and basic concepts." },
+  { name: "Developing", range: ">40–60%", description: "Can complete straightforward tasks with some guidance." },
+  { name: "Intermediate", range: ">60–75%", description: "Can work independently on common tasks and issues." },
+  { name: "Proficient", range: ">75–85%", description: "Applies the skill reliably across familiar engineering work." },
+  { name: "Advanced", range: ">85–95%", description: "Handles demanding work and makes sound technical decisions." },
+  { name: "Expert", range: ">95–100%", description: "Rare depth of mastery, optimization, and technical judgment." },
 ];
 
 export const coreSkills = [
@@ -149,20 +149,24 @@ export function getWeightedSkillScore(assessment) {
   ) / 100;
 }
 
-export function getSkillStarRating(assessment) {
-  return Math.max(0, Math.min(5, (getWeightedSkillScore(assessment) / 4) * 5));
+export function getSkillPercentage(assessment) {
+  return getWeightedSkillScore(assessment) * 25;
 }
 
 export function getSkillLevel(assessment) {
-  const roundedScore = Math.round(getWeightedSkillScore(assessment) * 25);
-  if (roundedScore <= 20) return "Awareness";
-  if (roundedScore <= 40) return "Beginner";
-  if (roundedScore <= 60) return "Developing";
-  if (roundedScore <= 75) return "Intermediate";
-  if (roundedScore <= 85) return "Proficient";
-  if (roundedScore <= 95) return "Advanced";
+  const percentage = getSkillPercentage(assessment);
+  if (percentage <= 20) return "Awareness";
+  if (percentage <= 40) return "Beginner";
+  if (percentage <= 60) return "Developing";
+  if (percentage <= 75) return "Intermediate";
+  if (percentage <= 85) return "Proficient";
+  if (percentage <= 95) return "Advanced";
   return "Expert";
 }
+
+export const rankedCoreSkills = [...coreSkills].sort(
+  (first, second) => getSkillPercentage(second.assessment) - getSkillPercentage(first.assessment),
+);
 
 export function getSkillAssessmentLabel(skill) {
   const details = skillCriteria

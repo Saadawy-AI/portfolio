@@ -1050,7 +1050,7 @@ body { isolation: isolate; }
 
 
 
-/* Weighted five-star ratings for evidence-based core-skill assessments. */
+/* Exact weighted percentage ratings and descending skill ranks. */
 .technical-skills-scale { color: #9FB3CB; }
 .technical-skill-rating-row {
   display: flex;
@@ -1059,24 +1059,37 @@ body { isolation: isolate; }
   justify-content: space-between;
   gap: .65rem;
 }
-.technical-skill-stars {
+.technical-skill-rank {
   display: inline-flex;
+  min-width: 1.55rem;
+  height: 1.35rem;
   align-items: center;
-  gap: .08rem;
-  white-space: nowrap;
+  justify-content: center;
+  margin-right: .45rem;
+  border: 1px solid rgba(242, 205, 120, .20);
+  border-radius: .4rem;
+  color: #F2CD78;
+  background: rgba(184, 137, 50, .10);
+  font-size: .58rem;
+  font-weight: 800;
+  vertical-align: .08rem;
 }
-.technical-skill-star {
-  color: transparent;
-  background: linear-gradient(
-    90deg,
-    #F3CA70 0 var(--star-fill),
-    rgba(218, 228, 241, .22) var(--star-fill) 100%
-  );
-  background-clip: text;
-  -webkit-background-clip: text;
-  font-size: 1.08rem;
-  font-weight: 850;
-  line-height: 1;
+.technical-skill-meter {
+  display: block;
+  min-width: 2.5rem;
+  height: 5px;
+  flex: 1 1 4rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(218, 228, 241, .16);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .18);
+}
+.technical-skill-meter-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #B88932 0%, #E2B957 52%, #FFE6A1 100%);
+  box-shadow: 0 0 9px rgba(226, 185, 87, .28);
+  transition: width 500ms ease;
 }
 .technical-skill-level {
   flex: 0 0 auto;
@@ -1209,14 +1222,18 @@ body { isolation: isolate; }
   font-weight: 650;
 }
 :root[data-theme="light"] .technical-skills-scale { color: #65758C; }
-:root[data-theme="light"] .technical-skill-star {
-  background: linear-gradient(
-    90deg,
-    #B58428 0 var(--star-fill),
-    rgba(60, 80, 108, .17) var(--star-fill) 100%
-  );
-  background-clip: text;
-  -webkit-background-clip: text;
+:root[data-theme="light"] .technical-skill-rank {
+  border-color: rgba(164, 120, 34, .22);
+  color: #805B17;
+  background: rgba(196, 151, 59, .10);
+}
+:root[data-theme="light"] .technical-skill-meter {
+  background: rgba(60, 80, 108, .14);
+  box-shadow: inset 0 1px 2px rgba(60, 80, 108, .08);
+}
+:root[data-theme="light"] .technical-skill-meter-fill {
+  background: linear-gradient(90deg, #A97920 0%, #C99A37 55%, #E4BE68 100%);
+  box-shadow: 0 0 7px rgba(178, 133, 42, .18);
 }
 :root[data-theme="light"] .technical-skill-level {
   border-color: rgba(164, 120, 34, .22);
