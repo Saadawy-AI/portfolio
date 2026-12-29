@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import projectsForCategoryTests, { filterProjectsByCategory, projectFilters } from "../src/data/projects.js";
+import { coreSkills as coreSkillAssessments, getSkillLevel, getSkillStarRating, getWeightedSkillScore, skillCriteria } from "../src/data/coreSkills.js";
 
 const ROOT = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, ROOT), "utf8");
@@ -191,21 +192,29 @@ assert.ok(app.includes('role="status" aria-live="polite" aria-label="Loading sec
 assert.ok(app.includes("<NotFound />"), "Unknown routes must render a real not-found page.");
 assert.ok(exists("src/components/common/CustomCursor.jsx") && exists("src/components/common/ThemeProvider.jsx") && exists("src/pages/ProjectDetails.jsx"), "Theme and project files must exist.");
 
-const coreSkills = skills.match(/const coreSkills = \[([\s\S]*?)\n\];/)?.[1] || "";
+const coreSkills = read("src/data/coreSkills.js");
 const familiarSkills = skills.match(/const familiar = \[([\s\S]*?)\n\];/)?.[1] || "";
-assert.equal((coreSkills.match(/name:/g) || []).length, 15, "Show 15 focused core data-engineering skills.");
+assert.equal(coreSkillAssessments.length, 15, "Show 15 focused core data-engineering skills.");
 assert.equal((familiarSkills.match(/name:/g) || []).length, 18, "Keep all 18 additional skills available.");
-const proficiencyScores = Array.from(coreSkills.matchAll(/proficiency: ([0-9]+)/g), (match) => Number(match[1]));
-assert.equal(proficiencyScores.length, 15, "Every core skill must have an evidence-based proficiency estimate.");
-assert.ok(proficiencyScores.every((score) => Number.isInteger(score) && score >= 0 && score <= 100), "Every proficiency estimate must be an integer from 0 to 100.");
-assert.ok(skills.includes("role=\"meter\"") && skills.includes("aria-valuenow={skill.proficiency}") && skills.includes("technical-skill-percent") && skills.includes("technical-skill-meter-fill"), "Each core skill must expose an accessible proficiency meter and visible percentage.");
-const skillToplineStart = skills.indexOf('<span className="technical-skill-topline">');
-const skillEvidenceStart = skills.indexOf('<span className="technical-skill-evidence', skillToplineStart);
-const skillTopline = skills.slice(skillToplineStart, skillEvidenceStart);
-assert.ok(skillTopline.indexOf("technical-skill-name") < skillTopline.indexOf("technical-skill-meter") && skillTopline.indexOf("technical-skill-meter") < skillTopline.indexOf("technical-skill-percent"), "The gold meter must sit between the skill name and percentage.");
-assert.ok(skills.includes("indicative, not formal test scores") && skills.includes("demonstrated project work"), "Proficiency percentages must be clearly identified as evidence-based estimates, not formal test results.");
-assert.ok(styles.includes(".technical-skill-meter-fill") && styles.includes("#E2B957") && styles.includes(":root[data-theme=\"light\"] .technical-skill-percent") && styles.includes("prefers-reduced-motion: reduce"), "Gold proficiency meters must be theme-aware and respect reduced-motion preferences.");
-assert.ok(styles.includes(".technical-skill-topline") && styles.includes("flex: 1 1 3.5rem"), "The inline proficiency row must flex between the name and percentage.");
+assert.equal(skillCriteria.length, 5, "Every core skill must use the same five assessment criteria.");
+assert.equal(skillCriteria.reduce((total, criterion) => total + criterion.weight, 0), 100, "Assessment weights must total 100 weight points.");
+for (const skill of coreSkillAssessments) {
+  assert.ok(skill.evidence && skill.href, skill.name + " must retain project or training evidence and its project link.");
+  assert.deepEqual(Object.keys(skill.assessment).sort(), skillCriteria.map((criterion) => criterion.key).sort(), skill.name + " must be scored against all five criteria only.");
+  assert.ok(skillCriteria.every((criterion) => Number.isInteger(skill.assessment[criterion.key]) && skill.assessment[criterion.key] >= 0 && skill.assessment[criterion.key] <= 4), skill.name + " criterion scores must be whole values from 0 to 4.");
+  assert.ok(getWeightedSkillScore(skill.assessment) >= 0 && getWeightedSkillScore(skill.assessment) <= 4, skill.name + " weighted score must remain inside the 0–4 range.");
+  assert.ok(getSkillStarRating(skill.assessment) >= 0 && getSkillStarRating(skill.assessment) <= 5, skill.name + " star rating must remain inside the five-star scale.");
+  assert.ok(["Awareness", "Beginner", "Developing", "Intermediate", "Proficient", "Advanced", "Expert"].includes(getSkillLevel(skill.assessment)), skill.name + " must map to an approved skill level.");
+}
+assert.equal(getWeightedSkillScore(coreSkillAssessments.find((skill) => skill.name === "Python").assessment), 3.05, "Python must use the weighted five-criterion formula.");
+assert.equal(getSkillLevel(coreSkillAssessments.find((skill) => skill.name === "Python").assessment), "Proficient", "Python must map to its evidence-based level.");
+assert.equal(getSkillLevel(coreSkillAssessments.find((skill) => skill.name === "Data Ingestion").assessment), "Advanced", "Data Ingestion must map to its evidence-based level.");
+assert.equal(getSkillLevel(coreSkillAssessments.find((skill) => skill.name === "Azure Databricks / ADLS").assessment), "Developing", "Limited verified cloud execution must be reflected conservatively.");
+assert.equal(getSkillStarRating(coreSkillAssessments.find((skill) => skill.name === "Data Ingestion").assessment), 4.3125, "Star ratings must be calculated from the weighted score, not chosen independently.");
+assert.ok(skills.includes("technical-skill-stars") && skills.includes("getSkillStarRating") && skills.includes("getSkillAssessmentLabel"), "Each core skill must expose accessible weighted star ratings.");
+assert.ok(!skills.includes("technical-skill-percent") && !skills.includes("skill.proficiency") && !skills.includes("technical-skill-meter-fill"), "Core skill cards must not display percentages or proficiency bars.");
+assert.ok(skills.includes("skill-rating-method") && skills.includes("skillCriteria.map") && skills.includes("skillScoreScale.map") && skills.includes("skillLevels.map"), "The page must expose the shared weighted criteria, 0–4 score guide, and skill-level scale.");
+assert.ok(styles.includes(".technical-skill-star") && styles.includes(":root[data-theme=\"light\"] .technical-skill-star") && styles.includes(".skill-rating-method"), "Star ratings and their methodology panel must be styled for dark and light themes.");
 assert.ok(skills.includes("Also familiar with") && skills.includes("Beyond the core stack"), "Secondary skills must have a distinct, descriptive panel.");
 assert.ok(skills.includes("useState") && skills.includes("aria-pressed={isActive}") && skills.includes("setActiveFilter"), "Additional skills must provide accessible interactive category filters.");
 assert.ok(skills.includes("familiar-skills-chip") && skills.includes("selectedDetails.detail") && skills.includes('aria-live="polite"'), "Selecting an additional skill must reveal an accessible description.");
@@ -226,7 +235,7 @@ assert.ok(assistantSkills.includes("Delta Lake / Lakehouse") && assistantSkills.
 assert.ok(!assistantSkills.includes("SQL Server") && !assistantSkills.includes("PySpark"), "The portfolio assistant must not advertise removed core skills.");
 assert.ok(!coreSkills.includes("Dimensional Modeling") && !coreSkills.includes("Data Quality & Validation"), "The two removed skills must stay out of the core skills list.");
 assert.ok(!coreSkills.includes("MinIO / Parquet"), "MinIO / Parquet must not appear in the core skills list.");
-assert.ok(skills.includes("evidence:"), "Core skills must link to project or training evidence.");
+assert.ok(coreSkills.includes("evidence:"), "Core skills must link to project or training evidence.");
 assert.ok(nav.includes('cv.pdf') && nav.includes('href={resumeUrl}') && nav.includes('download'), "Desktop and mobile CV actions must download the current public/cv.pdf asset.");
 assert.ok(experience.indexOf("Huawei Big Data Associate Trainee") < experience.indexOf("Data Engineer Trainee"), "Experience must be newest first.");
 assert.ok(experience.includes("30–40% in training exercises"), "Query improvement must be contextualized as training only.");

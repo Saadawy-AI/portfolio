@@ -1,22 +1,5 @@
 import { useState } from "react";
-
-const coreSkills = [
-  { name: "Python", evidence: "EAQI · Smart City · IKEA · ML workflows", href: "#air-quality", proficiency: 92 },
-  { name: "SQL", evidence: "IKEA warehouse · OLTP · DEPI query tuning", href: "#ikea", proficiency: 89 },
-  { name: "Apache Spark", evidence: "FHVHV · Smart City · EAQI processing design", href: "#fhvhv", proficiency: 86 },
-  { name: "Delta Lake / Lakehouse", evidence: "EAQI Bronze / Silver / Gold · Delta Lake architecture", href: "#air-quality", proficiency: 78 },
-  { name: "Apache Kafka", evidence: "Smart City · multi-topic streaming pipeline", href: "#smart-city", proficiency: 83 },
-  { name: "Apache Airflow", evidence: "EAQI · FHVHV DAG orchestration", href: "#fhvhv", proficiency: 80 },
-  { name: "Data Ingestion", evidence: "Three EAQI API adapters · batch and streaming sources", href: "#air-quality", proficiency: 86 },
-  { name: "ETL / ELT", evidence: "EAQI ingestion · IKEA data integration", href: "#ikea", proficiency: 88 },
-  { name: "Data Pipelines", evidence: "EAQI multi-stage ingestion · FHVHV ETL · Smart City streaming", href: "#air-quality", proficiency: 88 },
-  { name: "Data Warehousing", evidence: "IKEA Star Schema · EAQI Silver / Gold analytical products", href: "#ikea", proficiency: 84 },
-  { name: "PostgreSQL", evidence: "EAQI operations OLTP · FHVHV metadata", href: "#air-quality", proficiency: 80 },
-  { name: "Azure Data Factory", evidence: "DEPI training exercises", href: "#experience", proficiency: 65 },
-  { name: "Azure Synapse", evidence: "DEPI training exercises", href: "#experience", proficiency: 62 },
-  { name: "Azure Databricks / ADLS", evidence: "EAQI target architecture · limited verified cloud execution", href: "#air-quality", proficiency: 58 },
-  { name: "Docker / Kubernetes", evidence: "FHVHV four-device K3s cluster · Smart City services", href: "#fhvhv", proficiency: 76 },
-];
+import { coreSkills, getSkillAssessmentLabel, getSkillLevel, getSkillStarRating, skillCriteria, skillLevels, skillScoreScale } from "../../data/coreSkills";
 
 const familiar = [
   { name: "Hadoop", category: "Big Data", detail: "A framework and ecosystem for distributed storage and large-scale data processing." },
@@ -62,34 +45,92 @@ export default function Skills() {
             <div className="mb-8 max-w-2xl">
               <p className="technical-skills-eyebrow mb-3 inline-flex items-center rounded-full border px-3 py-1.5 text-[10px] font-bold tracking-[0.18em]">TECHNICAL SKILLS</p>
               <h2 id="skills-title" className="technical-skills-heading text-3xl font-semibold tracking-tight sm:text-4xl">Tools I use to build data systems.</h2>
-              <p className="technical-skills-copy mt-3 text-sm leading-6">Estimated proficiency based on demonstrated project work, implementation depth, and training evidence.</p>
-              <p className="technical-skills-scale mt-2 text-[11px] leading-5">Evidence-based self-assessment · Percentages are indicative, not formal test scores.</p>
+              <p className="technical-skills-copy mt-3 text-sm leading-6">Each rating uses the same five weighted criteria, scored from 0 to 4 and translated into a five-star display.</p>
+              <p className="technical-skills-scale mt-2 text-[11px] leading-5">Evidence-based self-assessment · Ratings reflect demonstrated work and current hands-on depth.</p>
             </div>
 
+            <details className="skill-rating-method mt-5 rounded-2xl">
+              <summary className="skill-rating-method-summary">
+                <span>How skill ratings are calculated</span>
+                <span>Five weighted criteria · One consistent scale</span>
+              </summary>
+              <div className="skill-rating-method-content">
+                <div className="skill-rating-criteria-grid">
+                  {skillCriteria.map((criterion) => (
+                    <div className="skill-rating-criterion" key={criterion.key}>
+                      <div className="flex items-start justify-between gap-3">
+                        <span className="skill-rating-criterion-name">{criterion.label}</span>
+                        <strong className="skill-rating-criterion-weight">{criterion.weight} points</strong>
+                      </div>
+                      <p className="skill-rating-criterion-description mt-2">{criterion.description}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="skill-rating-guide-grid mt-4">
+                  <div className="skill-rating-guide-panel">
+                    <h3 className="skill-rating-guide-title">Score guide</h3>
+                    <div className="skill-rating-score-list mt-3">
+                      {skillScoreScale.map((item) => (
+                        <div className="skill-rating-score-item" key={item.score}>
+                          <span className="skill-rating-score-value">{item.score}</span>
+                          <span>{item.description}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="skill-rating-guide-panel">
+                    <h3 className="skill-rating-guide-title">Skill levels</h3>
+                    <div className="skill-rating-level-list mt-3">
+                      {skillLevels.map((level) => (
+                        <span className="skill-rating-level-chip" key={level.name} title={level.description}>
+                          {level.name}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </details>
+
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {coreSkills.map((skill) => (
-                <a
-                  key={skill.name}
-                  href={skill.href}
-                  className="technical-skill-card group rounded-xl p-4"
-                >
-                  <span className="technical-skill-topline">
-                    <span className="technical-skill-name text-sm font-semibold">{skill.name}</span>
-                    <span
-                      className="technical-skill-meter"
-                      role="meter"
-                      aria-label={"Skill " + skill.name + " estimated proficiency"}
-                      aria-valuemin={0}
-                      aria-valuemax={100}
-                      aria-valuenow={skill.proficiency}
-                    >
-                      <span className="technical-skill-meter-fill block" style={{ width: skill.proficiency + "%" }} />
+              {coreSkills.map((skill) => {
+                const starRating = getSkillStarRating(skill.assessment);
+                const skillLevel = getSkillLevel(skill.assessment);
+                return (
+                  <a
+                    key={skill.name}
+                    href={skill.href}
+                    className="technical-skill-card group rounded-xl p-4"
+                  >
+                    <span className="technical-skill-name block text-sm font-semibold">{skill.name}</span>
+                    <span className="technical-skill-rating-row mt-2">
+                      <span
+                        className="technical-skill-stars"
+                        role="img"
+                        aria-label={getSkillAssessmentLabel(skill)}
+                        title={getSkillAssessmentLabel(skill)}
+                      >
+                        {Array.from({ length: 5 }, (_, index) => {
+                          const fill = Math.max(0, Math.min(1, starRating - index)) * 100;
+                          return (
+                            <span
+                              className="technical-skill-star"
+                              key={index}
+                              style={{ "--star-fill": String(fill) + "%" }}
+                              aria-hidden="true"
+                            >
+                              ★
+                            </span>
+                          );
+                        })}
+                      </span>
+                      <span className="technical-skill-level">{skillLevel}</span>
                     </span>
-                    <span className="technical-skill-percent text-xs font-bold tabular-nums">{skill.proficiency}%</span>
-                  </span>
-                  <span className="technical-skill-evidence mt-2 block text-xs leading-5">{skill.evidence}</span>
-                </a>
-              ))}
+                    <span className="technical-skill-evidence mt-2 block text-xs leading-5">{skill.evidence}</span>
+                  </a>
+                );
+              })}
             </div>
           </div>
         </div>
